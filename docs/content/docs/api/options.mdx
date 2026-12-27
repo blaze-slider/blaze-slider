@@ -77,7 +77,7 @@ new BlazeSlider(el, config);
 </Version>
 </Versions>
 
-<div className="h-18" />
+<div className="h-6" />
 
 ## slidesToShow
 
@@ -128,10 +128,6 @@ const config = {
   <div>6</div>
 </ExampleSlider>
 
-There are fewer pagination dots, because the slider has fewer pages when it scrolls several slides at once.
-
-When fewer slides are left than that, it only scrolls those. With 7 slides, showing 3 and scrolling 3, the last step is 1 slide.
-
 <div className="h-2" />
 
 ---
@@ -145,13 +141,13 @@ Gap between slides using any CSS [length unit](https://developer.mozilla.org/en-
 ```js
 const config = {
   all: {
-    slideGap: '50px',
+    slideGap: '10px',
     slidesToShow: 3,
   },
 };
 ```
 
-<ExampleSlider config={{ all: { slideGap: '50px', slidesToShow: 3 } }}>
+<ExampleSlider config={{ all: { slideGap: '10px', slidesToShow: 3 } }}>
   <div>1</div>
   <div>2</div>
   <div>3</div>
