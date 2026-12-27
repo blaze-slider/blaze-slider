@@ -13,8 +13,7 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       {
         slug: '',
         title: 'Get started',
-        description:
-          'What Blaze Slider is, how it differs from other sliders, and how fast it is.',
+        description: 'Install Blaze Slider and make your first slider',
       },
       {
         slug: 'installation',

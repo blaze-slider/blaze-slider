@@ -13,6 +13,7 @@ pnpm dev
 | Path                     | What it is                                        |
 | ------------------------ | ------------------------------------------------- |
 | `content/docs`           | The docs, one MDX file per page                   |
+| `content/home.mdx`       | The text on the landing page                      |
 | `src/lib/pages.ts`       | Title, description and order of every docs page   |
 | `src/mdx-components.tsx` | How Markdown looks, and components for MDX files  |
 | `src/app/(site)`         | The landing page, the docs page and their layout  |

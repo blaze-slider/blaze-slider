@@ -1,0 +1,28 @@
+## Why Blaze Slider?
+
+Most slider libraries weren't built with performance in mind. They block the main thread while they start, and cause layout shifts as elements jump into place. Blaze Slider was designed from the ground up for speed and stability.
+
+## Highlights
+
+- **Fast to start:** initializes 30x faster than Slick and 15x faster than Swiper.
+- **Zero layout shifts:** CSS variables define the layout, so it's the same before and after JavaScript runs.
+- **Tiny:** about 2 KB gzipped, which is 19x smaller than Swiper and 5x smaller than Slick.
+- **Everything built in:** touch, drag, autoplay, pagination, navigation and an infinite loop.
+- **Responsive:** each media query can have its own configuration.
+- **No cloned slides:** the loop works without copies, which rules out a whole class of bugs.
+- **Typed:** full TypeScript support.
+- **Any framework:** or none. A script tag in your HTML works too, with no build step.
+
+## Performance
+
+Time to initialize a slider with 10 slides:
+
+| Library   | Init time | Comparison   |
+| --------- | --------- | ------------ |
+| **Blaze** | **2.1ms** | -            |
+| Glide     | 12.2ms    | 5.8x slower  |
+| Flickity  | 13.3ms    | 6.3x slower  |
+| Swiper    | 29.8ms    | 14.2x slower |
+| Slick     | 60.0ms    | 28.5x slower |
+
+Measured on an Apple M1 Pro with 6x CPU throttling in Chrome 103. All libraries use the same configuration and content. See the [benchmark source](https://github.com/blaze-slider/blaze-slider/tree/main/benchmark).

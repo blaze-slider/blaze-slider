@@ -1,7 +1,14 @@
 import type { MDXComponents } from 'mdx/types';
 import Link from 'next/link';
-import type { ComponentProps, ReactElement, ReactNode } from 'react';
-import { Code } from './components/code';
+import {
+  Children,
+  type ComponentProps,
+  Fragment,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
+import { Code, CodeTabs } from './components/code';
 import { Highlight } from './components/highlight';
 import { ExampleSlider, LayoutShiftDemo } from './components/slider';
 import { linkStyle } from './lib/links';
@@ -23,17 +30,55 @@ function Anchor({ href = '', children }: ComponentProps<'a'>) {
 
 type Highlighted = ComponentProps<typeof Highlight>;
 
-function CodeBlock({ children }: { children?: ReactNode }) {
-  const { className, children: code } = (
-    children as ReactElement<{ className?: string; children: string }>
+/** The code in the `<code>` that MDX puts inside every `<pre>`. */
+function highlightBlock(code: ReactNode) {
+  const { className, children } = (
+    code as ReactElement<{ className?: string; children: string }>
   ).props;
   const lang = (className?.replace('language-', '') ??
     'text') as Highlighted['lang'];
+  return <Highlight code={children.trimEnd()} lang={lang} />;
+}
+
+function CodeBlock({ children }: { children?: ReactNode }) {
   return (
     <div className="my-4">
-      <Code>
-        <Highlight code={code.trimEnd()} lang={lang} />
-      </Code>
+      <Code>{highlightBlock(children)}</Code>
+    </div>
+  );
+}
+
+type Element = ReactElement<{ name: string; children: ReactNode }>;
+const elements = (children: ReactNode) =>
+  Children.toArray(children).filter((child): child is Element =>
+    isValidElement(child)
+  );
+
+/** One tab in `Versions`, with a code block or several. */
+function Version({ children }: { name: string; children: ReactNode }) {
+  return children;
+}
+
+/** Versions of the same code, with a tab for each. */
+function Versions({
+  legend,
+  children,
+}: {
+  legend: string;
+  children: ReactNode;
+}) {
+  const versions = elements(children).map(({ props }) => [
+    props.name,
+    elements(props.children).map((block, index) => (
+      <Fragment key={index}>
+        {index > 0 && '\n\n'}
+        {highlightBlock(block.props.children)}
+      </Fragment>
+    )),
+  ]);
+  return (
+    <div className="my-4">
+      <CodeTabs legend={legend} versions={Object.fromEntries(versions)} />
     </div>
   );
 }
@@ -98,6 +143,8 @@ const components = {
   Callout,
   ExampleSlider,
   LayoutShiftDemo,
+  Version,
+  Versions,
 } satisfies MDXComponents;
 
 export function useMDXComponents(): MDXComponents {
