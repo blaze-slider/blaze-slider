@@ -45,6 +45,22 @@ const config = {
 ```
 
 </Version>
+<Version name="Svelte">
+
+```svelte
+<script>
+  const config = {
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  };
+</script>
+
+<BlazeSlider {config}>
+  <!-- ... -->
+</BlazeSlider>
+```
+
+</Version>
 <Version name="Solid">
 
 ```jsx

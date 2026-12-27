@@ -150,32 +150,32 @@ import 'blaze-slider/dist/blaze.css';
 
 ```svelte
 <script>
-  import { onMount } from 'svelte';
-  import BlazeSlider from 'blaze-slider';
+  import {
+    BlazeNext,
+    BlazePagination,
+    BlazePrev,
+    BlazeSlider,
+    BlazeTrack,
+  } from 'blaze-slider/svelte';
   import 'blaze-slider/dist/blaze.css';
-
-  let el;
-
-  onMount(() => {
-    const slider = new BlazeSlider(el, {
-      all: { slidesToShow: 3 },
-    });
-    return () => slider.destroy();
-  });
 </script>
 
-<div bind:this={el} class="blaze-slider">
-  <div class="blaze-container">
-    <div class="blaze-track-container">
-      <div class="blaze-track">
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-      </div>
-    </div>
-  </div>
-</div>
+<BlazeSlider
+  config={{
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  }}
+>
+  <BlazeTrack>
+    <div>1</div>
+    <div>2</div>
+    <div>3</div>
+    <div>4</div>
+  </BlazeTrack>
+  <BlazePrev>Previous</BlazePrev>
+  <BlazePagination />
+  <BlazeNext>Next</BlazeNext>
+</BlazeSlider>
 ```
 
 </Version>
@@ -241,4 +241,4 @@ There's no visual style to begin with, so the slides and buttons look the way yo
 
 - Read more about your framework: [React](/docs/react), [JavaScript](/docs/javascript), [Vue](/docs/vue), [Svelte](/docs/svelte) or [Solid](/docs/solid).
 - [Configuration](/docs/tutorial/config) shows how to change the slider at each screen size.
-- [Layout shifts](/docs/tutorial/layout-shift) explains the CSS that keeps your page still while it loads. The React, Vue and Solid components do that for you.
+- [Layout shifts](/docs/tutorial/layout-shift) explains the CSS that keeps your page still while it loads. The React, Vue, Svelte and Solid components do that for you.

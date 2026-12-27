@@ -893,9 +893,21 @@ packages:
   blaze-slider@file:../blaze-slider:
     resolution: {directory: ../blaze-slider, type: directory}
     peerDependencies:
+      '@solidjs/web': '>=2'
       react: '>=18'
+      solid-js: '>=1'
+      svelte: '>=3'
+      vue: '>=3.5'
     peerDependenciesMeta:
+      '@solidjs/web':
+        optional: true
       react:
+        optional: true
+      solid-js:
+        optional: true
+      svelte:
+        optional: true
+      vue:
         optional: true
 
   brace-expansion@1.1.12:

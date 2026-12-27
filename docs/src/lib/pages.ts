@@ -32,7 +32,6 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       },
     ],
   },
-  // Each has a page of its own, for when it gets its own components.
   {
     label: 'Frameworks',
     pages: [
@@ -54,7 +53,7 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       {
         slug: 'svelte',
         title: 'Svelte',
-        description: 'Use Blaze Slider with Svelte',
+        description: 'The Svelte components, their props, and server rendering',
       },
       {
         slug: 'solid',
