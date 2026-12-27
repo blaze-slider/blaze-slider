@@ -5,8 +5,12 @@ Next.js app.
 
 ```bash
 pnpm install
+pnpm build:slider
 pnpm dev
 ```
+
+The live demos use the slider in `../blaze-slider`, not the one on npm. Run
+`pnpm build:slider` again after changing it. `pnpm build` does that by itself.
 
 ## Where things are
 

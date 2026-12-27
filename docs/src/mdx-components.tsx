@@ -11,7 +11,8 @@ import {
 import { Benchmark } from './components/benchmark';
 import { Code, CodeTabs } from './components/code';
 import { Highlight } from './components/highlight';
-import { ExampleSlider, LayoutShiftDemo } from './components/slider';
+import { LayoutShiftDemo } from './components/layout-shift-demo';
+import { ExampleSlider } from './components/slider';
 import { linkStyle } from './lib/links';
 
 const measure = 'max-w-[33rem] text-pretty';

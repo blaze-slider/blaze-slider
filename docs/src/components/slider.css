@@ -27,7 +27,6 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  /* The dots are added later. This keeps their place. */
   height: 32px;
   margin-top: 8px;
 }

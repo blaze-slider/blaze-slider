@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "next build",
+    "build": "pnpm build:slider && next build",
+    "build:slider": "pnpm -C ../blaze-slider install --frozen-lockfile && pnpm -C ../blaze-slider build && pnpm install --frozen-lockfile",
     "dev": "next dev",
     "start": "next start",
     "types:check": "next typegen && tsc --noEmit",
@@ -15,7 +16,7 @@
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "16.1.1",
-    "blaze-slider": "^1.9.3",
+    "blaze-slider": "file:../blaze-slider",
     "geist": "^1.5.1",
     "motion": "^15.0.3",
     "next": "16.1.1",

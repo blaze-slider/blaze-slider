@@ -70,9 +70,30 @@ They all take the props of the element they render, like `className` and `style`
 | `onSlide` | Called after every slide change.                                  |
 | `ref`     | The slider, to call [methods](/docs/api/methods) on.              |
 
-## Layout shifts
+## Server rendering
 
-There are none, and you don't have to do anything for that. The layout from `config` is in the HTML that the server sends, for every media query in it. You can skip the CSS from [Layout shifts](/docs/tutorial/layout-shift).
+The HTML from the server already looks like the slider that's about to start, on every screen size. There's nothing to set up for it, in Next.js or anywhere else.
+
+- **The slides have their size.** You can skip the CSS from [Layout shifts](/docs/tutorial/layout-shift).
+- **The pagination has its buttons.** They don't pop in later, and each media query in `config` shows the right number of them.
+
+For the buttons, `BlazePagination` has to know how many slides there are. It counts them by itself, except in two cases:
+
+- It comes before `BlazeTrack`.
+- All the slides are in a single client component, like `<BlazeTrack><Slides /></BlazeTrack>`.
+
+Then tell it with `slides`. Without it, the buttons show up when the slider starts.
+
+```jsx
+<BlazeSlider>
+  <BlazePagination slides={photos.length} />
+  <BlazeTrack>
+    {photos.map((photo) => (
+      <img key={photo.id} src={photo.url} alt={photo.alt} />
+    ))}
+  </BlazeTrack>
+</BlazeSlider>
+```
 
 ## Changing slides
 
@@ -122,38 +143,3 @@ import type Slider from 'blaze-slider';
 
 const slider = useRef<Slider>(null);
 ```
-
-## Your own markup
-
-To write the [markup](/docs/tutorial/setup) yourself, use the hook instead. Put the ref it returns on the `.blaze-slider` element.
-
-```jsx
-'use client';
-
-import { useBlazeSlider } from 'blaze-slider/react';
-import 'blaze-slider/dist/blaze.css';
-
-export function Example() {
-  const ref = useBlazeSlider({ all: { slidesToShow: 3 } });
-
-  return (
-    <div className="blaze-slider" ref={ref}>
-      <div className="blaze-container">
-        <div className="blaze-track-container">
-          <div className="blaze-track">
-            <div>1</div>
-            <div>2</div>
-            <div>3</div>
-            <div>4</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-```
-
-<Callout type="warn">
-  The hook can't add the layout to the page before it starts. Add the CSS from
-  [Layout shifts](/docs/tutorial/layout-shift) yourself.
-</Callout>

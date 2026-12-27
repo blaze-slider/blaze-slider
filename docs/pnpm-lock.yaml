@@ -18,8 +18,8 @@ importers:
         specifier: 16.1.1
         version: 16.1.1(@mdx-js/loader@3.1.1)(@mdx-js/react@3.1.1(@types/react@19.2.8)(react@19.2.3))
       blaze-slider:
-        specifier: ^1.9.3
-        version: 1.9.3
+        specifier: file:../blaze-slider
+        version: file:../blaze-slider(react@19.2.3)
       geist:
         specifier: ^1.5.1
         version: 1.5.1(next@16.1.1(@babel/core@7.28.6)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))
@@ -890,8 +890,13 @@ packages:
     resolution: {integrity: sha512-kX8h7K2srmDyYnXRIppo4AH/wYgzWVCs+eKr3RusRSQ5PvRYoEFmR/I0PbdTjKFAoKqp5+kbxnNTFO9jOfSVJg==}
     hasBin: true
 
-  blaze-slider@1.9.3:
-    resolution: {integrity: sha512-u8i4AhbjICF6gpyKeMEg65kupT2JoN+E7yOJjOt3ocUtS+r4SKYU79DPNSBV2Zb61fix4ChIxfPyyRUSmLao5g==}
+  blaze-slider@file:../blaze-slider:
+    resolution: {directory: ../blaze-slider, type: directory}
+    peerDependencies:
+      react: '>=18'
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   brace-expansion@1.1.12:
     resolution: {integrity: sha512-9T9UjW3r0UW5c1Q7GTwllptXwhvYmEzFhzMfZ9H7FQWt+uZePjZPjBP/W1ZEyZ1twGWom5/56TF4lPcqjnDHcg==}
@@ -3337,7 +3342,9 @@ snapshots:
 
   baseline-browser-mapping@2.9.15: {}
 
-  blaze-slider@1.9.3: {}
+  blaze-slider@file:../blaze-slider(react@19.2.3):
+    optionalDependencies:
+      react: 19.2.3
 
   brace-expansion@1.1.12:
     dependencies:
