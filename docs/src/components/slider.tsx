@@ -29,7 +29,7 @@ export function ExampleSlider({
   children,
   config,
   showNav = false,
-  showPagination = false,
+  showPagination = true,
 }: {
   children: ReactNode;
   config?: BlazeConfig;
