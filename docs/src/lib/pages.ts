@@ -44,7 +44,7 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       {
         slug: 'vue',
         title: 'Vue',
-        description: 'Use Blaze Slider with Vue',
+        description: 'The Vue components, their props, and server rendering',
       },
       {
         slug: 'svelte',

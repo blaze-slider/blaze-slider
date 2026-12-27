@@ -1,4 +1,4 @@
-Call these on the slider. In React that's the `ref` of `BlazeSlider`, and everywhere else it's what `new BlazeSlider()` returns.
+Call these on the slider. In React and Vue that's the `ref` of `BlazeSlider`, and everywhere else it's what `new BlazeSlider()` returns.
 
 <Versions legend="Framework">
 <Version name="React">
@@ -33,6 +33,25 @@ nextButton.addEventListener('click', () => slider.next());
 ```
 
 </Version>
+<Version name="Vue">
+
+```vue
+<script setup>
+import { useTemplateRef } from 'vue';
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
+
+const slider = useTemplateRef('slider');
+</script>
+
+<template>
+  <BlazeSlider ref="slider">
+    <BlazeTrack><slot /></BlazeTrack>
+  </BlazeSlider>
+  <button @click="slider.next()">Next</button>
+</template>
+```
+
+</Version>
 </Versions>
 
 ## prev() / next()
@@ -62,11 +81,22 @@ slider.next(2); // Move 2 pages right
 ```
 
 </Version>
+<Version name="Vue">
+
+```js
+slider.value.prev(); // Move 1 page left
+slider.value.next(); // Move 1 page right
+
+slider.value.prev(2); // Move 2 pages left
+slider.value.next(2); // Move 2 pages right
+```
+
+</Version>
 </Versions>
 
 ## onSlide()
 
-Subscribe to slide change events. In React it's a prop. The method returns a function to unsubscribe.
+Subscribe to slide change events. In React it's a prop, and in Vue it's the event `slide`. The method returns a function to unsubscribe.
 
 <Versions legend="Framework">
 <Version name="React">
@@ -98,6 +128,24 @@ unsubscribe();
 ```
 
 </Version>
+<Version name="Vue">
+
+```vue
+<script setup>
+function onSlide(pageIndex, firstSlideIndex, lastSlideIndex) {
+  console.log('Page:', pageIndex);
+  console.log('Visible slides:', firstSlideIndex, 'to', lastSlideIndex);
+}
+</script>
+
+<template>
+  <BlazeSlider @slide="onSlide">
+    <!-- ... -->
+  </BlazeSlider>
+</template>
+```
+
+</Version>
 </Versions>
 
 | Argument          | Description                     |
@@ -125,6 +173,13 @@ slider.stopAutoplay();
 ```
 
 </Version>
+<Version name="Vue">
+
+```js
+slider.value.stopAutoplay();
+```
+
+</Version>
 </Versions>
 
 ## update()
@@ -136,7 +191,8 @@ slider.update({ all: { slidesToShow: 2 } });
 ```
 
 <Callout>
-  The React components call `update()`, `refresh()` and `destroy()` for you.
+  The React and Vue components call `update()`, `refresh()` and `destroy()` for
+  you.
 </Callout>
 
 ## refresh()

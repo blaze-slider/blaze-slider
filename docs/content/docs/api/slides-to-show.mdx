@@ -7,8 +7,9 @@ slidesToShow: number; // default: 1
 Blaze Slider sets this value as the `--slides-to-show` CSS variable on the slider element.
 
 <Callout>
-  Without React, also set `--slides-to-show` in your CSS, so nothing moves when
-  the slider starts. See [Layout shifts](/docs/tutorial/layout-shift).
+  Without React or Vue, also set `--slides-to-show` in your CSS, so nothing
+  moves when the slider starts. See [Layout
+  shifts](/docs/tutorial/layout-shift).
 </Callout>
 
 ## Example: 1 slide (default)
@@ -27,6 +28,15 @@ Blaze Slider sets this value as the `--slides-to-show` CSS variable on the slide
 new BlazeSlider(el, {
   all: { slidesToShow: 1 },
 });
+```
+
+</Version>
+<Version name="Vue">
+
+```vue-html
+<BlazeSlider :config="{ all: { slidesToShow: 1 } }">
+  <!-- ... -->
+</BlazeSlider>
 ```
 
 </Version>
@@ -57,6 +67,15 @@ new BlazeSlider(el, {
 new BlazeSlider(el, {
   all: { slidesToShow: 3 },
 });
+```
+
+</Version>
+<Version name="Vue">
+
+```vue-html
+<BlazeSlider :config="{ all: { slidesToShow: 3 } }">
+  <!-- ... -->
+</BlazeSlider>
 ```
 
 </Version>

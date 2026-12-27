@@ -39,6 +39,23 @@ new BlazeSlider(el, {
 ```
 
 </Version>
+<Version name="Vue">
+
+```vue-html
+<BlazeSlider
+  :config="{
+    all: {
+      enableAutoplay: true,
+      stopAutoplayOnInteraction: true,
+      slidesToShow: 3,
+    },
+  }"
+>
+  <!-- ... -->
+</BlazeSlider>
+```
+
+</Version>
 </Versions>
 
 <ExampleSlider
@@ -92,6 +109,23 @@ new BlazeSlider(el, {
     slidesToShow: 3,
   },
 });
+```
+
+</Version>
+<Version name="Vue">
+
+```vue-html
+<BlazeSlider
+  :config="{
+    all: {
+      enableAutoplay: true,
+      stopAutoplayOnInteraction: false,
+      slidesToShow: 3,
+    },
+  }"
+>
+  <!-- ... -->
+</BlazeSlider>
 ```
 
 </Version>
