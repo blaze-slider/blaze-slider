@@ -15,10 +15,8 @@ export function ExampleSlider({
   children: ReactNode;
   config?: BlazeConfig;
 }) {
-  const draggable = config?.all?.draggable !== false;
-
   return (
-    <div className="demo" data-draggable={draggable || undefined}>
+    <div className="demo">
       <BlazeSlider config={config}>
         <BlazeTrack>{children}</BlazeTrack>
         <div className="demo-controls">

@@ -26,14 +26,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.demo[data-draggable] .blaze-track {
-  cursor: grab;
-}
-
-.demo[data-draggable] .blaze-track:active {
-  cursor: grabbing;
-}
-
 /* Slides fade into the page at both sides. */
 .demo .blaze-track-container {
   position: relative;

@@ -89,7 +89,7 @@ function LayoutShiftSlider({
 }) {
   const ref = useSlider(config, started);
   return (
-    <div className="demo" data-draggable={started || undefined}>
+    <div className="demo">
       <div className="blaze-slider" data-demo={id} ref={ref}>
         <div className="blaze-container">
           <div className="blaze-track-container">
