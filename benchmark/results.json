@@ -1,0 +1,138 @@
+{
+  "cpu": "Apple M4 Max",
+  "slowdown": 6,
+  "chrome": "159.0.8154.113",
+  "runs": 20,
+  "results": {
+    "10": [
+      {
+        "library": "Blaze",
+        "version": "2.0.0-alpha.0",
+        "ms": 4.5,
+        "range": [
+          3.8,
+          5
+        ]
+      },
+      {
+        "library": "Keen",
+        "version": "6.8.6",
+        "ms": 6.1,
+        "range": [
+          5.3,
+          7.3
+        ]
+      },
+      {
+        "library": "Flickity",
+        "version": "3.0.0",
+        "ms": 9.4,
+        "range": [
+          8,
+          10.6
+        ]
+      },
+      {
+        "library": "Embla",
+        "version": "8.6.0",
+        "ms": 9.7,
+        "range": [
+          8.1,
+          10.2
+        ]
+      },
+      {
+        "library": "Glide",
+        "version": "3.7.1",
+        "ms": 11,
+        "range": [
+          9.8,
+          12.1
+        ]
+      },
+      {
+        "library": "Swiper",
+        "version": "14.5.0",
+        "ms": 15.6,
+        "range": [
+          14.2,
+          16.4
+        ]
+      },
+      {
+        "library": "Slick",
+        "version": "2.0.0",
+        "ms": 40.9,
+        "range": [
+          38.3,
+          42.7
+        ]
+      }
+    ],
+    "100": [
+      {
+        "library": "Blaze",
+        "version": "2.0.0-alpha.0",
+        "ms": 4.9,
+        "range": [
+          3.8,
+          5.6
+        ]
+      },
+      {
+        "library": "Keen",
+        "version": "6.8.6",
+        "ms": 6.9,
+        "range": [
+          5.7,
+          7.5
+        ]
+      },
+      {
+        "library": "Embla",
+        "version": "8.6.0",
+        "ms": 12,
+        "range": [
+          11.2,
+          12.9
+        ]
+      },
+      {
+        "library": "Glide",
+        "version": "3.7.1",
+        "ms": 14.2,
+        "range": [
+          12.8,
+          15.3
+        ]
+      },
+      {
+        "library": "Flickity",
+        "version": "3.0.0",
+        "ms": 20,
+        "range": [
+          19.1,
+          21.5
+        ]
+      },
+      {
+        "library": "Swiper",
+        "version": "14.5.0",
+        "ms": 21.7,
+        "range": [
+          20.2,
+          22.9
+        ]
+      },
+      {
+        "library": "Slick",
+        "version": "2.0.0",
+        "ms": 75.6,
+        "range": [
+          72.8,
+          79.9
+        ]
+      }
+    ]
+  }
+}

@@ -2,22 +2,32 @@
   "name": "benchmark",
   "private": true,
   "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
-    "bench": "npm run build && npm run preview"
+    "dev": "next dev -p 3030",
+    "build": "next build",
+    "start": "next start -p 3030",
+    "bench": "next build && node run.js",
+    "typecheck": "next typegen && tsc"
   },
   "dependencies": {
-    "@glidejs/glide": "^3.5.2",
-    "embla-carousel": "^7.0.3",
-    "blaze-slider": "^1.8.1",
-    "flickity": "^2.3.0",
-    "keen-slider": "^6.8.3",
-    "swiper": "^7.4.1"
+    "@glidejs/glide": "^3.7.1",
+    "blaze-slider": "link:../blaze-slider",
+    "embla-carousel": "^8.6.0",
+    "flickity": "^3.0.0",
+    "jquery": "^3.8.0",
+    "keen-slider": "^6.8.6",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "slick-carousel": "^2.0.0",
+    "swiper": "^14.5.0"
   },
   "devDependencies": {
-    "typescript": "^5",
-    "vite": "^2.7.2"
+    "@types/node": "^24",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3"
   }
 }

@@ -3,7 +3,7 @@
   "description": "blaze-slider Monorepo",
   "private": true,
   "scripts": {
-    "benchmark": "npm run dev -w benchmark",
+    "benchmark": "pnpm -C blaze-slider build && pnpm -C benchmark bench",
     "build:website": "npm run build -w website",
     "example:react": "pnpm -C blaze-slider build && pnpm -C apps/react-example dev",
     "example:vue": "pnpm -C blaze-slider build && pnpm -C apps/vue-example dev",
