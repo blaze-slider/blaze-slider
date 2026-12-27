@@ -67,69 +67,14 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         description: 'Configuration object for responsive slider behavior',
       },
       {
+        slug: 'api/options',
+        title: 'Options',
+        description: 'Every option, with examples',
+      },
+      {
         slug: 'api/methods',
         title: 'Methods',
         description: 'Control the slider from your own code',
-      },
-    ],
-  },
-  {
-    label: 'Options',
-    pages: [
-      {
-        slug: 'api/slides-to-show',
-        title: 'slidesToShow',
-        description: 'Number of slides visible at once',
-      },
-      {
-        slug: 'api/slides-to-scroll',
-        title: 'slidesToScroll',
-        description: 'Number of slides to scroll per navigation',
-      },
-      {
-        slug: 'api/slide-gap',
-        title: 'slideGap',
-        description: 'Gap between slides',
-      },
-      {
-        slug: 'api/loop',
-        title: 'loop',
-        description: 'Enable infinite looping',
-      },
-      {
-        slug: 'api/draggable',
-        title: 'draggable',
-        description: 'Enable drag/swipe navigation',
-      },
-      {
-        slug: 'api/enable-autoplay',
-        title: 'enableAutoplay',
-        description: 'Enable automatic slide advancement',
-      },
-      {
-        slug: 'api/autoplay-interval',
-        title: 'autoplayInterval',
-        description: 'Time between automatic slides',
-      },
-      {
-        slug: 'api/autoplay-direction',
-        title: 'autoplayDirection',
-        description: 'Direction of automatic slide advancement',
-      },
-      {
-        slug: 'api/stop-autoplay-on-interaction',
-        title: 'stopAutoplayOnInteraction',
-        description: 'Stop autoplay when user interacts',
-      },
-      {
-        slug: 'api/transition-duration',
-        title: 'transitionDuration',
-        description: 'Animation duration for slide transitions',
-      },
-      {
-        slug: 'api/transition-timing-function',
-        title: 'transitionTimingFunction',
-        description: 'Easing function for slide transitions',
       },
     ],
   },

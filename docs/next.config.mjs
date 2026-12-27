@@ -29,6 +29,31 @@ const config = {
         destination: '/docs/javascript',
         permanent: true,
       })),
+      // Each option used to have a page of its own.
+      ...[
+        'slides-to-show',
+        'slides-to-scroll',
+        'slide-gap',
+        'loop',
+        'draggable',
+        'enable-autoplay',
+        'autoplay-interval',
+        'autoplay-direction',
+        'stop-autoplay-on-interaction',
+        'transition-duration',
+        'transition-timing-function',
+      ].flatMap((page) => [
+        {
+          source: `/docs/api/${page}`,
+          destination: `/docs/api/options#${page.replaceAll('-', '')}`,
+          permanent: true,
+        },
+        {
+          source: `/docs/api/${page}.mdx`,
+          destination: '/docs/api/options.mdx',
+          permanent: true,
+        },
+      ]),
     ];
   },
   async rewrites() {
