@@ -14,3 +14,17 @@ export const getOverview = async () =>
 export async function getMarkdown(page: DocsPage) {
   return `# ${page.title}\n\n${await read(`docs/${pageFile(page)}`)}`;
 }
+
+export interface Heading {
+  id: string;
+  title: string;
+}
+
+/** The sections of a page, with the ids that rehype-slug gives them. */
+export async function getHeadings(page: DocsPage): Promise<Heading[]> {
+  const source = await read(`docs/${pageFile(page)}`);
+  return Array.from(source.matchAll(/^## (.+)$/gm), ([, title]) => ({
+    id: title.toLowerCase().replaceAll(' ', '-'),
+    title,
+  }));
+}

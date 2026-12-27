@@ -27,4 +27,4 @@ The live demos use the slider in `../blaze-slider`, not the one on npm. Run
 
 1. Create `content/docs/<slug>.mdx`. Start with a paragraph, not a title.
 2. Add it to `src/lib/pages.ts`. The sidebar, metadata and share image follow
-   from that.
+   from that. `contents: true` lists its sections beside it.

@@ -3,6 +3,8 @@ export interface DocsPage {
   slug: string;
   title: string;
   description: string;
+  /** Whether to list its sections beside it. */
+  contents?: boolean;
 }
 
 /** Every page of the docs, in order. */
@@ -24,6 +26,7 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         slug: 'api/options',
         title: 'Options',
         description: 'Every option, with examples',
+        contents: true,
       },
     ],
   },

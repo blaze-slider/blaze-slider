@@ -1,5 +1,7 @@
 import type { Metadata, ResolvingMetadata } from 'next';
 import { notFound } from 'next/navigation';
+import { Contents } from '@/components/contents';
+import { getHeadings } from '@/lib/markdown';
 import { findPage, pageFile, pages, pageUrl } from '@/lib/pages';
 
 export const dynamicParams = false;
@@ -39,11 +41,14 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   );
 
   return (
-    <article className="pt-14 min-[1120px]:pt-28">
-      <h1 className="text-foreground text-xl leading-6 font-medium tracking-[-0.01em]">
-        {page.title}
-      </h1>
-      <Content />
-    </article>
+    <>
+      {page.contents && <Contents headings={await getHeadings(page)} />}
+      <article className="pt-14 min-[1120px]:pt-28">
+        <h1 className="text-foreground text-xl leading-6 font-medium tracking-[-0.01em]">
+          {page.title}
+        </h1>
+        <Content />
+      </article>
+    </>
   );
 }

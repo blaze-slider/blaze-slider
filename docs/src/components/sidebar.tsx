@@ -3,11 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { repo } from '@/lib/links';
+import { navLinkStyle, repo } from '@/lib/links';
 import { groups, pageUrl } from '@/lib/pages';
-
-const item =
-  'block py-1 text-sm leading-normal text-subtle-foreground outline-offset-2 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 aria-[current]:font-medium aria-[current]:text-foreground max-[1119px]:py-2';
 
 function Links({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -16,7 +13,7 @@ function Links({ onNavigate }: { onNavigate?: () => void }) {
       href={href}
       aria-current={pathname === href ? 'page' : undefined}
       onClick={onNavigate}
-      className={item}
+      className={navLinkStyle}
     >
       {title}
     </Link>
@@ -33,7 +30,12 @@ function Links({ onNavigate }: { onNavigate?: () => void }) {
       ))}
       <ul aria-label="Elsewhere" className="mt-4">
         <li>
-          <a href={repo} target="_blank" rel="noopener" className={item}>
+          <a
+            href={repo}
+            target="_blank"
+            rel="noopener"
+            className={navLinkStyle}
+          >
             GitHub
           </a>
         </li>
