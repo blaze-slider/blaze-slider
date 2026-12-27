@@ -1,4 +1,4 @@
-Call these on the slider. In React and Vue that's the `ref` of `BlazeSlider`, and everywhere else it's what `new BlazeSlider()` returns.
+Call these on the slider. In React, Vue and Solid that's the `ref` of `BlazeSlider`, and everywhere else it's what `new BlazeSlider()` returns.
 
 <Versions legend="Framework">
 <Version name="React">
@@ -52,6 +52,26 @@ const slider = useTemplateRef('slider');
 ```
 
 </Version>
+<Version name="Solid">
+
+```jsx
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
+
+export function Example(props) {
+  let slider;
+
+  return (
+    <>
+      <BlazeSlider ref={slider}>
+        <BlazeTrack>{props.children}</BlazeTrack>
+      </BlazeSlider>
+      <button onClick={() => slider.next()}>Next</button>
+    </>
+  );
+}
+```
+
+</Version>
 </Versions>
 
 ## prev() / next()
@@ -92,11 +112,22 @@ slider.value.next(2); // Move 2 pages right
 ```
 
 </Version>
+<Version name="Solid">
+
+```js
+slider.prev(); // Move 1 page left
+slider.next(); // Move 1 page right
+
+slider.prev(2); // Move 2 pages left
+slider.next(2); // Move 2 pages right
+```
+
+</Version>
 </Versions>
 
 ## onSlide()
 
-Subscribe to slide change events. In React it's a prop, and in Vue it's the event `slide`. The method returns a function to unsubscribe.
+Subscribe to slide change events. In React and Solid it's a prop, and in Vue it's the event `slide`. The method returns a function to unsubscribe.
 
 <Versions legend="Framework">
 <Version name="React">
@@ -146,6 +177,20 @@ function onSlide(pageIndex, firstSlideIndex, lastSlideIndex) {
 ```
 
 </Version>
+<Version name="Solid">
+
+```jsx
+<BlazeSlider
+  onSlide={(pageIndex, firstSlideIndex, lastSlideIndex) => {
+    console.log('Page:', pageIndex);
+    console.log('Visible slides:', firstSlideIndex, 'to', lastSlideIndex);
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
 </Versions>
 
 | Argument          | Description                     |
@@ -180,6 +225,13 @@ slider.value.stopAutoplay();
 ```
 
 </Version>
+<Version name="Solid">
+
+```js
+slider.stopAutoplay();
+```
+
+</Version>
 </Versions>
 
 ## update()
@@ -191,8 +243,8 @@ slider.update({ all: { slidesToShow: 2 } });
 ```
 
 <Callout>
-  The React and Vue components call `update()`, `refresh()` and `destroy()` for
-  you.
+  The React, Vue and Solid components call `update()`, `refresh()` and
+  `destroy()` for you.
 </Callout>
 
 ## refresh()

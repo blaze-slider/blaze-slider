@@ -54,7 +54,7 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       {
         slug: 'solid',
         title: 'Solid',
-        description: 'Use Blaze Slider with Solid',
+        description: 'The Solid components, their props, and server rendering',
       },
     ],
   },

@@ -7,8 +7,9 @@ slideGap: string; // default: '20px'
 Blaze Slider sets this value as the `--slide-gap` CSS variable on the slider element.
 
 <Callout>
-  Without React or Vue, also set `--slide-gap` in your CSS, so nothing moves
-  when the slider starts. See [Layout shifts](/docs/tutorial/layout-shift).
+  Without React, Vue or Solid, also set `--slide-gap` in your CSS, so nothing
+  moves when the slider starts. See [Layout
+  shifts](/docs/tutorial/layout-shift).
 </Callout>
 
 ## Example: 50px gap
@@ -54,6 +55,22 @@ new BlazeSlider(el, {
   }"
 >
   <!-- ... -->
+</BlazeSlider>
+```
+
+</Version>
+<Version name="Solid">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      slideGap: '50px',
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
 </BlazeSlider>
 ```
 
@@ -112,6 +129,22 @@ new BlazeSlider(el, {
   }"
 >
   <!-- ... -->
+</BlazeSlider>
+```
+
+</Version>
+<Version name="Solid">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      slideGap: '1rem',
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
 </BlazeSlider>
 ```
 

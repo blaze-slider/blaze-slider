@@ -71,6 +71,30 @@ new BlazeSlider(el, {
 ```
 
 </Version>
+<Version name="Solid">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      autoplayInterval: 2000,
+      transitionDuration: 300,
+      slidesToShow: 3,
+    },
+    '(max-width: 900px)': {
+      slidesToShow: 2,
+    },
+    '(max-width: 500px)': {
+      slidesToShow: 1,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
 </Versions>
 
 <ExampleSlider
