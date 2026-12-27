@@ -15,14 +15,16 @@ Most slider libraries weren't built with performance in mind. They block the mai
 
 ## Performance
 
-Time to initialize a slider with 10 slides:
+Time to initialize a slider with 10 slides. Shorter is better.
 
-| Library   | Init time | Comparison   |
-| --------- | --------- | ------------ |
-| **Blaze** | **2.1ms** | -            |
-| Glide     | 12.2ms    | 5.8x slower  |
-| Flickity  | 13.3ms    | 6.3x slower  |
-| Swiper    | 29.8ms    | 14.2x slower |
-| Slick     | 60.0ms    | 28.5x slower |
+<Benchmark
+  results={[
+    { library: 'Blaze', ms: 2.1 },
+    { library: 'Glide', ms: 12.2, slower: 5.8 },
+    { library: 'Flickity', ms: 13.3, slower: 6.3 },
+    { library: 'Swiper', ms: 29.8, slower: 14.2 },
+    { library: 'Slick', ms: 60, slower: 28.5 },
+  ]}
+/>
 
 Measured on an Apple M1 Pro with 6x CPU throttling in Chrome 103. All libraries use the same configuration and content. See the [benchmark source](https://github.com/blaze-slider/blaze-slider/tree/main/benchmark).

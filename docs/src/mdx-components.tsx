@@ -8,6 +8,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
+import { Benchmark } from './components/benchmark';
 import { Code, CodeTabs } from './components/code';
 import { Highlight } from './components/highlight';
 import { ExampleSlider, LayoutShiftDemo } from './components/slider';
@@ -140,6 +141,7 @@ const components = {
     </th>
   ),
   td: ({ children }) => <td className={cell}>{children}</td>,
+  Benchmark,
   Callout,
   ExampleSlider,
   LayoutShiftDemo,
