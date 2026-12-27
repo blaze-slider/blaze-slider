@@ -1,7 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state'
   import { fade } from 'svelte/transition'
-  import 'blaze-slider/dist/blaze.css'
   import '../../../style.css'
 
   const { children } = $props()
