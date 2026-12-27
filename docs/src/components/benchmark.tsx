@@ -22,7 +22,8 @@ export function Benchmark({
 	const longest = Math.max(...results.map(({ ms }) => ms));
 	return (
 		<table className="w-full text-[13px] leading-5 tabular-nums">
-			<caption className="caption-bottom pt-6 text-center text-xs [&>p]:my-0 [&>p]:max-w-none [&>p]:text-balance">
+			{/* Starts where the bars do, after the names. */}
+			<caption className="caption-bottom pt-6 pl-14 text-left text-sm [&>p]:my-0 [&>p]:max-w-none [&>p]:text-balance">
 				{children}
 			</caption>
 			<thead className="sr-only">
@@ -39,7 +40,7 @@ export function Benchmark({
 					>
 						<th
 							scope="row"
-							className="py-1 pr-3 text-left [font-weight:inherit] whitespace-nowrap"
+							className="min-w-14 py-1 pr-3 text-left [font-weight:inherit] whitespace-nowrap"
 						>
 							{library}
 						</th>
