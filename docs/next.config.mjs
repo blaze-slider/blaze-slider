@@ -13,6 +13,11 @@ const config = {
   reactStrictMode: true,
   async redirects() {
     return [
+      {
+        source: '/og/docs/:path*/image.png',
+        destination: '/opengraph-image.png',
+        permanent: true,
+      },
       { source: '/docs/installation', destination: '/docs', permanent: true },
       ...[
         'framework',

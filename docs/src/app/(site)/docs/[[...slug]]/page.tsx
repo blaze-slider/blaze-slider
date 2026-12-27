@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, ResolvingMetadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { linkStyle, repo } from '@/lib/links';
@@ -15,7 +15,8 @@ async function getPage({ params }: PageProps<'/docs/[[...slug]]'>) {
 }
 
 export async function generateMetadata(
-  props: PageProps<'/docs/[[...slug]]'>
+  props: PageProps<'/docs/[[...slug]]'>,
+  parent: ResolvingMetadata
 ): Promise<Metadata> {
   const page = await getPage(props);
   return {
@@ -28,7 +29,7 @@ export async function generateMetadata(
       title: page.title,
       description: page.description,
       url: pageUrl(page),
-      images: `/og${pageUrl(page)}/image.png`,
+      images: (await parent).openGraph?.images,
     },
   };
 }
