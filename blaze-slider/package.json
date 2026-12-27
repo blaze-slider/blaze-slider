@@ -111,7 +111,14 @@
   ],
   "author": "Manan Tank",
   "license": "MIT",
+  "homepage": "https://blaze-slider.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blaze-slider/blaze-slider.git",
+    "directory": "blaze-slider"
+  },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "@rollup/plugin-replace": "^6.1.0",
     "@rollup/plugin-terser": "^1.1.0",
     "@solidjs/web": "^2.0.6",
