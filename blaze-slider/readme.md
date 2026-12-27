@@ -60,12 +60,9 @@ See [Benchmark Repo](https://github.com/blaze-slider/blaze-slider/tree/main/benc
 
 You can check out the documentation on the website [blaze-slider.dev](https://blaze-slider.dev/)
 
-The documentation is divided into several sections:
-
-- [Getting Started](https://blaze-slider.dev/docs/intro)
-- [Installation](http://blaze-slider.dev/docs/installation)
-- [Tutorial](https://blaze-slider.dev/docs/category/tutorial)
-- [API Reference](https://blaze-slider.dev/docs/category/api)
+- [Get started](https://blaze-slider.dev/docs)
+- [Configuration](https://blaze-slider.dev/docs/tutorial/config)
+- [Methods](https://blaze-slider.dev/docs/api/methods)
 
 <br/>
 
@@ -125,7 +122,7 @@ Every component takes the props of the element it renders, like `className`. `Bl
 
 ## Other frameworks
 
-Blaze Slider works with every framework. All it needs is the DOM element and a configuration object. [Learn more](https://blaze-slider.dev/docs/framework)
+It also works in [plain JavaScript](https://blaze-slider.dev/docs/javascript), [Vue](https://blaze-slider.dev/docs/vue), [Svelte](https://blaze-slider.dev/docs/svelte) and [Solid](https://blaze-slider.dev/docs/solid).
 
 ## License
 

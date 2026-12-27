@@ -1,4 +1,4 @@
-Blaze Slider works with any framework, or none. Install it, add the markup, then start it.
+Blaze Slider works in React, Vue, Svelte, Solid, or without a framework.
 
 ## Install
 
@@ -31,6 +31,7 @@ bun add blaze-slider
 ```
 
 </Version>
+
 <Version name="CDN">
 
 ```html
@@ -47,34 +48,6 @@ bun add blaze-slider
 ## Usage
 
 <Versions legend="Framework">
-<Version name="JavaScript">
-
-```js
-import BlazeSlider from 'blaze-slider';
-import 'blaze-slider/dist/blaze.css';
-
-new BlazeSlider(document.querySelector('.blaze-slider'), {
-  all: { slidesToShow: 3 },
-  '(max-width: 500px)': { slidesToShow: 1 },
-});
-```
-
-```html
-<div class="blaze-slider">
-  <div class="blaze-container">
-    <div class="blaze-track-container">
-      <div class="blaze-track">
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-      </div>
-    </div>
-  </div>
-</div>
-```
-
-</Version>
 <Version name="React">
 
 ```jsx
@@ -110,13 +83,165 @@ export function Slider() {
 ```
 
 </Version>
+<Version name="JavaScript">
+
+```js
+import BlazeSlider from 'blaze-slider';
+import 'blaze-slider/dist/blaze.css';
+
+new BlazeSlider(document.querySelector('.blaze-slider'), {
+  all: { slidesToShow: 3 },
+  '(max-width: 500px)': { slidesToShow: 1 },
+});
+```
+
+```html
+<div class="blaze-slider">
+  <div class="blaze-container">
+    <div class="blaze-track-container">
+      <div class="blaze-track">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+</Version>
+<Version name="Vue">
+
+```vue
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+import BlazeSlider from 'blaze-slider';
+import 'blaze-slider/dist/blaze.css';
+
+const el = ref(null);
+let slider;
+
+onMounted(() => {
+  slider = new BlazeSlider(el.value, {
+    all: { slidesToShow: 3 },
+  });
+});
+onBeforeUnmount(() => slider.destroy());
+</script>
+
+<template>
+  <div ref="el" class="blaze-slider">
+    <div class="blaze-container">
+      <div class="blaze-track-container">
+        <div class="blaze-track">
+          <div>1</div>
+          <div>2</div>
+          <div>3</div>
+          <div>4</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+```
+
+</Version>
+<Version name="Svelte">
+
+```svelte
+<script>
+  import { onMount } from 'svelte';
+  import BlazeSlider from 'blaze-slider';
+  import 'blaze-slider/dist/blaze.css';
+
+  let el;
+
+  onMount(() => {
+    const slider = new BlazeSlider(el, {
+      all: { slidesToShow: 3 },
+    });
+    return () => slider.destroy();
+  });
+</script>
+
+<div bind:this={el} class="blaze-slider">
+  <div class="blaze-container">
+    <div class="blaze-track-container">
+      <div class="blaze-track">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+</Version>
+<Version name="Solid">
+
+```jsx
+import { onCleanup, onMount } from 'solid-js';
+import BlazeSlider from 'blaze-slider';
+import 'blaze-slider/dist/blaze.css';
+
+export function Slider() {
+  let el;
+
+  onMount(() => {
+    const slider = new BlazeSlider(el, {
+      all: { slidesToShow: 3 },
+    });
+    onCleanup(() => slider.destroy());
+  });
+
+  return (
+    <div ref={el} class="blaze-slider">
+      <div class="blaze-container">
+        <div class="blaze-track-container">
+          <div class="blaze-track">
+            <div>1</div>
+            <div>2</div>
+            <div>3</div>
+            <div>4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+</Version>
 </Versions>
 
-With the CDN, leave out the imports. `BlazeSlider` is a global there.
+<ExampleSlider
+  showNav
+  showPagination
+  config={{
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  }}
+>
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+</ExampleSlider>
+
+With the CDN, use the JavaScript version without the imports. `BlazeSlider` is a global there.
+
+There's no visual style to begin with, so the slides and buttons look the way you make them.
+
+<Callout type="warn">
+  The CSS import is required. The slider won't render correctly without it.
+</Callout>
 
 ## Next steps
 
-- [React](/docs/react) covers the React components.
-- [Setup](/docs/tutorial/setup) covers the markup, and how to add buttons and pagination.
+- Read more about your framework: [React](/docs/react), [JavaScript](/docs/javascript), [Vue](/docs/vue), [Svelte](/docs/svelte) or [Solid](/docs/solid).
 - [Configuration](/docs/tutorial/config) shows how to change the slider at each screen size.
-- [Layout shifts](/docs/tutorial/layout-shift) explains the CSS that keeps your page still while it loads.
+- [Layout shifts](/docs/tutorial/layout-shift) explains the CSS that keeps your page still while it loads. The React components do that for you.
+- [Methods](/docs/api/methods) lets you control the slider from your own code.

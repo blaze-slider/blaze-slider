@@ -1,6 +1,33 @@
-See [BlazeConfig](/docs/api/config) for all available options and how configuration cascading works.
+The options go in one object, by media query. It's the same object in every framework. See [BlazeConfig](/docs/api/config) for all the options, and for how they cascade.
 
 ## Example
+
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      autoplayInterval: 2000,
+      transitionDuration: 300,
+      slidesToShow: 3,
+    },
+    '(max-width: 900px)': {
+      slidesToShow: 2,
+    },
+    '(max-width: 500px)': {
+      slidesToShow: 1,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
 
 ```js
 new BlazeSlider(el, {
@@ -18,6 +45,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   config={{

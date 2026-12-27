@@ -1,0 +1,127 @@
+You don't need a framework. Write the markup, then start the slider on it.
+
+## Install
+
+<Versions legend="Install from">
+<Version name="npm">
+
+```bash
+npm i blaze-slider
+```
+
+</Version>
+<Version name="CDN">
+
+```html
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/blaze-slider@latest/dist/blaze.css"
+/>
+<script src="https://unpkg.com/blaze-slider@latest/dist/blaze-slider.min.js"></script>
+```
+
+</Version>
+</Versions>
+
+## Markup
+
+```html
+<div class="blaze-slider">
+  <div class="blaze-container">
+    <div class="blaze-track-container">
+      <div class="blaze-track">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </div>
+    </div>
+
+    <button class="blaze-prev" aria-label="Previous slide"></button>
+    <div class="blaze-pagination"></div>
+    <button class="blaze-next" aria-label="Next slide"></button>
+  </div>
+</div>
+```
+
+The two buttons and the pagination are optional. They can go anywhere inside `.blaze-slider`, also in elements of your own. The slider adds a button for each page to `.blaze-pagination`.
+
+<Callout type="warn">
+  The `.blaze-track` element must only contain slides. Nothing else can go
+  inside it.
+</Callout>
+
+## Start it
+
+```js
+import BlazeSlider from 'blaze-slider';
+import 'blaze-slider/dist/blaze.css';
+
+const el = document.querySelector('.blaze-slider');
+const slider = new BlazeSlider(el, {
+  all: { slidesToShow: 3 },
+  '(max-width: 500px)': { slidesToShow: 1 },
+});
+```
+
+<ExampleSlider
+  showNav
+  showPagination
+  config={{
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  }}
+>
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+</ExampleSlider>
+
+With the CDN, leave out the imports. `BlazeSlider` is a global there.
+
+| Parameter | Type          | Description                                                             |
+| --------- | ------------- | ----------------------------------------------------------------------- |
+| `el`      | `HTMLElement` | The `.blaze-slider` element. Don't start more than one slider on it.    |
+| `config`  | `BlazeConfig` | Optional. The same object as the `config` prop in the rest of the docs. |
+
+What you get back is the slider, with these [methods](/docs/api/methods). After adding or removing slides, call `refresh()`.
+
+To keep the page still while it loads, also add the CSS from [Layout shifts](/docs/tutorial/layout-shift).
+
+## Several sliders
+
+```js
+document.querySelectorAll('.blaze-slider').forEach((el) => {
+  new BlazeSlider(el, config);
+});
+```
+
+Starting one is so fast that you rarely need to wait until it's in view.
+
+## CDN
+
+There are working examples on CodeSandbox, [with the CDN](https://codesandbox.io/s/blaze-slider-playground-ps0b9u) and [with npm](https://codesandbox.io/s/blaze-slider-npm-playground-hm60ip?file=/src/index.js).
+
+### Builds
+
+| Build       | URL                                                              |
+| ----------- | ---------------------------------------------------------------- |
+| Production  | `https://unpkg.com/blaze-slider@latest/dist/blaze-slider.min.js` |
+| Development | `https://unpkg.com/blaze-slider@latest/dist/blaze-slider.dev.js` |
+| CSS         | `https://unpkg.com/blaze-slider@latest/dist/blaze.css`           |
+
+<Callout>
+  The development build logs warnings for invalid configurations. Use it while
+  building, then switch to the minified version for production.
+</Callout>
+
+To pin a version, replace `latest` with it:
+
+```
+https://unpkg.com/blaze-slider@1.0.0/dist/blaze-slider.min.js
+```
+
+<Callout type="warn">
+  For production, consider self-hosting these files instead of relying on a CDN.
+</Callout>

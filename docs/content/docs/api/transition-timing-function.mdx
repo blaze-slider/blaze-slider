@@ -6,6 +6,26 @@ transitionTimingFunction: string; // default: 'ease'
 
 ## Example: ease (default)
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      transitionTimingFunction: 'ease',
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -15,6 +35,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   showNav
@@ -37,6 +60,26 @@ new BlazeSlider(el, {
 
 ## Example: linear
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      transitionTimingFunction: 'linear',
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -46,6 +89,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   showNav
@@ -68,6 +114,26 @@ new BlazeSlider(el, {
 
 ## Example: Custom cubic-bezier
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      transitionTimingFunction: 'cubic-bezier(.18,.74,.2,1.27)',
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -77,6 +143,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   showNav

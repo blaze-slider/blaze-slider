@@ -11,6 +11,21 @@ const withMDX = createMDX({
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  async redirects() {
+    return [
+      { source: '/docs/installation', destination: '/docs', permanent: true },
+      ...[
+        'framework',
+        'tutorial/setup',
+        'tutorial/initialize',
+        'api/blaze-slider',
+      ].map((page) => ({
+        source: `/docs/${page}`,
+        destination: '/docs/javascript',
+        permanent: true,
+      })),
+    ];
+  },
   async rewrites() {
     return [
       {

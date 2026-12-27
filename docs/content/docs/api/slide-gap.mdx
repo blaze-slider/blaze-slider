@@ -7,11 +7,30 @@ slideGap: string; // default: '20px'
 Blaze Slider sets this value as the `--slide-gap` CSS variable on the slider element.
 
 <Callout>
-  Set `--slide-gap` in CSS to prevent layout shifts. See [Preventing Layout
-  Shifts](/docs/tutorial/layout-shift).
+  Without React, also set `--slide-gap` in your CSS, so nothing moves when the
+  slider starts. See [Layout shifts](/docs/tutorial/layout-shift).
 </Callout>
 
 ## Example: 50px gap
+
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      slideGap: '50px',
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
 
 ```js
 new BlazeSlider(el, {
@@ -21,6 +40,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider config={{ all: { slideGap: '50px', slidesToShow: 3 } }}>
   <div>1</div>
@@ -33,6 +55,25 @@ new BlazeSlider(el, {
 
 ## Example: 1rem gap
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      slideGap: '1rem',
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -41,6 +82,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider config={{ all: { slideGap: '1rem', slidesToShow: 3 } }}>
   <div>1</div>

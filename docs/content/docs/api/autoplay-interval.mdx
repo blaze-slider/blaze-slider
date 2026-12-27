@@ -6,6 +6,26 @@ autoplayInterval: number; // default: 3000
 
 ## Example: 3 seconds (default)
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      autoplayInterval: 3000,
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -15,6 +35,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   config={{
@@ -35,6 +58,26 @@ new BlazeSlider(el, {
 
 ## Example: 1 second
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      autoplayInterval: 1000,
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -44,6 +87,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   config={{

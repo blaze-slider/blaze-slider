@@ -7,17 +7,30 @@ slidesToShow: number; // default: 1
 Blaze Slider sets this value as the `--slides-to-show` CSS variable on the slider element.
 
 <Callout>
-  Set `--slides-to-show` in CSS to prevent layout shifts. See [Preventing Layout
-  Shifts](/docs/tutorial/layout-shift).
+  Without React, also set `--slides-to-show` in your CSS, so nothing moves when
+  the slider starts. See [Layout shifts](/docs/tutorial/layout-shift).
 </Callout>
 
 ## Example: 1 slide (default)
+
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider config={{ all: { slidesToShow: 1 } }}>{/* ... */}</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
 
 ```js
 new BlazeSlider(el, {
   all: { slidesToShow: 1 },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider showNav showPagination config={{ all: { slidesToShow: 1 } }}>
   <div>1</div>
@@ -30,11 +43,24 @@ new BlazeSlider(el, {
 
 ## Example: 3 slides
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider config={{ all: { slidesToShow: 3 } }}>{/* ... */}</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: { slidesToShow: 3 },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider showNav showPagination config={{ all: { slidesToShow: 3 } }}>
   <div>1</div>

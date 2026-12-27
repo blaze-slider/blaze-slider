@@ -3,9 +3,11 @@
 import {
   type ReactNode,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from 'react';
 import { animate, useReducedMotion } from 'motion/react';
 import { slide, Tabs } from './tabs';
@@ -49,7 +51,7 @@ function CopyIcon({ copied }: { copied: boolean }) {
 }
 
 /** Grows or shrinks an element to its new height when `content` changes. */
-function useHeightChange(content: ReactNode) {
+function useHeightChange(content: ReactNode, animated: boolean) {
   const box = useRef<HTMLDivElement>(null);
   const last = useRef(0);
   const reduced = useReducedMotion();
@@ -66,7 +68,7 @@ function useHeightChange(content: ReactNode) {
     style.height = 'auto';
     const from = last.current;
     const to = box.current!.offsetHeight;
-    if (reduced || !from || from === to) return;
+    if (!animated || reduced || !from || from === to) return;
     style.height = `${from}px`;
     const animation = animate(from, to, {
       ...slide,
@@ -78,6 +80,8 @@ function useHeightChange(content: ReactNode) {
       },
     });
     return () => animation.stop();
+    // Not again when only `animated` changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [content, reduced]);
   return box;
 }
@@ -85,13 +89,15 @@ function useHeightChange(content: ReactNode) {
 /** Some code to copy. `tabs` go in a row at the top. */
 export function Code({
   tabs,
+  animated = true,
   children,
 }: {
   tabs?: ReactNode;
+  animated?: boolean;
   children: ReactNode;
 }) {
   const { code, copied, copy } = useCopy();
-  const box = useHeightChange(children);
+  const box = useHeightChange(children, animated);
   return (
     <div className="bg-muted overflow-clip rounded-xl">
       {tabs && <div className="border-b p-2">{tabs}</div>}
@@ -115,7 +121,18 @@ export function Code({
   );
 }
 
-/** Versions of the same code, with a tab for each. */
+/** The last tab picked for each legend, until the page is loaded again. */
+const picks = new Map<string, { name: string; by: string }>();
+const listeners = new Set<() => void>();
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+}
+
+/**
+ * Versions of the same code, with a tab for each. Picking one also picks it
+ * everywhere else, so you only have to choose your framework once.
+ */
 export function CodeTabs({
   legend,
   versions,
@@ -123,15 +140,48 @@ export function CodeTabs({
   legend: string;
   versions: Record<string, ReactNode>;
 }) {
+  const box = useRef<HTMLDivElement>(null);
+  /** Where this was in the window when a tab in it was picked. */
+  const top = useRef<number>(null);
+  const id = useId();
   const names = Object.keys(versions);
-  const [name, setName] = useState(names[0]);
+  const pick = useSyncExternalStore(
+    subscribe,
+    () => picks.get(legend),
+    () => undefined
+  );
+  // Frameworks without components of their own use the JavaScript.
+  const name =
+    [pick?.name, pick && 'JavaScript'].find(
+      (name) => name && names.includes(name)
+    ) ?? names[0];
+
+  // The code above this can get a new height too. Stay under the pointer.
+  useLayoutEffect(() => {
+    if (top.current === null) return;
+    scrollBy({
+      top: box.current!.getBoundingClientRect().top - top.current,
+      behavior: 'instant',
+    });
+    top.current = null;
+  }, [name]);
+
+  function change(name: string) {
+    top.current = box.current!.getBoundingClientRect().top;
+    picks.set(legend, { name, by: id });
+    listeners.forEach((listener) => listener());
+  }
+
   return (
-    <Code
-      tabs={
-        <Tabs legend={legend} names={names} value={name} onChange={setName} />
-      }
-    >
-      {versions[name]}
-    </Code>
+    <div ref={box}>
+      <Code
+        animated={pick?.by === id}
+        tabs={
+          <Tabs legend={legend} names={names} value={name} onChange={change} />
+        }
+      >
+        {versions[name]}
+      </Code>
+    </div>
   );
 }

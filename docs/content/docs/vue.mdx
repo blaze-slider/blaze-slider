@@ -1,0 +1,53 @@
+In Vue, start the slider when your component is on the page, and stop it when it goes away.
+
+```bash
+npm i blaze-slider
+```
+
+## Example
+
+```vue
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+import BlazeSlider from 'blaze-slider';
+import 'blaze-slider/dist/blaze.css';
+
+const el = ref(null);
+let slider;
+
+onMounted(() => {
+  slider = new BlazeSlider(el.value, {
+    all: { slidesToShow: 3 },
+  });
+});
+onBeforeUnmount(() => slider.destroy());
+</script>
+
+<template>
+  <div ref="el" class="blaze-slider">
+    <div class="blaze-container">
+      <div class="blaze-track-container">
+        <div class="blaze-track">
+          <div>1</div>
+          <div>2</div>
+          <div>3</div>
+          <div>4</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+```
+
+<ExampleSlider config={{ all: { slidesToShow: 3 } }}>
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+</ExampleSlider>
+
+## Good to know
+
+- **Buttons and pagination** are elements that you add to the [markup](/docs/javascript#markup).
+- **After adding or removing slides,** call [`refresh()`](/docs/api/methods#refresh). In Vue, wait for `nextTick()` first.
+- **To keep the page still while it loads,** add the CSS from [Layout shifts](/docs/tutorial/layout-shift).

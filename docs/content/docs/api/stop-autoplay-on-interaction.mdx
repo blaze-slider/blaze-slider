@@ -8,6 +8,26 @@ stopAutoplayOnInteraction: boolean; // default: true
 
 Interact with the slider to stop autoplay:
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      stopAutoplayOnInteraction: true,
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -17,6 +37,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   showNav
@@ -41,6 +64,26 @@ new BlazeSlider(el, {
 
 Autoplay continues even after user interaction:
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      stopAutoplayOnInteraction: false,
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -50,6 +93,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   showNav

@@ -6,6 +6,25 @@ draggable: boolean; // default: true
 
 ## Example: Draggable (default)
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      draggable: true,
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -14,6 +33,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider config={{ all: { draggable: true, slidesToShow: 3 } }}>
   <div>1</div>
@@ -28,6 +50,25 @@ new BlazeSlider(el, {
 
 Try dragging - it won't work. Pagination and Navigation buttons are added in this example to allow changing slides since the dragging is disabled.
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      draggable: false,
+      slidesToShow: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -36,6 +77,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   showNav

@@ -1,26 +1,91 @@
-Methods available on a `BlazeSlider` instance. In React, that's the [ref](/docs/react#methods-and-events) of the `BlazeSlider` component.
+Call these on the slider. In React that's the `ref` of `BlazeSlider`, and everywhere else it's what `new BlazeSlider()` returns.
+
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+'use client';
+
+import { useRef } from 'react';
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/react';
+
+export function Example({ children }) {
+  const slider = useRef(null);
+
+  return (
+    <>
+      <BlazeSlider ref={slider}>
+        <BlazeTrack>{children}</BlazeTrack>
+      </BlazeSlider>
+      <button onClick={() => slider.current?.next()}>Next</button>
+    </>
+  );
+}
+```
+
+</Version>
+<Version name="JavaScript">
+
+```js
+const slider = new BlazeSlider(el, config);
+
+nextButton.addEventListener('click', () => slider.next());
+```
+
+</Version>
+</Versions>
 
 ## prev() / next()
 
 Navigate to previous or next slides.
 
+<Versions legend="Framework">
+<Version name="React">
+
 ```js
-const slider = new BlazeSlider(el, config);
+slider.current.prev(); // Move 1 page left
+slider.current.next(); // Move 1 page right
 
-slider.prev(); // Move 1 slide left
-slider.next(); // Move 1 slide right
-
-slider.prev(2); // Move 2 slides left
-slider.next(2); // Move 2 slides right
+slider.current.prev(2); // Move 2 pages left
+slider.current.next(2); // Move 2 pages right
 ```
+
+</Version>
+<Version name="JavaScript">
+
+```js
+slider.prev(); // Move 1 page left
+slider.next(); // Move 1 page right
+
+slider.prev(2); // Move 2 pages left
+slider.next(2); // Move 2 pages right
+```
+
+</Version>
+</Versions>
 
 ## onSlide()
 
-Subscribe to slide change events. Returns an unsubscribe function.
+Subscribe to slide change events. In React it's a prop. The method returns a function to unsubscribe.
+
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  onSlide={(pageIndex, firstSlideIndex, lastSlideIndex) => {
+    console.log('Page:', pageIndex);
+    console.log('Visible slides:', firstSlideIndex, 'to', lastSlideIndex);
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
 
 ```js
-const slider = new BlazeSlider(el, config);
-
 const unsubscribe = slider.onSlide(
   (pageIndex, firstSlideIndex, lastSlideIndex) => {
     console.log('Page:', pageIndex);
@@ -32,6 +97,9 @@ const unsubscribe = slider.onSlide(
 unsubscribe();
 ```
 
+</Version>
+</Versions>
+
 | Argument          | Description                     |
 | ----------------- | ------------------------------- |
 | `pageIndex`       | Current page (pagination) index |
@@ -42,20 +110,41 @@ unsubscribe();
 
 Stop automatic slide advancement.
 
-```js
-const slider = new BlazeSlider(el, config);
+<Versions legend="Framework">
+<Version name="React">
 
+```js
+slider.current.stopAutoplay();
+```
+
+</Version>
+<Version name="JavaScript">
+
+```js
 slider.stopAutoplay();
 ```
+
+</Version>
+</Versions>
 
 ## update()
 
 Change the configuration. The slider keeps showing the same slide.
 
 ```js
-const slider = new BlazeSlider(el, config);
-
 slider.update({ all: { slidesToShow: 2 } });
+```
+
+<Callout>
+  The React components call `update()`, `refresh()` and `destroy()` for you.
+</Callout>
+
+## refresh()
+
+Start over with the current slides, for after you add or remove some. The slider keeps showing the same slide. It's called for you when the width of the window changes.
+
+```js
+slider.refresh();
 ```
 
 ## destroy()
@@ -63,23 +152,5 @@ slider.update({ all: { slidesToShow: 2 } });
 Stop the slider and remove everything it added to the page, like event listeners and pagination buttons. It can't be started again after this.
 
 ```js
-const slider = new BlazeSlider(el, config);
-
 slider.destroy();
 ```
-
-## refresh()
-
-Start over with the current slides, for after you add or remove some. The slider keeps showing the same slide.
-
-```js
-const slider = new BlazeSlider(el, config);
-
-// After modifying slides
-slider.refresh();
-```
-
-<Callout>
-  `refresh()` is called for you when the width of the window changes. The React
-  components also call it when the slides change.
-</Callout>

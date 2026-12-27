@@ -6,6 +6,25 @@ slidesToScroll: number; // default: 1
 
 ## Example: Scroll 1 slide (default)
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      slidesToShow: 3,
+      slidesToScroll: 1,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -14,6 +33,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   showNav
@@ -30,6 +52,25 @@ new BlazeSlider(el, {
 
 ## Example: Scroll 3 slides
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      slidesToShow: 3,
+      slidesToScroll: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -38,6 +79,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   showNav
@@ -65,6 +109,25 @@ Blaze Slider automatically reduces `slidesToScroll` when there aren't enough sli
 
 7 slides, showing 3, scrolling 3. Going from the last page to first scrolls only 1 slide:
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      slidesToShow: 3,
+      slidesToScroll: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -73,6 +136,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   showNav
@@ -92,6 +158,26 @@ new BlazeSlider(el, {
 
 Same setup, but scrolling from page 2 to page 3 scrolls only 1 slide:
 
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      loop: false,
+      slidesToShow: 3,
+      slidesToScroll: 3,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
+
 ```js
 new BlazeSlider(el, {
   all: {
@@ -101,6 +187,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   showNav

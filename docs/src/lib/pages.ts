@@ -16,36 +16,6 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         description: 'Install Blaze Slider and make your first slider',
       },
       {
-        slug: 'installation',
-        title: 'Installation',
-        description: 'Add Blaze Slider to your project via NPM or CDN',
-      },
-      {
-        slug: 'react',
-        title: 'React',
-        description: 'React components for Blaze Slider, and how to use them',
-      },
-      {
-        slug: 'framework',
-        title: 'Other frameworks',
-        description: 'Use Blaze Slider with Vue, Svelte, and other frameworks',
-      },
-    ],
-  },
-  {
-    label: 'Tutorial',
-    pages: [
-      {
-        slug: 'tutorial/setup',
-        title: 'Setup',
-        description: 'Required HTML markup for Blaze Slider',
-      },
-      {
-        slug: 'tutorial/initialize',
-        title: 'Initialize',
-        description: 'How to initialize Blaze Slider on your elements',
-      },
-      {
         slug: 'tutorial/config',
         title: 'Configuration',
         description: 'How to configure Blaze Slider',
@@ -57,14 +27,40 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       },
     ],
   },
+  // Each has a page of its own, for when it gets its own components.
+  {
+    label: 'Frameworks',
+    pages: [
+      {
+        slug: 'react',
+        title: 'React',
+        description: 'The React components, their props, and server rendering',
+      },
+      {
+        slug: 'javascript',
+        title: 'JavaScript',
+        description: 'Use Blaze Slider without a framework, from npm or a CDN',
+      },
+      {
+        slug: 'vue',
+        title: 'Vue',
+        description: 'Use Blaze Slider with Vue',
+      },
+      {
+        slug: 'svelte',
+        title: 'Svelte',
+        description: 'Use Blaze Slider with Svelte',
+      },
+      {
+        slug: 'solid',
+        title: 'Solid',
+        description: 'Use Blaze Slider with Solid',
+      },
+    ],
+  },
   {
     label: 'API',
     pages: [
-      {
-        slug: 'api/blaze-slider',
-        title: 'BlazeSlider',
-        description: 'Constructor for initializing the slider',
-      },
       {
         slug: 'api/config',
         title: 'BlazeConfig',
@@ -73,7 +69,7 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       {
         slug: 'api/methods',
         title: 'Methods',
-        description: 'Instance methods for controlling the slider',
+        description: 'Control the slider from your own code',
       },
     ],
   },

@@ -15,7 +15,7 @@ export function GET() {
 
   return new Response(`# Blaze Slider
 
-> A fast, lightweight carousel library for the web, with zero layout shifts. Works with any framework, or none.
+> A fast, lightweight carousel library for the web, with zero layout shifts. Works in React, Vue, Svelte, Solid, or without a framework.
 
 ${sections.join('\n\n')}
 
