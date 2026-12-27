@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { playground, repo } from '@/lib/links';
+import { repo } from '@/lib/links';
 import { groups, pageUrl } from '@/lib/pages';
 
 const item =
@@ -32,11 +32,6 @@ function Links({ onNavigate }: { onNavigate?: () => void }) {
         </ul>
       ))}
       <ul aria-label="Elsewhere" className="mt-4">
-        <li>
-          <a href={playground} target="_blank" rel="noopener" className={item}>
-            Playground
-          </a>
-        </li>
         <li>
           <a href={repo} target="_blank" rel="noopener" className={item}>
             GitHub

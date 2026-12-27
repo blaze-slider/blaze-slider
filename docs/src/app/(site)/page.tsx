@@ -1,6 +1,4 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import mark from '@/app/android-chrome-192x192.png';
 import { Hero } from '@/components/hero';
 import Content from '@/content/home.mdx';
 import { linkStyle } from '@/lib/links';
@@ -9,7 +7,6 @@ export default function HomePage() {
   return (
     <>
       <div className="pt-14 min-[1120px]:pt-28">
-        <Image src={mark} alt="" priority className="mb-5 size-10" />
         <h1 className="text-foreground text-3xl font-medium tracking-[-0.02em]">
           Blaze Slider
         </h1>
