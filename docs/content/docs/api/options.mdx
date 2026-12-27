@@ -228,13 +228,12 @@ const config = {
 
 ## enableAutoplay
 
-Whether the slider automatically advances slides. The default is `false`.
+Whether the slider automatically advances slides. It stops for good once someone uses the slider, like with a drag, a tap or a button. The default is `false`.
 
 ```js
 const config = {
   all: {
     enableAutoplay: true,
-    stopAutoplayOnInteraction: false,
     autoplayInterval: 1500,
     slidesToShow: 3,
   },
@@ -246,7 +245,6 @@ const config = {
     all: {
       slidesToShow: 3,
       enableAutoplay: true,
-      stopAutoplayOnInteraction: false,
       autoplayInterval: 1500,
     },
   }}
@@ -259,12 +257,7 @@ const config = {
   <div>6</div>
 </ExampleSlider>
 
-<Callout>
-  `stopAutoplayOnInteraction` is disabled in this example to keep autoplay
-  running after interaction.
-</Callout>
-
-<div className="h-2" />
+<div className="h-6" />
 
 ---
 
@@ -339,49 +332,6 @@ const config = {
 </ExampleSlider>
 
 <div className="h-6" />
-
----
-
-<div className="h-6" />
-
-## stopAutoplayOnInteraction
-
-Whether autoplay stops when the user interacts with the slider (drag, swipe, or click). The default is `true`.
-
-Here autoplay continues after an interaction:
-
-```js
-const config = {
-  all: {
-    stopAutoplayOnInteraction: false,
-    enableAutoplay: true,
-    slidesToShow: 3,
-  },
-};
-```
-
-<ExampleSlider
-  config={{
-    all: {
-      slidesToShow: 3,
-      enableAutoplay: true,
-      stopAutoplayOnInteraction: false,
-    },
-  }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-<Callout type="warn">
-  Disabling this can be annoying for users. Use with caution.
-</Callout>
-
-<div className="h-2" />
 
 ---
 

@@ -39,15 +39,6 @@ export interface MediaConfig extends AutomataConfig {
   autoplayDirection: 'to right' | 'to left'
 
   /**
-   * stop the autoplay when user interacts with the slider
-   * either give `true` or `false`
-   * or specify the amount of time in milliseconds after which the slider should resume autoplay after stopping
-   *
-   * default: `true`
-   */
-  stopAutoplayOnInteraction: boolean | number
-
-  /**
    * css transition duration for the scroll effect in milliseconds
    *
    * default: `300`

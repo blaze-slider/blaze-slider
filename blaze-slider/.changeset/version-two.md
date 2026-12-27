@@ -14,6 +14,7 @@ Components for every framework, and dragging with momentum.
 **Breaking changes**
 
 - `enablePagination` is gone. There are dots when the slider has an element with the class `blaze-pagination`, and none without it. To hide them on some screens, use CSS.
+- `stopAutoplayOnInteraction` is gone. Autoplay always stops when someone uses the slider, now also with the keyboard. It doesn't start again when the window gets another size.
 - `transitionTimingFunction` is gone. Every move slows down the way it does after a drag. `transitionDuration` still sets how long it takes with buttons, dots and autoplay.
 - One drag can move several pages, except when one slide shows at a time. `transitionDuration` doesn't change how a drag ends.
 - Without `loop`, `onSlide` is called when the slider stops after a drag, and not when you let go.

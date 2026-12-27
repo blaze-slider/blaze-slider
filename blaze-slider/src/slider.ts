@@ -49,6 +49,8 @@ export class BlazeSlider extends Automata {
   activeButton?: HTMLButtonElement
   passedConfig?: BlazeConfig
   autoplayTimer?: any
+  /** it doesn't start again on refresh */
+  autoplayStopped?: boolean
   /** changes where it stops, if it's still moving after a drag */
   glide?: (slides: number) => boolean
   onSlideCbs?: Set<SlideChangeCallback>
@@ -144,12 +146,15 @@ export class BlazeSlider extends Automata {
   }
 
   stopAutoplay() {
+    this.autoplayStopped = true
     clearInterval(this.autoplayTimer)
   }
 
   /** Changes the configuration, and keeps showing the same slide */
   update(config?: BlazeConfig) {
     this.passedConfig = config
+    // so it can be turned off and on again
+    if (!this.config.enableAutoplay) this.autoplayStopped = false
     this.refresh()
   }
 
@@ -200,7 +205,7 @@ function readConfig(config?: BlazeConfig) {
 
 function teardown(slider: BlazeSlider) {
   slider.listeners.abort()
-  slider.stopAutoplay()
+  clearInterval(slider.autoplayTimer)
   slider.paginationButtons?.forEach((button) => button.remove())
   slider.paginationButtons = undefined
   slider.el.classList.remove('static', START, END)

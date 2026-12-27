@@ -9,7 +9,6 @@ export const defaultConfig: MediaConfig = {
   loop: true,
   // autoplay
   enableAutoplay: false,
-  stopAutoplayOnInteraction: true,
   autoplayInterval: 3000,
   autoplayDirection: 'to left',
   // transition
