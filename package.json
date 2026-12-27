@@ -8,6 +8,8 @@
     "example:react": "pnpm -C blaze-slider build && pnpm -C apps/react-example dev",
     "example:vue": "pnpm -C blaze-slider build && pnpm -C apps/vue-example dev",
     "example:nuxt": "pnpm -C blaze-slider build && pnpm -C apps/nuxt-example dev",
+    "example:svelte": "pnpm -C blaze-slider build && pnpm -C apps/svelte-example dev",
+    "example:sveltekit": "pnpm -C blaze-slider build && pnpm -C apps/sveltekit-example dev",
     "example:solid": "pnpm -C blaze-slider build && pnpm -C apps/solid-example dev",
     "example:solid-ssr": "pnpm -C blaze-slider build && pnpm -C apps/solid-ssr-example dev",
     "example:typescript": "pnpm -C blaze-slider build && pnpm -C apps/typescript-example dev",

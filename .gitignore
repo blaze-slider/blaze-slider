@@ -5,3 +5,4 @@ fixtures/*
 .vscode
 .nuxt
 .output
+.svelte-kit
