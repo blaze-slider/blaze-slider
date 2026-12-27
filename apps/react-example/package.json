@@ -8,7 +8,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "blaze-slider": "link:../../blaze-slider",
+    "blaze-slider": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

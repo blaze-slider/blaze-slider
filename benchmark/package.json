@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@glidejs/glide": "^3.7.1",
-    "blaze-slider": "link:../blaze-slider",
+    "blaze-slider": "workspace:*",
     "embla-carousel": "^8.6.0",
     "flickity": "^3.0.0",
     "geist": "^1.10.0",

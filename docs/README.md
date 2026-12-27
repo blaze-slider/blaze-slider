@@ -10,7 +10,8 @@ pnpm dev
 ```
 
 The live demos use the slider in `../blaze-slider`, not the one on npm. Run
-`pnpm build:slider` again after changing it. `pnpm build` does that by itself.
+`pnpm build:slider` again after changing it. `pnpm build:website` in the root of
+the repo builds both, like Vercel does with [vercel.json](./vercel.json).
 
 ## Where things are
 

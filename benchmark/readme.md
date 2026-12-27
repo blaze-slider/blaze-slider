@@ -7,8 +7,7 @@ Measures how long each library takes to start a slider with 10 slides, and one w
 You need Google Chrome. Close other apps first, because they make the times less steady.
 
 ```sh
-pnpm -C blaze-slider install
-pnpm -C benchmark install
+pnpm install
 pnpm benchmark
 ```
 

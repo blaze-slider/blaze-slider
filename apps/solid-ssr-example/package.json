@@ -10,7 +10,7 @@
   "dependencies": {
     "@solidjs/router": "^2.0.1",
     "@solidjs/web": "^2.0.6",
-    "blaze-slider": "link:../../blaze-slider",
+    "blaze-slider": "workspace:*",
     "solid-js": "^2.0.6"
   },
   "devDependencies": {

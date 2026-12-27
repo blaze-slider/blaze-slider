@@ -8,7 +8,7 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "blaze-slider": "link:../../blaze-slider",
+    "blaze-slider": "workspace:*",
     "nuxt": "^4",
     "vue": "^3.5.48"
   },

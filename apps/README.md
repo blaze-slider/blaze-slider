@@ -6,7 +6,7 @@ and use the build in `../blaze-slider/dist`.
 From the root of the repo:
 
 ```bash
-pnpm -C apps install
+pnpm install
 pnpm example:react
 ```
 
@@ -23,5 +23,8 @@ pnpm example:react
 
 Each of them builds the slider first. To see your changes to it right away, run
 `pnpm -C blaze-slider dev` next to it.
+
+To check all of them, build the slider, and run `pnpm --filter './apps/*' build`
+and `pnpm --filter './apps/*' typecheck`.
 
 The website in `../docs` is the example for React on a server.

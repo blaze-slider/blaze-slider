@@ -14,10 +14,6 @@ permissions: {}
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
 
-defaults:
-  run:
-    working-directory: blaze-slider
-
 jobs:
   test:
     permissions:
@@ -37,17 +33,13 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@v6
-        with:
-          version: 10
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           package-manager-cache: false
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --filter blaze-slider-js --filter blaze-slider
       - uses: changesets/action/select-mode@v2
         id: select-mode
-        with:
-          cwd: blaze-slider
 
   version:
     needs: select-mode
@@ -61,16 +53,12 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@v6
-        with:
-          version: 10
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           package-manager-cache: false
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --filter blaze-slider-js --filter blaze-slider
       - uses: changesets/action/version@v2
-        with:
-          cwd: blaze-slider
 
   pack:
     needs: select-mode
@@ -85,18 +73,15 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@v6
-        with:
-          version: 10
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           package-manager-cache: false
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --filter blaze-slider-js --filter blaze-slider
       # `prepack` builds it
       - uses: changesets/action/pack@v2
         id: pack
         with:
-          cwd: blaze-slider
           publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
 
   publish:
@@ -110,14 +95,11 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@v6
-        with:
-          version: 10
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           package-manager-cache: false
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --filter blaze-slider-js --filter blaze-slider
       - uses: changesets/action/publish@v2
         with:
-          cwd: blaze-slider
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}

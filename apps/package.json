@@ -1,9 +1,0 @@
-{
-  "name": "blaze-slider-examples",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "typecheck": "pnpm -r typecheck",
-    "build": "pnpm -r build"
-  }
-}
