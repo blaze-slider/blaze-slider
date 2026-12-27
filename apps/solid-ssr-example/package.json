@@ -1,0 +1,21 @@
+{
+  "name": "solid-ssr-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.6",
+    "blaze-slider": "link:../../blaze-slider",
+    "solid-js": "^2.0.6"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^8"
+  }
+}
