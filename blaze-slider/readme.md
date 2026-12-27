@@ -14,31 +14,26 @@ They also create layout shifts that negatively impact the UX and [CLS](https://w
 
 ## The Solution
 
-Blaze slider is built to fix these issues. It can initialize the slider incredibly fast. It initializes the slider **30x faster** than the Slick slider, and **15x faster** than the Swiper slider.
+Blaze slider is built to fix these issues. It can initialize the slider incredibly fast. It initializes the slider **9x faster** than the Slick slider, and **3.5x faster** than the Swiper slider.
 
 Blaze Slider allows you to specify the layout configuration via CSS variables which enable slider initialization with <span className='wow'>zero layout shifts!</span> - so that your slider will look exactly the same before and after javascript runs.
 
 ## Benchmark
 
-| Rank | Library   | Time    | Speed              | Layout Shift Fixable? |
-| ---- | --------- | ------- | ------------------ | --------------------- |
-| 1    | Blaze ⚡️ | 1.4ms   | **1**x             | Yes                   |
-| 2    | Keen      | 6.3ms   | **4.5**x _slower_  | Yes - Manually\*      |
-| 3    | Embla     | 7.5ms   | **5.3**x _slower_  | Yes - Manually\*      |
-| 4    | Glide     | 10.0ms  | **7.14**x _slower_ | Yes - Manually\*      |
-| 5    | Flickity  | 12.3ms  | **8.78**x _slower_ | Yes - Manually\*      |
-| 6    | Swiper    | 28.3ms  | **20.2**x _slower_ | Yes - Manually\*      |
-| 7    | Slick     | 49.29ms | **35.2**x _slower_ | Yes - Manually\*      |
+| Library   | Time   | Speed             | Layout Shift Fixable? |
+| --------- | ------ | ----------------- | --------------------- |
+| Blaze ⚡️ | 4.5ms  | **1**x            | Yes                   |
+| Flickity  | 9.4ms  | **2.1**x _slower_ | Yes - Manually\*      |
+| Embla     | 9.7ms  | **2.2**x _slower_ | Yes - Manually\*      |
+| Glide     | 11.0ms | **2.4**x _slower_ | Yes - Manually\*      |
+| Swiper    | 15.6ms | **3.5**x _slower_ | Yes - Manually\*      |
+| Slick     | 40.9ms | **9.1**x _slower_ | Yes - Manually\*      |
 
 Manually\* means that the slider library itself does not provide an idiomatic way to fix the layout shift. You have to manually add CSS to fix the layout shifts
 
 <br/>
 
-<img src='https://raw.githubusercontent.com/blaze-slider/blaze-slider/main/assets/profile.png'/>
-
-<br/>
-
-Benchmark measures the time taken to create a slider with 10 slides by each slider. Benchmark is measured on Apple M1 Pro CPU with 6X slowdown on Google Chrome 103. The Average of 20 runs is taken.
+Benchmark measures the time taken to create a slider with 10 slides by each slider. Benchmark is measured on Apple M4 Max CPU with 6X slowdown on Google Chrome 159. The median of 20 page loads is taken.
 
 See [Benchmark Repo](https://github.com/blaze-slider/blaze-slider/tree/main/benchmark) to see how these libraries are tested
 
@@ -52,7 +47,7 @@ See [Benchmark Repo](https://github.com/blaze-slider/blaze-slider/tree/main/benc
 - Full TypeScript support
 - CSS Media-Query-based Responsive configuration
 - No slide cloning
-- Extremely small bundle size (2kB)
+- Extremely small bundle size (under 4 KB gzipped)
 
 <br/>
 

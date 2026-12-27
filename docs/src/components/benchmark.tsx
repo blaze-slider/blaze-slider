@@ -4,13 +4,11 @@ interface Result {
 	library: string;
 	/** Time to initialize, in milliseconds. */
 	ms: number;
-	/** How many times slower than the first one. */
-	slower?: number;
 }
 
 /**
- * Libraries by how long they take to start. The first one stands out. The
- * children say what was measured.
+ * Libraries by how long they take to start, and how much slower they are than
+ * the first one. The children say what was measured.
  */
 export function Benchmark({
 	results,
@@ -33,7 +31,7 @@ export function Benchmark({
 				</tr>
 			</thead>
 			<tbody>
-				{results.map(({ library, ms, slower }) => (
+				{results.map(({ library, ms }, index) => (
 					<tr
 						key={library}
 						className="group first:text-foreground first:font-medium"
@@ -51,9 +49,9 @@ export function Benchmark({
 									style={{ width: `calc((100% - 4.5rem) * ${ms / longest})` }}
 									className="bg-subtle-foreground group-first:bg-foreground text-background flex h-7 shrink-0 items-center justify-end rounded-md font-medium"
 								>
-									{slower && (
+									{index > 0 && (
 										<span className="px-1.5 max-[359px]:px-0.5 max-[359px]:text-[11px] sm:px-2">
-											{slower}×<span className="sr-only"> slower,</span>
+											{(ms / results[0].ms).toFixed(1)}×<span className="sr-only"> slower,</span>
 										</span>
 									)}
 								</div>
