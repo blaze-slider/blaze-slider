@@ -28,7 +28,20 @@
       "types": "./dist/solid/index.d.ts",
       "default": "./dist/solid/index.js"
     },
+    "./svelte": {
+      "types": "./dist/svelte/index.d.ts",
+      "svelte": "./dist/svelte/index.js",
+      "default": "./dist/svelte/index.js"
+    },
     "./dist/*": "./dist/*"
+  },
+  "imports": {
+    "#count-slides": {
+      "types": "./dist/svelte/count-slides.d.ts",
+      "worker": "./dist/svelte/count-slides.js",
+      "browser": "./dist/svelte/count-slides.browser.js",
+      "default": "./dist/svelte/count-slides.js"
+    }
   },
   "typesVersions": {
     "*": {
@@ -40,6 +53,9 @@
       ],
       "solid": [
         "./dist/solid/index.d.ts"
+      ],
+      "svelte": [
+        "./dist/svelte/index.d.ts"
       ]
     }
   },
@@ -50,17 +66,19 @@
     "*.css"
   ],
   "scripts": {
-    "build": "rimraf dist && tsc -p tsconfig.build.json && rollup -c && npm run build:css",
-    "dev": "tsc -p tsconfig.build.json --watch",
+    "build": "rimraf dist && tsc -p tsconfig.build.json && npm run build:svelte && rollup -c && npm run build:css",
+    "dev": "node --watch-path=src/svelte scripts/build-svelte.js & tsc -p tsconfig.build.json --watch",
+    "build:svelte": "node scripts/build-svelte.js",
     "build:css": "csso src/blaze.css --output dist/blaze.css",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "svelte-check --fail-on-warnings",
     "prepack": "npm run build"
   },
   "peerDependencies": {
     "@solidjs/web": ">=2",
     "react": ">=18",
     "solid-js": ">=1",
+    "svelte": ">=3",
     "vue": ">=3.5"
   },
   "peerDependenciesMeta": {
@@ -71,6 +89,9 @@
       "optional": true
     },
     "solid-js": {
+      "optional": true
+    },
+    "svelte": {
       "optional": true
     },
     "vue": {
@@ -85,7 +106,8 @@
     "gallery",
     "react",
     "vue",
-    "solid"
+    "solid",
+    "svelte"
   ],
   "author": "Manan Tank",
   "license": "MIT",
@@ -93,6 +115,7 @@
     "@rollup/plugin-replace": "^6.1.0",
     "@rollup/plugin-terser": "^1.1.0",
     "@solidjs/web": "^2.0.6",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -103,7 +126,11 @@
     "rimraf": "^6.1.6",
     "rollup": "^4.71.1",
     "solid-js": "^2.0.6",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "svelte2tsx": "^0.7.68",
     "typescript": "^5.9.3",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "vue": "^3.5.48"
   }

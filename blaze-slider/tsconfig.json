@@ -10,7 +10,8 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "paths": { "#count-slides": ["./src/svelte/count-slides.ts"] }
   },
   "include": ["src", "tests"]
 }
