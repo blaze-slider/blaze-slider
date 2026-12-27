@@ -1,4 +1,4 @@
-Options go in one object, by media query. `all` is for every screen. This is where the object goes:
+Each media query can be given a configuration object containing various options. `all` is for every screen.
 
 <Versions legend="Framework">
 <Version name="React">
@@ -12,18 +12,6 @@ const config = {
 export function Slider() {
   return <BlazeSlider config={config}>{/* ... */}</BlazeSlider>;
 }
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-const config = {
-  all: { slidesToShow: 3 },
-  '(max-width: 500px)': { slidesToShow: 1 },
-};
-
-new BlazeSlider(el, config);
 ```
 
 </Version>
@@ -75,31 +63,25 @@ export function Slider() {
 ```
 
 </Version>
+<Version name="JavaScript">
+
+```js
+const config = {
+  all: { slidesToShow: 3 },
+  '(max-width: 500px)': { slidesToShow: 1 },
+};
+
+new BlazeSlider(el, config);
+```
+
+</Version>
 </Versions>
 
-The object is the same in every framework, so the examples below only show that. [Configuration](/docs/tutorial/config) explains how media queries work together.
-
-| Option                                                    | Default     |
-| --------------------------------------------------------- | ----------- |
-| [`slidesToShow`](#slidestoshow)                           | `1`         |
-| [`slidesToScroll`](#slidestoscroll)                       | `1`         |
-| [`slideGap`](#slidegap)                                   | `'20px'`    |
-| [`loop`](#loop)                                           | `true`      |
-| [`draggable`](#draggable)                                 | `true`      |
-| [`enableAutoplay`](#enableautoplay)                       | `false`     |
-| [`autoplayInterval`](#autoplayinterval)                   | `3000`      |
-| [`autoplayDirection`](#autoplaydirection)                 | `'to left'` |
-| [`stopAutoplayOnInteraction`](#stopautoplayoninteraction) | `true`      |
-| [`transitionDuration`](#transitionduration)               | `300`       |
-| [`transitionTimingFunction`](#transitiontimingfunction)   | `'ease'`    |
+<div className="h-18" />
 
 ## slidesToShow
 
-Number of slides visible in the slider at a time.
-
-```ts
-slidesToShow: number; // default: 1
-```
+Number of slides visible in the slider at a time. The default is `1`.
 
 ```js
 const config = {
@@ -118,15 +100,15 @@ const config = {
   <div>6</div>
 </ExampleSlider>
 
+<div className="h-6" />
+
 ---
+
+<div className="h-6" />
 
 ## slidesToScroll
 
-Number of slides to scroll at a time. Buttons, dots and autoplay move by this many, and a drag always stops at a multiple of it.
-
-```ts
-slidesToScroll: number; // default: 1
-```
+Number of slides to scroll at a time. Buttons, dots and autoplay move by this many, and a drag always stops at a multiple of it. The default is `1`.
 
 ```js
 const config = {
@@ -150,15 +132,15 @@ There are fewer pagination dots, because the slider has fewer pages when it scro
 
 When fewer slides are left than that, it only scrolls those. With 7 slides, showing 3 and scrolling 3, the last step is 1 slide.
 
+<div className="h-2" />
+
 ---
+
+<div className="h-6" />
 
 ## slideGap
 
-Gap between slides using any CSS [length unit](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units#lengths).
-
-```ts
-slideGap: string; // default: '20px'
-```
+Gap between slides using any CSS [length unit](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units#lengths). The default is `'20px'`.
 
 ```js
 const config = {
@@ -178,15 +160,15 @@ const config = {
   <div>6</div>
 </ExampleSlider>
 
+<div className="h-6" />
+
 ---
+
+<div className="h-6" />
 
 ## loop
 
-Whether the slider loops infinitely.
-
-```ts
-loop: boolean; // default: true
-```
+Whether the slider loops infinitely. The default is `true`.
 
 Without it, navigation stops at the first and last slides:
 
@@ -208,15 +190,15 @@ const config = {
   <div>6</div>
 </ExampleSlider>
 
+<div className="h-6" />
+
 ---
+
+<div className="h-6" />
 
 ## draggable
 
-Whether the slider can be dragged or swiped. It keeps moving when you let go, then slows down and stops. A faster drag goes further, but never skips a slide when only one shows at a time.
-
-```ts
-draggable: boolean; // default: true
-```
+Whether the slider can be dragged or swiped. It keeps moving when you let go, then slows down and stops. A faster drag goes further, but never skips a slide when only one shows at a time. The default is `true`.
 
 This slider can't be dragged, but the dots still change slides:
 
@@ -238,15 +220,15 @@ const config = {
   <div>6</div>
 </ExampleSlider>
 
+<div className="h-6" />
+
 ---
+
+<div className="h-6" />
 
 ## enableAutoplay
 
-Whether the slider automatically advances slides.
-
-```ts
-enableAutoplay: boolean; // default: false
-```
+Whether the slider automatically advances slides. The default is `false`.
 
 ```js
 const config = {
@@ -282,15 +264,15 @@ const config = {
   running after interaction.
 </Callout>
 
+<div className="h-2" />
+
 ---
+
+<div className="h-6" />
 
 ## autoplayInterval
 
-Time in milliseconds between automatic slide transitions.
-
-```ts
-autoplayInterval: number; // default: 3000
-```
+Time in milliseconds between automatic slide transitions. The default is `3000`.
 
 ```js
 const config = {
@@ -319,15 +301,15 @@ const config = {
   <div>6</div>
 </ExampleSlider>
 
+<div className="h-6" />
+
 ---
+
+<div className="h-6" />
 
 ## autoplayDirection
 
-Direction the slider moves during autoplay.
-
-```ts
-autoplayDirection: 'to left' | 'to right'; // default: 'to left'
-```
+Direction the slider moves during autoplay: `'to left'` or `'to right'`. The default is `'to left'`.
 
 ```js
 const config = {
@@ -356,15 +338,15 @@ const config = {
   <div>6</div>
 </ExampleSlider>
 
+<div className="h-6" />
+
 ---
+
+<div className="h-6" />
 
 ## stopAutoplayOnInteraction
 
-Whether autoplay stops when the user interacts with the slider (drag, swipe, or click).
-
-```ts
-stopAutoplayOnInteraction: boolean; // default: true
-```
+Whether autoplay stops when the user interacts with the slider (drag, swipe, or click). The default is `true`.
 
 Here autoplay continues after an interaction:
 
@@ -399,15 +381,15 @@ const config = {
   Disabling this can be annoying for users. Use with caution.
 </Callout>
 
+<div className="h-2" />
+
 ---
+
+<div className="h-6" />
 
 ## transitionDuration
 
-Duration in milliseconds for the slide transition animation. It's for buttons, dots and autoplay. After a drag, it depends on the speed of the drag.
-
-```ts
-transitionDuration: number; // default: 300
-```
+Duration in milliseconds for the slide transition animation. It's for buttons, dots and autoplay. After a drag, it depends on the speed of the drag. The default is `300`.
 
 ```js
 const config = {
@@ -438,15 +420,15 @@ const config = {
   <div>6</div>
 </ExampleSlider>
 
+<div className="h-6" />
+
 ---
+
+<div className="h-6" />
 
 ## transitionTimingFunction
 
-CSS [transition-timing-function](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-timing-function) for slide animations. Like the duration, it doesn't change how a drag ends.
-
-```ts
-transitionTimingFunction: string; // default: 'ease'
-```
+CSS [transition-timing-function](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-timing-function) for slide animations. Like the duration, it doesn't change how a drag ends. The default is `'ease'`.
 
 ```js
 const config = {

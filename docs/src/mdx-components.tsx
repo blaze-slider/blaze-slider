@@ -133,7 +133,7 @@ const components = {
     </code>
   ),
   table: ({ children }) => (
-    <table className="my-4 w-full text-[13px] leading-[1.6] tabular-nums [&_td:first-child_code]:whitespace-nowrap [&_td:not(:first-child)]:wrap-anywhere">
+    <table className="my-4 w-full text-sm leading-[1.6] tabular-nums [&_td_code]:text-[13px] [&_td:first-child_code]:whitespace-nowrap [&_td:not(:first-child)]:wrap-anywhere">
       {children}
     </table>
   ),

@@ -28,6 +28,11 @@
     overscroll-behavior: contain;
     scrollbar-width: none;
     font-synthesis: none;
+
+    /* As much as above the page. */
+    @media (min-width: 1120px) {
+      scroll-padding-top: 7rem;
+    }
   }
 
   body {
