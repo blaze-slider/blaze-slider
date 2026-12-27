@@ -301,7 +301,8 @@ function construct(config: MediaConfig, slider: BlazeSlider) {
   }
 
   track.style.transitionProperty = 'transform'
-  track.style.transitionTimingFunction = slider.config.transitionTimingFunction
+  // slows down the way it does after a drag
+  track.style.transitionTimingFunction = 'cubic-bezier(.2,.2,.2,1)'
   track.style.transitionDuration = `${slider.config.transitionDuration}ms`
 
   const { slidesToShow, slideGap } = slider.config

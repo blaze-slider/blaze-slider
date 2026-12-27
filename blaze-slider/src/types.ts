@@ -55,15 +55,6 @@ export interface MediaConfig extends AutomataConfig {
   transitionDuration: number
 
   /**
-   * css transition timing function for the scroll effect
-   * {@link https://developer.mozilla.org/en-US/docs/Web/CSS/transition-timing-function}
-   *
-   * default: `"ease"`
-   *
-   *  */
-  transitionTimingFunction: string
-
-  /**
    * Allow dragging the slider via mouse or touch.
    * It keeps its speed when you let go, and slows down to stop at a page
    *

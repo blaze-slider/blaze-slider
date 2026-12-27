@@ -14,7 +14,6 @@ export const defaultConfig: MediaConfig = {
   autoplayDirection: 'to left',
   // transition
   transitionDuration: 300,
-  transitionTimingFunction: 'ease',
   draggable: true,
 }
 

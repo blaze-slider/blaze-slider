@@ -14,7 +14,8 @@ Components for every framework, and dragging with momentum.
 **Breaking changes**
 
 - `enablePagination` is gone. There are dots when the slider has an element with the class `blaze-pagination`, and none without it. To hide them on some screens, use CSS.
-- One drag can move several pages, except when one slide shows at a time. `transitionDuration` and `transitionTimingFunction` don't change how a drag ends.
+- `transitionTimingFunction` is gone. Every move slows down the way it does after a drag. `transitionDuration` still sets how long it takes with buttons, dots and autoplay.
+- One drag can move several pages, except when one slide shows at a time. `transitionDuration` doesn't change how a drag ends.
 - Without `loop`, `onSlide` is called when the slider stops after a drag, and not when you let go.
 - With `loop`, slides move with the CSS `order` property, and stay where they are in the document. Selectors like `:first-child` always match the same slide.
 - `destroy()` removes everything the slider added, and it can't start again. Make a new one instead.

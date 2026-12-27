@@ -13,11 +13,11 @@ test('works', () => {
   const config = createConfig({
     foo: {
       slidesToShow: 5,
-      transitionTimingFunction: 'ease-in',
+      slideGap: '10px',
     },
     bar: {
       slidesToScroll: 3,
-      transitionTimingFunction: 'ease-out',
+      slideGap: '30px',
     },
     bazz: {
       transitionDuration: 10000,
@@ -28,7 +28,7 @@ test('works', () => {
     ...defaultConfig,
     slidesToShow: 5,
     slidesToScroll: 3,
-    transitionTimingFunction: 'ease-out',
+    slideGap: '30px',
   }
 
   expect(config).toEqual(expectedConfig)
