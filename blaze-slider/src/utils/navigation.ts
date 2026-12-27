@@ -1,4 +1,4 @@
-import { BlazeSlider } from '../slider'
+import type { BlazeSlider } from '../slider.ts'
 
 export function handleNavigation(slider: BlazeSlider) {
   const prev = slider.el.querySelector(
@@ -9,15 +9,7 @@ export function handleNavigation(slider: BlazeSlider) {
     '.blaze-next'
   ) as HTMLButtonElement | null
 
-  if (prev) {
-    prev.onclick = () => {
-      slider.prev()
-    }
-  }
-
-  if (next) {
-    next.onclick = () => {
-      slider.next()
-    }
-  }
+  const { signal } = slider.listeners
+  prev?.addEventListener('click', () => slider.prev(), { signal })
+  next?.addEventListener('click', () => slider.next(), { signal })
 }

@@ -17,7 +17,7 @@
     "swiper": "^7.4.1"
   },
   "devDependencies": {
-    "typescript": "^4.4.4",
+    "typescript": "^5",
     "vite": "^2.7.2"
   }
 }

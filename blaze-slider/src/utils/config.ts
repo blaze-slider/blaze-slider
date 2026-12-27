@@ -1,4 +1,4 @@
-import { BlazeConfig, MediaConfig } from '../types'
+import type { BlazeConfig, MediaConfig } from '../types.ts'
 
 export const defaultConfig: MediaConfig = {
   // layout

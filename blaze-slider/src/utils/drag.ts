@@ -1,15 +1,16 @@
-import { BlazeSlider } from '../slider'
-import { Track } from '../types'
-import { disableTransition, enableTransition, updateTransform } from './methods'
+import type { BlazeSlider } from '../slider.ts'
+import type { Track } from '../types.ts'
+import {
+  disableTransition,
+  enableTransition,
+  updateTransform,
+} from './methods.ts'
 
 const slideThreshold = 10
 
 export const isTouch = () => 'ontouchstart' in window
 
-export function handlePointerDown(
-  this: Track,
-  downEvent: PointerEvent | TouchEvent
-) {
+function handlePointerDown(this: Track, downEvent: PointerEvent | TouchEvent) {
   const track = this
   const slider = track.slider
   if (slider.isTransitioning) return
@@ -92,10 +93,11 @@ export function dragSupport(slider: BlazeSlider) {
   const track: Track = slider.track
   track.slider = slider
 
+  const { signal } = slider.listeners
   const event = isTouch() ? 'touchstart' : 'pointerdown'
 
   // @ts-expect-error
-  track.addEventListener(event, handlePointerDown)
+  track.addEventListener(event, handlePointerDown, { signal })
 
   // prevent click default when slider is being dragged or transitioning
   track.addEventListener(
@@ -109,26 +111,28 @@ export function dragSupport(slider: BlazeSlider) {
     },
     {
       capture: true,
+      signal,
     }
   )
 
   // prevent dragging of elements inside the slider
-  track.addEventListener('dragstart', preventDefault)
+  track.addEventListener('dragstart', preventDefault, { signal })
 }
 
 function updateEventListener(
   track: Track,
   method: 'addEventListener' | 'removeEventListener'
 ) {
-  track[method]('contextmenu', handlePointerUp)
+  const options = { signal: track.slider.listeners.signal }
+  track[method]('contextmenu', handlePointerUp, options)
 
   if (isTouch()) {
-    track[method]('touchend', handlePointerUp)
+    track[method]('touchend', handlePointerUp, options)
     // @ts-expect-error
-    track[method]('touchmove', handlePointerMove)
+    track[method]('touchmove', handlePointerMove, options)
   } else {
-    track[method]('pointerup', handlePointerUp)
+    track[method]('pointerup', handlePointerUp, options)
     // @ts-expect-error
-    track[method]('pointermove', handlePointerMove)
+    track[method]('pointermove', handlePointerMove, options)
   }
 }

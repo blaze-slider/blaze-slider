@@ -1,5 +1,5 @@
-import { Automata } from '../automata/automata'
-import { DEV } from '../constants'
+import type { Automata } from '../automata/automata.ts'
+import { DEV } from '../constants.ts'
 
 /**
  * it fixes below scenarios which are wrong (and adds a warning in console in development)

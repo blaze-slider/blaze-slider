@@ -1,6 +1,6 @@
-import { AutomataConfig, State } from '../types'
-import { calculateStates } from './calculateStates'
-import { fixSliderConfig } from '../utils/fixSliderConfig'
+import type { AutomataConfig, State } from '../types.ts'
+import { calculateStates } from './calculateStates.ts'
+import { fixSliderConfig } from '../utils/fixSliderConfig.ts'
 
 export type Transition = [oldStateIndex: number, slideCount: number]
 

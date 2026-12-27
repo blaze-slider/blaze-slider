@@ -1,86 +1,40 @@
+import { readFileSync } from 'node:fs'
 import replace from '@rollup/plugin-replace'
-import { terser } from 'rollup-plugin-terser'
-import typescript from 'rollup-plugin-ts'
+import terser from '@rollup/plugin-terser'
 
-const banner = `/* blaze-slider v1.9.3 by Manan Tank */`
-
-// use this tsconfig to prevent declaration files from being emitted
-// don't emit declaration files for each build - emit just one time when building the ESM bundle
-// so that we don't have the same file 5 times in the dist folder
-const tsNoTypeEmit = typescript({
-  tsconfig: 'tsconfig.nodecl.json',
-})
-
-const input = './src/index.ts'
+const { version } = JSON.parse(readFileSync('package.json', 'utf8'))
+const banner = `/* blaze-slider v${version} by Manan Tank */`
 
 /**
- * CJS bundles are for older bundlers that can not handle CJS modules
- * ESM bundle is for modern bundlers that can handle ES modules
- * modern bundler will choose ESM because we have specified it in pkg.module
- * IIFE bundles can be used directly on browser without any bundlers
+ * tsc has already turned src into ES modules in dist. These are bundles of those:
+ * - iife can be used in a browser with a script tag
+ * - cjs is for tools that can't handle ES modules
  */
-
-const devBuilds = {
-  input: input,
+const bundle = (env, iife, cjs, plugins = []) => ({
+  input: 'dist/index.js',
   output: [
-    // CJS Dev
-    {
-      file: 'dist/blaze-slider.cjs.dev.js',
-      format: 'cjs',
-      exports: 'default',
-      banner,
-    },
-    // IIFE dev
-    {
-      file: 'dist/blaze-slider.dev.js',
-      name: 'BlazeSlider',
-      format: 'iife',
-      banner,
-    },
+    { file: iife, name: 'BlazeSlider', format: 'iife', banner },
+    { file: cjs, format: 'cjs', exports: 'default', banner },
   ],
   plugins: [
-    tsNoTypeEmit,
     replace({
       preventAssignment: true,
-      'process.env.NODE_ENV': '"development"',
+      'process.env.NODE_ENV': JSON.stringify(env),
     }),
+    ...plugins,
   ],
-}
+})
 
-const prodBuilds = {
-  input: input,
-  output: [
-    // IIFE prod
-    {
-      file: 'dist/blaze-slider.min.js',
-      name: 'BlazeSlider',
-      format: 'iife',
-    },
-    // CJS PROD
-    {
-      file: 'dist/blaze-slider.cjs.prod.js',
-      format: 'cjs',
-      exports: 'default',
-    },
-  ],
-  plugins: [
-    tsNoTypeEmit,
-    replace({
-      preventAssignment: true,
-      'process.env.NODE_ENV': '"production"',
-    }),
-    terser({ compress: true }),
-  ],
-}
-
-const esmBuild = {
-  input: input,
-  plugins: [typescript()],
-  output: {
-    file: 'dist/blaze-slider.esm.js',
-    format: 'esm',
-    banner,
-  },
-}
-
-export default [devBuilds, prodBuilds, esmBuild]
+export default [
+  bundle(
+    'development',
+    'dist/blaze-slider.dev.js',
+    'dist/blaze-slider.dev.cjs'
+  ),
+  bundle(
+    'production',
+    'dist/blaze-slider.min.js',
+    'dist/blaze-slider.prod.cjs',
+    [terser()]
+  ),
+]

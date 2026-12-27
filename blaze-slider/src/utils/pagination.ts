@@ -1,4 +1,4 @@
-import { BlazeSlider } from '../slider'
+import type { BlazeSlider } from '../slider.ts'
 
 type Button = HTMLButtonElement & {
   slider: BlazeSlider
@@ -16,6 +16,7 @@ export function handlePagination(slider: BlazeSlider) {
 
   for (let index = 0; index < total; index++) {
     const button = document.createElement('button')
+    button.type = 'button'
     slider.paginationButtons.push(button)
     button.textContent = 1 + index + ''
     button.ariaLabel = `${index + 1} of ${total}`

@@ -1,4 +1,4 @@
-import { BlazeSlider } from './slider'
+import type { BlazeSlider } from './slider.ts'
 
 export type AutomataConfig = {
   loop: boolean

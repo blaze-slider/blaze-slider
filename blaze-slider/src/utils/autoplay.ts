@@ -1,5 +1,5 @@
-import { BlazeSlider } from '../slider'
-import { isTouch } from './drag'
+import type { BlazeSlider } from '../slider.ts'
+import { isTouch } from './drag.ts'
 
 export function handleAutoplay(slider: BlazeSlider) {
   const config = slider.config
@@ -16,7 +16,7 @@ export function handleAutoplay(slider: BlazeSlider) {
       () => {
         clearInterval(slider.autoplayTimer)
       },
-      { once: true }
+      { once: true, signal: slider.listeners.signal }
     )
   }
 }

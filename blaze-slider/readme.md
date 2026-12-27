@@ -69,13 +69,65 @@ The documentation is divided into several sections:
 
 <br/>
 
-## Framework Integrations
+## React
 
-Blaze Slider is framework agnostic - it can work with all frameworks, all it requires is the DOM element on which you want to initialize the slider and configuration object. [Learn More](https://blaze-slider.dev/docs/framework)
+React 18 and newer is supported out of the box, with components from `blaze-slider/react`:
 
-Here are some prebuilt integrations:
+```bash
+npm i blaze-slider
+```
 
-- React - [react-blaze-slider](https://github.com/blaze-slider/blaze-slider/tree/main/blaze-slider-react)
+```jsx
+import {
+  BlazeNext,
+  BlazePagination,
+  BlazePrev,
+  BlazeSlider,
+  BlazeTrack,
+} from 'blaze-slider/react'
+import 'blaze-slider/dist/blaze.css'
+
+export function Example() {
+  return (
+    <BlazeSlider
+      config={{
+        all: { slidesToShow: 3 },
+        '(max-width: 500px)': { slidesToShow: 1 },
+      }}
+    >
+      <BlazeTrack>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </BlazeTrack>
+      <BlazePrev>Previous</BlazePrev>
+      <BlazePagination />
+      <BlazeNext>Next</BlazeNext>
+    </BlazeSlider>
+  )
+}
+```
+
+- **Zero layout shifts by default.** The layout from `config` is in the HTML from the server. You don't have to write any CSS for it.
+- **Slides and `config` can change at any time.** The slider keeps showing the same slide.
+- **Works in server components.** You don't need `'use client'` in the file that uses it.
+
+Every component takes the props of the element it renders, like `className`. `BlazeSlider` also takes:
+
+| Prop      | What it does                                                                       |
+| --------- | ---------------------------------------------------------------------------------- |
+| `config`  | The [configuration object](https://blaze-slider.dev/docs/api/config)               |
+| `onSlide` | Called after every slide change with `(page, firstSlide, lastSlide)`               |
+| `ref`     | The slider, for [methods](https://blaze-slider.dev/docs/api/methods) like `next()` |
+
+### Your own markup
+
+`useBlazeSlider(config)` returns a ref for a `.blaze-slider` element that you render yourself.
+
+## Other frameworks
+
+Blaze Slider works with every framework. All it needs is the DOM element and a configuration object. [Learn more](https://blaze-slider.dev/docs/framework)
 
 ## License
 

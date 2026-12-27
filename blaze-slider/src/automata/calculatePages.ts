@@ -1,5 +1,5 @@
-import { Automata } from './automata'
-import { Page } from '../types'
+import type { Automata } from './automata.ts'
+import type { Page } from '../types.ts'
 
 /**
  * calculate pages and return

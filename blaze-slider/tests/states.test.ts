@@ -186,7 +186,9 @@ describe('loop: true', () => {
   })
 
   test('3 / 4 / * - static', () => {
-    const consoleWarnMock = jest.spyOn(console, 'warn').mockImplementation()
+    const consoleWarnMock = vi
+      .spyOn(console, 'warn')
+      .mockImplementation(() => {})
 
     const slider = new Automata(3, {
       slidesToShow: 4,
