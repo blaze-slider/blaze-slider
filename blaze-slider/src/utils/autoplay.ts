@@ -1,5 +1,4 @@
 import type { BlazeSlider } from '../slider.ts'
-import { isTouch } from './drag.ts'
 
 export function handleAutoplay(slider: BlazeSlider) {
   const config = slider.config
@@ -12,7 +11,7 @@ export function handleAutoplay(slider: BlazeSlider) {
 
   if (config.stopAutoplayOnInteraction) {
     slider.el.addEventListener(
-      isTouch() ? 'touchstart' : 'mousedown',
+      'pointerdown',
       () => {
         clearInterval(slider.autoplayTimer)
       },

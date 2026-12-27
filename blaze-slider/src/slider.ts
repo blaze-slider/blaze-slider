@@ -16,7 +16,7 @@ import {
   wrapNext,
 } from './utils/methods.ts'
 import { handleNavigation } from './utils/navigation.ts'
-import { handlePagination } from './utils/pagination.ts'
+import { handlePagination, setActiveButton } from './utils/pagination.ts'
 import { scrollNext, scrollPrev } from './utils/scroll.ts'
 
 function isTransitioning(
@@ -46,8 +46,11 @@ export class BlazeSlider extends Automata {
   config: MediaConfig
   isDragging: boolean
   paginationButtons: HTMLButtonElement[] | undefined
+  activeButton?: HTMLButtonElement
   passedConfig?: BlazeConfig
   autoplayTimer?: any
+  /** changes where it stops, if it's still moving after a drag */
+  glide?: (slides: number) => boolean
   onSlideCbs?: Set<SlideChangeCallback>
   /** stops everything that has to start over on refresh */
   listeners: AbortController
@@ -119,8 +122,9 @@ export class BlazeSlider extends Automata {
       isTransitioning(this)
       return
     }
-    const [prevStateIndex, slideCount] = transition
-    handleStateChange(this, prevStateIndex)
+    const [, slideCount] = transition
+    handleStateChange(this)
+    if (this.glide?.(slideCount)) return
     isTransitioning(this)
     scrollNext(this, slideCount)
   }
@@ -132,8 +136,9 @@ export class BlazeSlider extends Automata {
       isTransitioning(this)
       return
     }
-    const [prevStateIndex, slideCount] = transition
-    handleStateChange(this, prevStateIndex)
+    const [, slideCount] = transition
+    handleStateChange(this)
+    if (this.glide?.(-slideCount)) return
     isTransitioning(this)
     scrollPrev(this, slideCount)
   }
@@ -230,7 +235,7 @@ function showSlide(
 
   if (stateIndex === 0) return
   slider.stateIndex = stateIndex
-  handleStateChange(slider, 0)
+  handleStateChange(slider)
 
   const [firstSlide] = states[stateIndex].page
   if (slider.config.loop) wrapNext(slider, firstSlide)
@@ -243,10 +248,9 @@ function showSlide(
   enableTransition(slider)
 }
 
-function handleStateChange(slider: BlazeSlider, prevStateIndex: number) {
+function handleStateChange(slider: BlazeSlider) {
   const classList = slider.el.classList
   const stateIndex = slider.stateIndex
-  const buttons = slider.paginationButtons
 
   slider.current = slider.slides[slider.states[stateIndex].page[0]]
 
@@ -264,10 +268,7 @@ function handleStateChange(slider: BlazeSlider, prevStateIndex: number) {
     }
   }
 
-  if (buttons) {
-    buttons[prevStateIndex].classList.remove('active')
-    buttons[stateIndex].classList.add('active')
-  }
+  setActiveButton(slider, stateIndex)
 }
 
 function construct(config: MediaConfig, slider: BlazeSlider) {
@@ -281,6 +282,7 @@ function construct(config: MediaConfig, slider: BlazeSlider) {
   slider.dragged = 0
   slider.isDragging = false
   slider.isTransitioning = false
+  slider.glide = undefined
   slider.config = config
 
   constructAutomata(slider, slider.totalSlides, config)

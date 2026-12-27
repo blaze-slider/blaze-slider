@@ -37,7 +37,15 @@ export function handlePagination(slider: BlazeSlider) {
   }
 
   // initially the first button is active
-  slider.paginationButtons[0].classList.add('active')
+  setActiveButton(slider, 0)
+}
+
+export function setActiveButton(slider: BlazeSlider, index: number) {
+  const button = slider.paginationButtons?.[index]
+  if (button === slider.activeButton) return
+  slider.activeButton?.classList.remove('active')
+  button?.classList.add('active')
+  slider.activeButton = button
 }
 
 function handlePaginationButtonClick(this: Button) {

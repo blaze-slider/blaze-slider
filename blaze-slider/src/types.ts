@@ -64,8 +64,8 @@ export interface MediaConfig extends AutomataConfig {
   transitionTimingFunction: string
 
   /**
-   * Allow dragging the slider via mouse or touch
-   *
+   * Allow dragging the slider via mouse or touch.
+   * It keeps its speed when you let go, and slows down to stop at a page
    *
    * default: `true`
    */
@@ -97,8 +97,6 @@ export type State = {
 }
 
 export type Track = HTMLElement & {
-  isScrolled: boolean
-  startMouseClientX: number
   slider: BlazeSlider
 }
 

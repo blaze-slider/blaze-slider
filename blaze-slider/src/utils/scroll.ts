@@ -1,5 +1,4 @@
 import type { BlazeSlider } from '../slider.ts'
-import { isTouch } from './drag.ts'
 import {
   noLoopScroll,
   wrapPrev,
@@ -40,20 +39,7 @@ export function scrollPrev(slider: BlazeSlider, slideCount: number) {
       })
     }
 
-    // if the scroll was done as part of dragging
-    // reset should be done after the dragging is completed
-    if (slider.isDragging) {
-      if (isTouch()) {
-        slider.track.addEventListener('touchend', reset, { once: true, signal })
-      } else {
-        slider.track.addEventListener('pointerup', reset, {
-          once: true,
-          signal,
-        })
-      }
-    } else {
-      rAf(reset)
-    }
+    rAf(reset)
   }
 }
 

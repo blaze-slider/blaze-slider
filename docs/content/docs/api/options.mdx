@@ -122,7 +122,7 @@ const config = {
 
 ## slidesToScroll
 
-Number of slides to scroll when navigating via swipe, drag, or navigation buttons.
+Number of slides to scroll at a time. Buttons, dots and autoplay move by this many, and a drag always stops at a multiple of it.
 
 ```ts
 slidesToScroll: number; // default: 1
@@ -212,7 +212,7 @@ const config = {
 
 ## draggable
 
-Whether the slider can be dragged or swiped.
+Whether the slider can be dragged or swiped. It keeps moving when you let go, then slows down and stops. A faster drag goes further, but never skips a slide when only one shows at a time.
 
 ```ts
 draggable: boolean; // default: true
@@ -403,7 +403,7 @@ const config = {
 
 ## transitionDuration
 
-Duration in milliseconds for the slide transition animation.
+Duration in milliseconds for the slide transition animation. It's for buttons, dots and autoplay. After a drag, it depends on the speed of the drag.
 
 ```ts
 transitionDuration: number; // default: 300
@@ -442,7 +442,7 @@ const config = {
 
 ## transitionTimingFunction
 
-CSS [transition-timing-function](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-timing-function) for slide animations.
+CSS [transition-timing-function](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-timing-function) for slide animations. Like the duration, it doesn't change how a drag ends.
 
 ```ts
 transitionTimingFunction: string; // default: 'ease'
