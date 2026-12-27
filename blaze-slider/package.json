@@ -24,6 +24,10 @@
       "types": "./dist/vue/index.d.ts",
       "default": "./dist/vue/index.js"
     },
+    "./solid": {
+      "types": "./dist/solid/index.d.ts",
+      "default": "./dist/solid/index.js"
+    },
     "./dist/*": "./dist/*"
   },
   "typesVersions": {
@@ -33,6 +37,9 @@
       ],
       "vue": [
         "./dist/vue/index.d.ts"
+      ],
+      "solid": [
+        "./dist/solid/index.d.ts"
       ]
     }
   },
@@ -51,11 +58,19 @@
     "prepack": "npm run build"
   },
   "peerDependencies": {
+    "@solidjs/web": ">=2",
     "react": ">=18",
+    "solid-js": ">=1",
     "vue": ">=3.5"
   },
   "peerDependenciesMeta": {
+    "@solidjs/web": {
+      "optional": true
+    },
     "react": {
+      "optional": true
+    },
+    "solid-js": {
       "optional": true
     },
     "vue": {
@@ -69,13 +84,15 @@
     "carousel",
     "gallery",
     "react",
-    "vue"
+    "vue",
+    "solid"
   ],
   "author": "Manan Tank",
   "license": "MIT",
   "devDependencies": {
     "@rollup/plugin-replace": "^6.1.0",
     "@rollup/plugin-terser": "^1.1.0",
+    "@solidjs/web": "^2.0.6",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -85,6 +102,7 @@
     "react-dom": "^19.3.1",
     "rimraf": "^6.1.6",
     "rollup": "^4.71.1",
+    "solid-js": "^2.0.6",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "vue": "^3.5.48"

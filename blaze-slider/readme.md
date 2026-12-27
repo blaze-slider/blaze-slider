@@ -158,9 +158,47 @@ import 'blaze-slider/dist/blaze.css'
 
 `BlazeSlider` emits `slide` after every slide change, and its `ref` has `next()` and `prev()`. [Learn more](https://blaze-slider.dev/docs/vue)
 
+## Solid
+
+The same components are in `blaze-slider/solid`, for Solid 2, with the same support for server rendering:
+
+```jsx
+import {
+  BlazeNext,
+  BlazePagination,
+  BlazePrev,
+  BlazeSlider,
+  BlazeTrack,
+} from 'blaze-slider/solid'
+import 'blaze-slider/dist/blaze.css'
+
+export function Slider() {
+  return (
+    <BlazeSlider
+      config={{
+        all: { slidesToShow: 3 },
+        '(max-width: 500px)': { slidesToShow: 1 },
+      }}
+    >
+      <BlazeTrack>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </BlazeTrack>
+      <BlazePrev>Previous</BlazePrev>
+      <BlazePagination />
+      <BlazeNext>Next</BlazeNext>
+    </BlazeSlider>
+  )
+}
+```
+
+`onSlide` and `ref` are the same as in React. [Learn more](https://blaze-slider.dev/docs/solid)
+
 ## Other frameworks
 
-It also works in [plain JavaScript](https://blaze-slider.dev/docs/javascript), [Svelte](https://blaze-slider.dev/docs/svelte) and [Solid](https://blaze-slider.dev/docs/solid).
+It also works in [plain JavaScript](https://blaze-slider.dev/docs/javascript) and [Svelte](https://blaze-slider.dev/docs/svelte).
 
 ## License
 
