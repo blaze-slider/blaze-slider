@@ -56,10 +56,12 @@ function useHeightChange(content: ReactNode, animated: boolean) {
   const last = useRef(0);
   const reduced = useReducedMotion();
   useEffect(() => {
+    // The ref is already empty if this is called while the page changes.
+    const element = box.current!;
     const observer = new ResizeObserver(() => {
-      last.current = box.current!.offsetHeight;
+      last.current = element.offsetHeight;
     });
-    observer.observe(box.current!);
+    observer.observe(element);
     return () => observer.disconnect();
   }, []);
   useLayoutEffect(() => {
