@@ -2,5 +2,5 @@
 . "$(dirname "$0")/_/husky.sh"
 
 npm run lint
-npm run prettier-staged
+npm run format:check
 npm run test

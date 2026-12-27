@@ -83,7 +83,7 @@ function useHeightChange(content: ReactNode, animated: boolean) {
     });
     return () => animation.stop();
     // Not again when only `animated` changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [content, reduced]);
   return box;
 }

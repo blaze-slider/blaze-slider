@@ -13,12 +13,13 @@
     "example:solid": "pnpm -C blaze-slider build && pnpm -C apps/solid-example dev",
     "example:solid-ssr": "pnpm -C blaze-slider build && pnpm -C apps/solid-ssr-example dev",
     "example:typescript": "pnpm -C blaze-slider build && pnpm -C apps/typescript-example dev",
-    "prettier-staged": "pretty-quick --staged",
-    "lint": "eslint \"**/*.ts\" --fix",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "test": "npm run test -w blaze-slider",
     "dev": "npm run dev -w fixtures/blaze-slider-test",
-    "prepare": "husky install",
-    "prettier": "prettier -w ."
+    "prepare": "husky install"
   },
   "keywords": [],
   "author": "Manan Tank",
@@ -31,18 +32,9 @@
     "docs"
   ],
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^5.8.0",
-    "@typescript-eslint/parser": "^5.8.0",
-    "eslint": "^7.32.0",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-config-prettier": "^8.3.0",
-    "eslint-config-standard": "^16.0.3",
-    "eslint-plugin-import": "^2.25.3",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-prettier": "^4.0.0",
-    "eslint-plugin-promise": "^5.2.0",
     "husky": "^7.0.4",
-    "pretty-quick": "^3.1.3"
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0"
   },
   "version": "0.0.1"
 }
