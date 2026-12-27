@@ -1,17 +1,7 @@
-import {
-  type RefObject,
-  useEffect,
-  useImperativeHandle,
-  useLayoutEffect,
-  useRef,
-  type Ref,
-} from 'react'
+import { type RefObject, useImperativeHandle, useRef, type Ref } from 'react'
 import Slider from '../index.ts'
 import type { BlazeConfig, SlideChangeCallback } from '../types.ts'
-
-/** Runs before the browser paints. React 18 warns about that on a server. */
-const useStartEffect =
-  typeof document === 'undefined' ? useEffect : useLayoutEffect
+import { useStartEffect } from './use-start-effect.ts'
 
 /** Runs a slider on an element for as long as it's on the page. */
 export function useSlider(
@@ -65,4 +55,6 @@ export function useSlider(
     () => slider.current,
     []
   )
+
+  return slider
 }

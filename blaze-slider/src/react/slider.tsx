@@ -1,9 +1,16 @@
 'use client'
 
-import { type ComponentPropsWithoutRef, forwardRef, useId, useRef } from 'react'
+import {
+  type ComponentPropsWithoutRef,
+  forwardRef,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import type Slider from '../index.ts'
 import type { BlazeConfig, SlideChangeCallback } from '../types.ts'
-import { layoutCss } from './layout-css.ts'
+import { SliderContext } from './context.ts'
 import { useSlider } from './use-slider.ts'
 
 export interface BlazeSliderProps extends ComponentPropsWithoutRef<'div'> {
@@ -27,18 +34,25 @@ export const BlazeSlider = forwardRef<Slider | null, BlazeSliderProps>(
   ) {
     const id = useId()
     const element = useRef<HTMLDivElement>(null)
-    useSlider(element, { config, className, onSlide, ref })
-    const css = config && layoutCss(`.blaze-slider[data-blaze="${id}"]`, config)
+    const slider = useSlider(element, { config, className, onSlide, ref })
+    const [slides] = useState({})
+    const context = useMemo(
+      () => ({ id, config, slider, slides }),
+      [id, config, slider, slides]
+    )
+    // The slider sets this again when it starts, for the screen it's on.
+    const start = config?.all?.loop === false ? ' start' : ''
 
     return (
       <div
         {...props}
         ref={element}
         data-blaze={id}
-        className={className ? `blaze-slider ${className}` : 'blaze-slider'}
+        className={`blaze-slider${start}${className ? ` ${className}` : ''}`}
       >
-        {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
-        {children}
+        <SliderContext.Provider value={context}>
+          {children}
+        </SliderContext.Provider>
       </div>
     )
   }

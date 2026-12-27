@@ -1,3 +1,4 @@
+import { PLACEHOLDER } from '../constants.ts'
 import type { BlazeSlider } from '../slider.ts'
 
 type Button = HTMLButtonElement & {
@@ -6,9 +7,15 @@ type Button = HTMLButtonElement & {
 }
 
 export function handlePagination(slider: BlazeSlider) {
-  if (!slider.config.enablePagination || slider.isStatic) return
   const paginationContainer = slider.el.querySelector('.blaze-pagination')
   if (!paginationContainer) return
+
+  // what the server made, for until the slider starts
+  paginationContainer
+    .querySelectorAll(`[${PLACEHOLDER}]`)
+    .forEach((element) => element.remove())
+
+  if (!slider.config.enablePagination || slider.isStatic) return
 
   slider.paginationButtons = []
 

@@ -279,9 +279,8 @@ function construct(config: MediaConfig, slider: BlazeSlider) {
   constructAutomata(slider, slider.totalSlides, config)
   slider.current = slider.slides[0]
 
-  if (!config.loop) {
-    slider.el.classList.add(START)
-  }
+  // it can already be there, from the server
+  slider.el.classList.toggle(START, !config.loop)
 
   if (config.enableAutoplay && !config.loop) {
     if (DEV) {

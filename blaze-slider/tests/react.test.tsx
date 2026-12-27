@@ -8,9 +8,9 @@ import {
   BlazePrev,
   BlazeSlider,
   BlazeTrack,
-  useBlazeSlider,
   type BlazeSliderProps,
 } from '../src/react'
+import { opposites } from '../src/react/media'
 
 // @ts-expect-error - tells react that act is used
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
@@ -262,27 +262,194 @@ test('has its layout in the html from the server, and hydrates', async () => {
   await act(async () => hydrated.unmount())
 })
 
+/** The page as the server sends it. */
+const serve = (node: ReactNode) => {
+  const main = document.createElement('main')
+  main.innerHTML = renderToString(node)
+  return main
+}
+const servedDots = (node: ReactNode) =>
+  serve(node).querySelectorAll('.blaze-pagination button').length
+
+test('has the dots in the html from the server', async () => {
+  const error = vi.spyOn(console, 'error')
+  const node = <Example config={three} />
+  const main = serve(node)
+  page.replaceChildren(main)
+  const served = dots()
+  expect(served.map((dot) => dot.textContent).join('')).toBe('123456')
+  expect(activeDot()).toBe(0)
+  const htmlOf = () => dots().map((dot) => dot.outerHTML)
+  const before = htmlOf()
+
+  const hydrated = await act(async () => hydrateRoot(main, node))
+  // the same buttons, but now they work
+  expect(htmlOf()).toEqual(
+    before.map((html) => html.replace(' data-blaze-placeholder=""', ''))
+  )
+  await act(async () => (dots()[2] as HTMLElement).click())
+  await wait(1000)
+  expect(activeDot()).toBe(2)
+  expect(shown()).toBe('cdefab')
+  expect(error).not.toHaveBeenCalled()
+  await act(async () => hydrated.unmount())
+})
+
+test('the server makes as many dots as the slider', async () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  for (const slides of ['', 'a', 'ab', 'abc', 'abcd', 'abcdefg']) {
+    for (const loop of [true, false]) {
+      for (const slidesToShow of [1, 2, 3]) {
+        for (const slidesToScroll of [1, 2, 3]) {
+          const config = { all: { loop, slidesToShow, slidesToScroll } }
+          const node = <Example key={Math.random()} {...{ slides, config }} />
+          await render(node)
+          expect(servedDots(node)).toBe(dots().length)
+          await act(async () => slider.current!.refresh())
+          expect(servedDots(node)).toBe(dots().length)
+        }
+      }
+    }
+  }
+  warn.mockRestore()
+
+  const hidden = { all: { slidesToShow: 3, enablePagination: false } }
+  expect(servedDots(<Example config={hidden} />)).toBe(0)
+})
+
+test('the server makes dots for the media query with the most', () => {
+  const main = serve(
+    <Example
+      config={{
+        all: { slidesToShow: 3, slidesToScroll: 3 },
+        '(max-width: 900px)': { slidesToShow: 2, slidesToScroll: 2 },
+        '(max-width: 500px)': { slidesToShow: 1, slidesToScroll: 1 },
+        print: { slideGap: '0px' },
+      }}
+    />
+  )
+  const pagination = main.querySelector('.blaze-pagination')!
+  expect(pagination.querySelectorAll('button')).toHaveLength(6)
+  const css = pagination.querySelector('style')!.textContent!
+  expect(css).toContain(':nth-child(n+3){display:none')
+  expect(css).not.toContain('print')
+  // the last query that matches is the one that counts
+  expect(css).toMatch(
+    /@media \(max-width: 900px\)\{@media not all and \(max-width: 500px\)\{[^@]+:nth-child\(n\+4\)/
+  )
+})
+
+test('media queries that change different options are combined', () => {
+  const main = serve(
+    <Example
+      config={{
+        '(max-width: 900px)': { slidesToScroll: 2, slidesToShow: 2 },
+        '(max-width: 500px)': { slidesToShow: 3 },
+      }}
+    />
+  )
+  expect(main.querySelector('.blaze-pagination style')!.textContent).toMatch(
+    /@media \(max-width: 900px\)\{@media \(max-width: 500px\)\{[^@]+:nth-child\(n\+4\)/
+  )
+})
+
+test.each([
+  ['(width < 500px)', ['not all and (width < 500px)']],
+  ['(a) and (b)', ['not all and (a) and (b)']],
+  ['(a) or (b)', ['not all and ((a) or (b))']],
+  ['not (a)', ['(a)']],
+  ['print', ['not print']],
+  ['only screen and (a)', ['not screen and (a)']],
+  ['not screen and (a)', ['screen and (a)']],
+  [
+    'print, (width < min(9px, 1em))',
+    ['not print', 'not all and (width < min(9px, 1em))'],
+  ],
+])('the opposite of %s', (query, expected) => {
+  expect(opposites(query)).toEqual(expected)
+})
+
+test('counts slides in fragments, and takes the number of them', () => {
+  const Slides = () => (
+    <>
+      <div />
+      <div />
+      <div />
+    </>
+  )
+  expect(
+    servedDots(
+      <BlazeSlider>
+        <BlazeTrack>
+          <>
+            <div />
+            {null}
+            <div />
+          </>
+          {false}
+          <div />
+        </BlazeTrack>
+        <BlazePagination />
+      </BlazeSlider>
+    )
+  ).toBe(3)
+  // one component could be any number of slides
+  expect(
+    servedDots(
+      <BlazeSlider>
+        <BlazeTrack>
+          <Slides />
+        </BlazeTrack>
+        <BlazePagination />
+      </BlazeSlider>
+    )
+  ).toBe(0)
+  expect(
+    servedDots(
+      <BlazeSlider>
+        <BlazePagination slides={3} />
+        <BlazeTrack>
+          <Slides />
+        </BlazeTrack>
+      </BlazeSlider>
+    )
+  ).toBe(3)
+})
+
+test('starts at the first page in the html from the server', () => {
+  const el = serve(<Example config={{ all: { loop: false } }} />)
+  expect(el.querySelector('.blaze-slider')!.className).toBe(
+    'blaze-slider start'
+  )
+})
+
+test('buttons and pagination can be added later', async () => {
+  const Later = ({ isShown }: { isShown: boolean }) => (
+    <BlazeSlider ref={slider} config={three}>
+      <BlazeTrack>
+        {[...'abcd'].map((slide) => (
+          <div key={slide}>{slide}</div>
+        ))}
+      </BlazeTrack>
+      {isShown && <BlazeNext />}
+      {isShown && <BlazePagination />}
+    </BlazeSlider>
+  )
+  await render(<Later isShown={false} />)
+  await render(<Later isShown />)
+  expect(dots()).toHaveLength(4)
+  await click('.blaze-next')
+  await wait(1000)
+  expect(activeDot()).toBe(1)
+  await render(<Later isShown={false} />)
+  await render(<Later isShown />)
+  expect(dots()).toHaveLength(4)
+  expect(activeDot()).toBe(1)
+})
+
 test('a config can not close the style element', () => {
   const html = renderToString(
     <Example config={{ all: { slideGap: '</style><script>' } }} />
   )
   expect(html).not.toContain('</style><script>')
-})
-
-test('the hook runs a slider on your own markup', async () => {
-  function Own() {
-    const ref = useBlazeSlider(three)
-    return (
-      <div className="blaze-slider" ref={ref}>
-        <div className="blaze-track">
-          {[1, 2, 3, 4].map((slide) => (
-            <div key={slide}>{slide}</div>
-          ))}
-        </div>
-        <div className="blaze-pagination" />
-      </div>
-    )
-  }
-  await render(<Own />)
-  expect(dots()).toHaveLength(4)
 })

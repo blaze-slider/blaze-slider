@@ -109,7 +109,7 @@ export function Example() {
 }
 ```
 
-- **Zero layout shifts by default.** The layout from `config` is in the HTML from the server. You don't have to write any CSS for it.
+- **Made for server rendering.** The HTML from the server already has the layout from `config` and the pagination buttons, for every media query. Nothing shifts or pops in.
 - **Slides and `config` can change at any time.** The slider keeps showing the same slide.
 - **Works in server components.** You don't need `'use client'` in the file that uses it.
 
@@ -121,9 +121,7 @@ Every component takes the props of the element it renders, like `className`. `Bl
 | `onSlide` | Called after every slide change with `(page, firstSlide, lastSlide)`               |
 | `ref`     | The slider, for [methods](https://blaze-slider.dev/docs/api/methods) like `next()` |
 
-### Your own markup
-
-`useBlazeSlider(config)` returns a ref for a `.blaze-slider` element that you render yourself.
+`BlazePagination` also takes `slides`, the number of slides. It's only needed to have the buttons in the HTML from the server when it comes before `BlazeTrack`, or when all slides are in a single client component.
 
 ## Other frameworks
 
