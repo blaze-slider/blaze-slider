@@ -23,15 +23,15 @@ Blaze Slider solves all of this:
 
 ## Benchmark
 
-| Rank | Library      | Init Time | vs Blaze         |
-| ---- | ------------ | --------- | ---------------- |
-| 1    | **Blaze** ⚡ | 1.4ms     | —                |
-| 2    | Keen         | 6.3ms     | 4.5x slower      |
-| 3    | Embla        | 7.5ms     | 5.3x slower      |
-| 4    | Glide        | 10.0ms    | 7.1x slower      |
-| 5    | Flickity     | 12.3ms    | 8.8x slower      |
-| 6    | Swiper       | 28.3ms    | 20x slower       |
-| 7    | Slick        | 49.3ms    | 35x slower       |
+| Rank | Library      | Init Time | vs Blaze    |
+| ---- | ------------ | --------- | ----------- |
+| 1    | **Blaze** ⚡ | 1.4ms     | —           |
+| 2    | Keen         | 6.3ms     | 4.5x slower |
+| 3    | Embla        | 7.5ms     | 5.3x slower |
+| 4    | Glide        | 10.0ms    | 7.1x slower |
+| 5    | Flickity     | 12.3ms    | 8.8x slower |
+| 6    | Swiper       | 28.3ms    | 20x slower  |
+| 7    | Slick        | 49.3ms    | 35x slower  |
 
 <details>
 <summary>Benchmark methodology</summary>
@@ -57,7 +57,6 @@ Blaze Slider solves all of this:
 - **Unstyled** — No default theme to override
 - **No cloning** — Infinite loop without duplicating slides
 - **TypeScript** — Full type support
-
 
 ## License
 

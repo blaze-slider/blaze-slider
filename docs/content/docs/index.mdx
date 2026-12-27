@@ -51,13 +51,7 @@ bun add blaze-slider
 <Version name="React">
 
 ```jsx
-import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
-  BlazeSlider,
-  BlazeTrack,
-} from 'blaze-slider/react';
+import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/react';
 
 export function Slider() {
   return (
@@ -73,9 +67,7 @@ export function Slider() {
         <div>3</div>
         <div>4</div>
       </BlazeTrack>
-      <BlazePrev>Previous</BlazePrev>
       <BlazePagination />
-      <BlazeNext>Next</BlazeNext>
     </BlazeSlider>
   );
 }
@@ -105,6 +97,7 @@ new BlazeSlider(document.querySelector('.blaze-slider'), {
         <div>4</div>
       </div>
     </div>
+    <div class="blaze-pagination"></div>
   </div>
 </div>
 ```
@@ -114,13 +107,7 @@ new BlazeSlider(document.querySelector('.blaze-slider'), {
 
 ```vue
 <script setup>
-import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
-  BlazeSlider,
-  BlazeTrack,
-} from 'blaze-slider/vue';
+import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
 </script>
 
 <template>
@@ -136,9 +123,7 @@ import {
       <div>3</div>
       <div>4</div>
     </BlazeTrack>
-    <BlazePrev>Previous</BlazePrev>
     <BlazePagination />
-    <BlazeNext>Next</BlazeNext>
   </BlazeSlider>
 </template>
 ```
@@ -148,13 +133,7 @@ import {
 
 ```svelte
 <script>
-  import {
-    BlazeNext,
-    BlazePagination,
-    BlazePrev,
-    BlazeSlider,
-    BlazeTrack,
-  } from 'blaze-slider/svelte';
+  import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
 </script>
 
 <BlazeSlider
@@ -169,9 +148,7 @@ import {
     <div>3</div>
     <div>4</div>
   </BlazeTrack>
-  <BlazePrev>Previous</BlazePrev>
   <BlazePagination />
-  <BlazeNext>Next</BlazeNext>
 </BlazeSlider>
 ```
 
@@ -179,13 +156,7 @@ import {
 <Version name="Solid">
 
 ```jsx
-import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
-  BlazeSlider,
-  BlazeTrack,
-} from 'blaze-slider/solid';
+import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
 
 export function Slider() {
   return (
@@ -201,9 +172,7 @@ export function Slider() {
         <div>3</div>
         <div>4</div>
       </BlazeTrack>
-      <BlazePrev>Previous</BlazePrev>
       <BlazePagination />
-      <BlazeNext>Next</BlazeNext>
     </BlazeSlider>
   );
 }
@@ -213,7 +182,6 @@ export function Slider() {
 </Versions>
 
 <ExampleSlider
-  showNav
   config={{
     all: { slidesToShow: 3 },
     '(max-width: 500px)': { slidesToShow: 1 },

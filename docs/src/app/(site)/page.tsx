@@ -1,22 +1,17 @@
-import Link from 'next/link';
 import { Hero } from '@/components/hero';
 import Content from '@/content/home.mdx';
-import { linkStyle } from '@/lib/links';
 
 export default function HomePage() {
   return (
     <>
       <div className="pt-14 min-[1120px]:pt-28">
-        <h1 className="text-foreground text-3xl font-medium tracking-[-0.02em]">
+        <h1 className="text-foreground text-4xl font-medium tracking-[-0.02em]">
           Blaze Slider
         </h1>
-        <p className="mt-2 max-w-[33rem] text-pretty">
-          A carousel for the web, built for speed. It starts faster than any
-          other slider we’ve measured, never shifts your layout, and weighs
-          about 2 KB.{' '}
-          <Link href="/docs" className={linkStyle}>
-            Get started
-          </Link>
+        <p className="mt-3 max-w-[33rem] text-pretty">
+          An unstyled, lightweight carousel library built for speed. It loops
+          infinitely, scrolls with momentum, renders on the server, and starts
+          with zero layout shifts.
         </p>
       </div>
 

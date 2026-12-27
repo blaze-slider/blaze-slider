@@ -3,13 +3,7 @@ Blaze Slider has components for React 18 and newer. They're in the same package,
 ## Example
 
 ```jsx
-import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
-  BlazeSlider,
-  BlazeTrack,
-} from 'blaze-slider/react';
+import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/react';
 
 export function Example() {
   return (
@@ -22,15 +16,13 @@ export function Example() {
         <div>5</div>
         <div>6</div>
       </BlazeTrack>
-      <BlazePrev>Previous</BlazePrev>
       <BlazePagination />
-      <BlazeNext>Next</BlazeNext>
     </BlazeSlider>
   );
 }
 ```
 
-<ExampleSlider showNav config={{ all: { slidesToShow: 3 } }}>
+<ExampleSlider config={{ all: { slidesToShow: 3 } }}>
   <div>1</div>
   <div>2</div>
   <div>3</div>

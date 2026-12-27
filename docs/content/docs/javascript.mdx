@@ -36,15 +36,12 @@ npm i blaze-slider
         <div>4</div>
       </div>
     </div>
-
-    <button class="blaze-prev" aria-label="Previous slide"></button>
     <div class="blaze-pagination"></div>
-    <button class="blaze-next" aria-label="Next slide"></button>
   </div>
 </div>
 ```
 
-The two buttons and the pagination are optional. They can go anywhere inside `.blaze-slider`, also in elements of your own. The slider adds a button for each page to `.blaze-pagination`.
+The slider adds a button for each page to `.blaze-pagination`. For buttons to the previous and next slides, add a `<button>` with the class `blaze-prev` and one with `blaze-next`. All of these are optional, and can go anywhere inside `.blaze-slider`, also in elements of your own.
 
 <Callout type="warn">
   The `.blaze-track` element must only contain slides. Nothing else can go
@@ -65,7 +62,6 @@ const slider = new BlazeSlider(el, {
 ```
 
 <ExampleSlider
-  showNav
   config={{
     all: { slidesToShow: 3 },
     '(max-width: 500px)': { slidesToShow: 1 },

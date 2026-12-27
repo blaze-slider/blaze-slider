@@ -1,33 +1,14 @@
-## Why Blaze Slider?
+## TLDR;
 
-Most slider libraries weren't built with performance in mind. They block the main thread while they start, and cause layout shifts as elements jump into place. Blaze Slider was designed from the ground up for speed and stability.
-
-## Highlights
-
-- **Works in your framework:** React, Vue, Svelte and Solid components are included, and it also runs in plain JavaScript.
-- **Server rendering (SSR):** slides and pagination are in the HTML, in Next.js, Nuxt, SvelteKit and more.
-- **Fast to start:** initializes 30x faster than Slick and 15x faster than Swiper.
+- **High Performance:** initializes 30x faster than Slick and 15x faster than Swiper.
+- **Zero layout shifts:** slides and pagination are in place before any script runs, so nothing moves when the slider starts.
+- **Looping without cloning:** the loop works without copies, which rules out a whole class of bugs.
+- **Works in any framework or without it:** Use it in React, Vue, Svelte, Solid or with no framework in JavaScript
+- **Works with SSR** slides and pagination buttons are rendered in the HTML in all frameworks
+- **Everything built in:** momentum scrolling, pagination, autoplay - all with media query based responsive configuration
 - **Tiny:** about 2 KB gzipped, which is 19x smaller than Swiper and 5x smaller than Slick.
-- **Everything built in:** touch, drag, autoplay, pagination, navigation and an infinite loop.
-- **No CSS to import:** the components bring what they need in their HTML.
-- **Responsive:** each media query can have its own configuration.
-- **No cloned slides:** the loop works without copies, which rules out a whole class of bugs.
-- **Typed:** full TypeScript support.
-- **No build step needed:** a script tag in your HTML works too.
 
-## Zero layout shifts
-
-With most sliders, the slides and buttons only get to their place when a script runs. With the Blaze Slider components, they're there from the start:
-
-- **The slides have their size.** The HTML already has the CSS for your configuration, on every screen size.
-- **The pagination has its buttons.** They're in the HTML too, the right number of them, so they don't pop in later.
-- **It works with server rendering.** Next.js, Nuxt and SvelteKit send all of it from the server, and there's nothing to set up.
-
-When the slider starts, nothing moves. In plain JavaScript, [a few lines of CSS](/docs/javascript#layout-shifts) keep the slides in place.
-
-## Performance
-
-Time to initialize a slider with 10 slides. Shorter is better.
+<div className="h-6" />
 
 <Benchmark
   results={[
@@ -37,6 +18,7 @@ Time to initialize a slider with 10 slides. Shorter is better.
     { library: 'Swiper', ms: 29.8, slower: 14.2 },
     { library: 'Slick', ms: 60, slower: 28.5 },
   ]}
-/>
-
-Measured on an Apple M1 Pro with 6x CPU throttling in Chrome 103. All libraries use the same configuration and content. See the [benchmark source](https://github.com/blaze-slider/blaze-slider/tree/main/benchmark).
+>
+  Time to initialize a slider with 10 slides.
+  [Benchmark](https://github.com/blaze-slider/blaze-slider/tree/main/benchmark)
+</Benchmark>

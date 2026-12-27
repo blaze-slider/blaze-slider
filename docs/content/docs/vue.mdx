@@ -4,13 +4,7 @@ Blaze Slider has components for Vue 3.5 and newer. They're in the same package, 
 
 ```vue
 <script setup>
-import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
-  BlazeSlider,
-  BlazeTrack,
-} from 'blaze-slider/vue';
+import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
 </script>
 
 <template>
@@ -26,15 +20,12 @@ import {
       <div>3</div>
       <div>4</div>
     </BlazeTrack>
-    <BlazePrev>Previous</BlazePrev>
     <BlazePagination />
-    <BlazeNext>Next</BlazeNext>
   </BlazeSlider>
 </template>
 ```
 
 <ExampleSlider
-  showNav
   config={{
     all: { slidesToShow: 3 },
     '(max-width: 500px)': { slidesToShow: 1 },

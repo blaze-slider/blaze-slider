@@ -1,3 +1,15 @@
+/* Wider than the text. On a phone, that's up to the edges of the screen. */
+.demo {
+  margin-inline: -24px;
+}
+
+/* From here there's room for more, also with links on both sides. */
+@media (min-width: 1200px) {
+  .demo {
+    margin-inline: -48px;
+  }
+}
+
 .demo .blaze-track {
   user-select: none;
 }
@@ -22,42 +34,33 @@
   cursor: grabbing;
 }
 
+/* Slides fade into the page at both sides. */
+.demo .blaze-track-container {
+  position: relative;
+}
+
+.demo .blaze-track-container::before,
+.demo .blaze-track-container::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: 12%;
+  background: linear-gradient(to right, var(--color-background), transparent);
+  pointer-events: none;
+}
+
+.demo .blaze-track-container::after {
+  inset: 0 0 0 auto;
+  scale: -1 1;
+}
+
 .demo-controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
   height: 32px;
   margin-top: 8px;
-}
-
-.demo .blaze-prev,
-.demo .blaze-next {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  color: var(--color-subtle-foreground);
-  transition:
-    color 150ms,
-    background-color 150ms,
-    opacity 150ms;
-}
-
-@media (hover: hover) {
-  .demo .blaze-prev:hover,
-  .demo .blaze-next:hover {
-    background: var(--color-accent);
-    color: var(--color-foreground);
-  }
-}
-
-/* At either end of a slider that doesn't loop. */
-.demo .blaze-slider.start .blaze-prev,
-.demo .blaze-slider.end .blaze-next {
-  opacity: 0.35;
-  pointer-events: none;
 }
 
 .demo .blaze-pagination {
