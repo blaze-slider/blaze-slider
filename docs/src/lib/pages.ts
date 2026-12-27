@@ -25,11 +25,6 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         title: 'Options',
         description: 'Every option, with examples',
       },
-      {
-        slug: 'tutorial/layout-shift',
-        title: 'Layout shifts',
-        description: 'Achieve zero CLS with CSS variables',
-      },
     ],
   },
   {
@@ -39,11 +34,6 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         slug: 'react',
         title: 'React',
         description: 'The React components, their props, and server rendering',
-      },
-      {
-        slug: 'javascript',
-        title: 'JavaScript',
-        description: 'Use Blaze Slider without a framework, from npm or a CDN',
       },
       {
         slug: 'vue',
@@ -59,6 +49,11 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         slug: 'solid',
         title: 'Solid',
         description: 'The Solid components, their props, and server rendering',
+      },
+      {
+        slug: 'javascript',
+        title: 'JavaScript',
+        description: 'Use Blaze Slider without a framework, from npm or a CDN',
       },
     ],
   },

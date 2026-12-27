@@ -79,6 +79,14 @@ const slider = new BlazeSlider(el, {
 
 With the CDN, leave out the imports. `BlazeSlider` is a global there.
 
+There's no visual style to begin with, so the slides and buttons look the way you make them.
+
+<Callout>
+  The CSS file is required here. The framework components have that CSS in their
+  HTML, so they only need the file when your Content Security Policy doesn't
+  allow inline styles.
+</Callout>
+
 | Parameter | Type          | Description                                                             |
 | --------- | ------------- | ----------------------------------------------------------------------- |
 | `el`      | `HTMLElement` | The `.blaze-slider` element. Don't start more than one slider on it.    |
@@ -86,7 +94,57 @@ With the CDN, leave out the imports. `BlazeSlider` is a global there.
 
 What you get back is the slider, to call [methods](#methods) on.
 
-To keep the page still while it loads, also add the CSS from [Layout shifts](/docs/tutorial/layout-shift).
+## Layout shifts
+
+Until the script runs, the browser doesn't know your configuration. It shows one slide at a time, and the slides jump when the slider starts:
+
+<LayoutShiftDemo
+  config={{
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  }}
+>
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+</LayoutShiftDemo>
+
+To prevent that, set the same values in your CSS, for every media query:
+
+```css
+.blaze-slider {
+  --slides-to-show: 3;
+}
+
+@media (max-width: 500px) {
+  .blaze-slider {
+    --slides-to-show: 1;
+  }
+}
+```
+
+Now nothing moves:
+
+<LayoutShiftDemo
+  fixCLS
+  config={{
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  }}
+>
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+</LayoutShiftDemo>
+
+| Variable           | Option                                           |
+| ------------------ | ------------------------------------------------ |
+| `--slides-to-show` | [`slidesToShow`](/docs/api/options#slidestoshow) |
+| `--slide-gap`      | [`slideGap`](/docs/api/options#slidegap)         |
+
+They have to be on the `.blaze-slider` element. With several sliders, give each one a class of its own.
 
 ## Methods
 

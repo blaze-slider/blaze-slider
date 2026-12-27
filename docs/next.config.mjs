@@ -30,6 +30,16 @@ const config = {
         permanent: true,
       })),
       {
+        source: '/docs/tutorial/layout-shift',
+        destination: '/docs/javascript#layout-shifts',
+        permanent: true,
+      },
+      {
+        source: '/docs/tutorial/layout-shift.mdx',
+        destination: '/docs/javascript.mdx',
+        permanent: true,
+      },
+      {
         source: '/docs/api/methods',
         destination: '/docs/javascript#methods',
         permanent: true,
