@@ -114,7 +114,7 @@ Every component takes the props of the element it renders, like `className`. `Bl
 
 | Prop      | What it does                                                                                    |
 | --------- | ----------------------------------------------------------------------------------------------- |
-| `config`  | The [configuration object](https://blaze-slider.dev/docs/api/config)                            |
+| `config`  | The [configuration object](https://blaze-slider.dev/docs/tutorial/config)                       |
 | `onSlide` | Called after every slide change with `(page, firstSlide, lastSlide)`                            |
 | `ref`     | The slider, for [methods](https://blaze-slider.dev/docs/react#methods-and-events) like `next()` |
 

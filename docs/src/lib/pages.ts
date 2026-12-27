@@ -21,6 +21,11 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         description: 'How to configure Blaze Slider',
       },
       {
+        slug: 'api/options',
+        title: 'Options',
+        description: 'Every option, with examples',
+      },
+      {
         slug: 'tutorial/layout-shift',
         title: 'Layout shifts',
         description: 'Achieve zero CLS with CSS variables',
@@ -55,21 +60,6 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         slug: 'solid',
         title: 'Solid',
         description: 'The Solid components, their props, and server rendering',
-      },
-    ],
-  },
-  {
-    label: 'API',
-    pages: [
-      {
-        slug: 'api/config',
-        title: 'BlazeConfig',
-        description: 'Configuration object for responsive slider behavior',
-      },
-      {
-        slug: 'api/options',
-        title: 'Options',
-        description: 'Every option, with examples',
       },
     ],
   },

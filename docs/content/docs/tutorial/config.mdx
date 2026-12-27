@@ -1,4 +1,4 @@
-The options go in one object, by media query. It's the same object in every framework. See [Options](/docs/api/options) for all of them, and [BlazeConfig](/docs/api/config) for how they cascade.
+The configuration is one object. Its keys are media queries, and each value has the [options](/docs/api/options) for that query. It's the same object in every framework.
 
 ## Example
 
@@ -123,19 +123,23 @@ new BlazeSlider(el, {
   <div>8</div>
 </ExampleSlider>
 
-## How It Works
+This shows 3 slides, 2 on tablets and 1 on phones. Everything else is the same on every screen.
 
-The `all` key contains the base configuration. Media query keys override specific properties at different breakpoints.
+## How it works
 
-In the example above:
+- **`all` is for every screen.** It goes first, with the options that you always want.
+- **Other keys are media queries,** the same as in CSS. They only need the options that are different.
+- **The last one that matches wins.** With `max-width`, put larger screens first. With `min-width`, put smaller screens first.
+- **Everything is optional.** An option that you leave out has its [default](/docs/api/options).
 
-- Desktop shows 3 slides with autoplay
-- Tablets (≤900px) show 2 slides
-- Mobile (≤500px) shows 1 slide
+It doesn't have to be about width. Any [media query](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries) works:
 
-All other options (autoplay, transition duration) remain the same across breakpoints.
+```js
+const config = {
+  all: { slidesToShow: 3, enableAutoplay: true },
+  '(orientation: portrait)': { slidesToShow: 1 },
+  '(prefers-reduced-motion)': { enableAutoplay: false },
+};
+```
 
-<Callout>
-  Media queries use the same syntax as CSS. They're evaluated in order, so place
-  larger breakpoints first.
-</Callout>
+In TypeScript, the type of the object is `BlazeConfig`. You can import it from the same place as the slider.
