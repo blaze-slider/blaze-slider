@@ -1,64 +1,80 @@
-Blaze Slider is framework agnostic. It just needs a DOM element and an optional config object.
+For React, there are [ready-made components](/docs/react). With any other framework, Blaze Slider needs a DOM element and an optional config object.
 
-Every framework provides a way to access the underlying DOM element:
+Every framework has a way to get the element:
 
-- React: [Ref API](https://react.dev/learn/referencing-values-with-refs)
 - Vue: [Template Refs](https://vuejs.org/guide/essentials/template-refs.html)
 - Svelte: [bind:this](https://svelte.dev/docs#template-syntax-element-directives-bind-this)
 - Solid: [ref](https://www.solidjs.com/docs/latest/api#ref)
 
-Use these APIs to get the element reference, then initialize with `new BlazeSlider(element, config)`.
+Start the slider with `new BlazeSlider(element, config)` once the element is on the page, and call `destroy()` when it goes away.
 
 <Callout type="warn">
   Don't initialize BlazeSlider on the same element more than once.
 </Callout>
 
-## Example
+## Vue
 
-### React
-
-```js
-// useBlazeSlider.js
-import { useRef, useEffect } from 'react';
+```vue
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import BlazeSlider from 'blaze-slider';
 import 'blaze-slider/dist/blaze.css';
 
-export function useBlazeSlider(config) {
-  const sliderRef = useRef(null);
-  const elRef = useRef(null);
+const el = ref(null);
+let slider;
 
-  useEffect(() => {
-    if (!sliderRef.current && elRef.current) {
-      sliderRef.current = new BlazeSlider(elRef.current, config);
-    }
-  }, []);
-
-  return elRef;
-}
-```
-
-```jsx
-// App.jsx
-import { useBlazeSlider } from './useBlazeSlider';
-
-function App() {
-  const ref = useBlazeSlider({
+onMounted(() => {
+  slider = new BlazeSlider(el.value, {
     all: { slidesToShow: 3 },
   });
+});
+onBeforeUnmount(() => slider.destroy());
+</script>
 
-  return (
-    <div className="blaze-slider" ref={ref}>
-      <div className="blaze-container">
-        <div className="blaze-track-container">
-          <div className="blaze-track">
-            <div>1</div>
-            <div>2</div>
-            <div>3</div>
-            <div>4</div>
-          </div>
+<template>
+  <div ref="el" class="blaze-slider">
+    <div class="blaze-container">
+      <div class="blaze-track-container">
+        <div class="blaze-track">
+          <div>1</div>
+          <div>2</div>
+          <div>3</div>
+          <div>4</div>
         </div>
       </div>
     </div>
-  );
-}
+  </div>
+</template>
+```
+
+## Svelte
+
+```svelte
+<script>
+  import { onMount } from 'svelte';
+  import BlazeSlider from 'blaze-slider';
+  import 'blaze-slider/dist/blaze.css';
+
+  let el;
+
+  onMount(() => {
+    const slider = new BlazeSlider(el, {
+      all: { slidesToShow: 3 },
+    });
+    return () => slider.destroy();
+  });
+</script>
+
+<div bind:this={el} class="blaze-slider">
+  <div class="blaze-container">
+    <div class="blaze-track-container">
+      <div class="blaze-track">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </div>
+    </div>
+  </div>
+</div>
 ```

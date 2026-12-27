@@ -21,10 +21,14 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         description: 'Add Blaze Slider to your project via NPM or CDN',
       },
       {
+        slug: 'react',
+        title: 'React',
+        description: 'React components for Blaze Slider, and how to use them',
+      },
+      {
         slug: 'framework',
-        title: 'Frameworks',
-        description:
-          'Use Blaze Slider with React, Vue, Svelte, and other frameworks',
+        title: 'Other frameworks',
+        description: 'Use Blaze Slider with Vue, Svelte, and other frameworks',
       },
     ],
   },

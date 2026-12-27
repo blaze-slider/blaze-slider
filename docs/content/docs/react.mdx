@@ -1,0 +1,159 @@
+Blaze Slider has components for React 18 and newer. They come with the package, so there's nothing else to install.
+
+```bash
+npm i blaze-slider
+```
+
+## Example
+
+```jsx
+import {
+  BlazeNext,
+  BlazePagination,
+  BlazePrev,
+  BlazeSlider,
+  BlazeTrack,
+} from 'blaze-slider/react';
+import 'blaze-slider/dist/blaze.css';
+
+export function Example() {
+  return (
+    <BlazeSlider config={{ all: { slidesToShow: 3 } }}>
+      <BlazeTrack>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+        <div>5</div>
+        <div>6</div>
+      </BlazeTrack>
+      <BlazePrev>Previous</BlazePrev>
+      <BlazePagination />
+      <BlazeNext>Next</BlazeNext>
+    </BlazeSlider>
+  );
+}
+```
+
+<ExampleSlider showNav showPagination config={{ all: { slidesToShow: 3 } }}>
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+  <div>5</div>
+  <div>6</div>
+</ExampleSlider>
+
+This works in a server component too. You only need `'use client'` for things like `ref` and `onSlide`.
+
+## Components
+
+| Component         | What it is                                                       |
+| ----------------- | ---------------------------------------------------------------- |
+| `BlazeSlider`     | The slider. Everything else goes inside it.                      |
+| `BlazeTrack`      | Holds the slides. Each child is one slide.                       |
+| `BlazePrev`       | A button to the previous slides.                                 |
+| `BlazeNext`       | A button to the next slides.                                     |
+| `BlazePagination` | Gets a button for each page. The current one has class `active`. |
+
+Only `BlazeSlider` and `BlazeTrack` are required. The others can go anywhere inside `BlazeSlider`, also in elements of your own.
+
+They all take the props of the element they render, like `className` and `style`. There's no visual style to begin with, so the slides and buttons look the way you make them.
+
+## Props
+
+`BlazeSlider` takes these on top of the props of a `<div>`:
+
+| Prop      | What it does                                                      |
+| --------- | ----------------------------------------------------------------- |
+| `config`  | The options, by media query. See [BlazeConfig](/docs/api/config). |
+| `onSlide` | Called after every slide change.                                  |
+| `ref`     | The slider, to call [methods](/docs/api/methods) on.              |
+
+## Layout shifts
+
+There are none, and you don't have to do anything for that. The layout from `config` is in the HTML that the server sends, for every media query in it. You can skip the CSS from [Layout shifts](/docs/tutorial/layout-shift).
+
+## Changing slides
+
+Add, remove or reorder slides like any other list, and give each one a `key`. The slider updates by itself and keeps showing the same slide. The same goes for a new `config`.
+
+```jsx
+<BlazeSlider config={{ all: { slidesToShow: columns } }}>
+  <BlazeTrack>
+    {photos.map((photo) => (
+      <img key={photo.id} src={photo.url} alt={photo.alt} />
+    ))}
+  </BlazeTrack>
+</BlazeSlider>
+```
+
+## Methods and events
+
+The `ref` is the slider itself, and not its element. That one is in `slider.current.el`.
+
+```jsx
+'use client';
+
+import { useRef, useState } from 'react';
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/react';
+
+export function Example({ children }) {
+  const slider = useRef(null);
+  const [page, setPage] = useState(0);
+  const next = () => slider.current?.next();
+
+  return (
+    <>
+      <BlazeSlider ref={slider} onSlide={(page) => setPage(page)}>
+        <BlazeTrack>{children}</BlazeTrack>
+      </BlazeSlider>
+      <button onClick={next}>Next</button>
+      <p>Page {page + 1}</p>
+    </>
+  );
+}
+```
+
+`onSlide` gets the same arguments as in [Methods](/docs/api/methods#onslide). In TypeScript, the type for the ref is the default export of `blaze-slider`:
+
+```tsx
+import type Slider from 'blaze-slider';
+
+const slider = useRef<Slider>(null);
+```
+
+## Your own markup
+
+To write the [markup](/docs/tutorial/setup) yourself, use the hook instead. Put the ref it returns on the `.blaze-slider` element.
+
+```jsx
+'use client';
+
+import { useBlazeSlider } from 'blaze-slider/react';
+import 'blaze-slider/dist/blaze.css';
+
+export function Example() {
+  const ref = useBlazeSlider({ all: { slidesToShow: 3 } });
+
+  return (
+    <div className="blaze-slider" ref={ref}>
+      <div className="blaze-container">
+        <div className="blaze-track-container">
+          <div className="blaze-track">
+            <div>1</div>
+            <div>2</div>
+            <div>3</div>
+            <div>4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+<Callout type="warn">
+  The hook can't add the layout to the page before it starts. Add the CSS from
+  [Layout shifts](/docs/tutorial/layout-shift) yourself.
+</Callout>
