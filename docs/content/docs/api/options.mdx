@@ -1,4 +1,67 @@
-All of these go in the config, for every screen or for a single media query. See [BlazeConfig](/docs/api/config).
+Options go in one object, by media query. `all` is for every screen. This is where the object goes:
+
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+const config = {
+  all: { slidesToShow: 3 },
+  '(max-width: 500px)': { slidesToShow: 1 },
+};
+
+export function Slider() {
+  return <BlazeSlider config={config}>{/* ... */}</BlazeSlider>;
+}
+```
+
+</Version>
+<Version name="JavaScript">
+
+```js
+const config = {
+  all: { slidesToShow: 3 },
+  '(max-width: 500px)': { slidesToShow: 1 },
+};
+
+new BlazeSlider(el, config);
+```
+
+</Version>
+<Version name="Vue">
+
+```vue
+<script setup>
+const config = {
+  all: { slidesToShow: 3 },
+  '(max-width: 500px)': { slidesToShow: 1 },
+};
+</script>
+
+<template>
+  <BlazeSlider :config="config">
+    <!-- ... -->
+  </BlazeSlider>
+</template>
+```
+
+</Version>
+<Version name="Solid">
+
+```jsx
+const config = {
+  all: { slidesToShow: 3 },
+  '(max-width: 500px)': { slidesToShow: 1 },
+};
+
+export function Slider() {
+  return <BlazeSlider config={config}>{/* ... */}</BlazeSlider>;
+}
+```
+
+</Version>
+</Versions>
+
+The object is the same in every framework, so the examples below only show that. [BlazeConfig](/docs/api/config) explains how media queries work together.
 
 | Option                                                    | Default     |
 | --------------------------------------------------------- | ----------- |
@@ -23,52 +86,15 @@ Number of slides visible in the slider at a time.
 slidesToShow: number; // default: 1
 ```
 
-Blaze Slider sets this value as the `--slides-to-show` CSS variable on the slider element.
-
-<Callout>
-  Without React, Vue or Solid, also set `--slides-to-show` in your CSS, so
-  nothing moves when the slider starts. See [Layout
-  shifts](/docs/tutorial/layout-shift).
-</Callout>
-
-### 1 slide (default)
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider config={{ all: { slidesToShow: 1 } }}>{/* ... */}</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
 ```js
-new BlazeSlider(el, {
-  all: { slidesToShow: 1 },
-});
+const config = {
+  all: {
+    slidesToShow: 3,
+  },
+};
 ```
 
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider :config="{ all: { slidesToShow: 1 } }">
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider config={{ all: { slidesToShow: 1 } }}>{/* ... */}</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider showNav showPagination config={{ all: { slidesToShow: 1 } }}>
+<ExampleSlider config={{ all: { slidesToShow: 3 } }}>
   <div>1</div>
   <div>2</div>
   <div>3</div>
@@ -77,51 +103,7 @@ new BlazeSlider(el, {
   <div>6</div>
 </ExampleSlider>
 
-### 3 slides
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider config={{ all: { slidesToShow: 3 } }}>{/* ... */}</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: { slidesToShow: 3 },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider :config="{ all: { slidesToShow: 3 } }">
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider config={{ all: { slidesToShow: 3 } }}>{/* ... */}</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider showNav showPagination config={{ all: { slidesToShow: 3 } }}>
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
+---
 
 ## slidesToScroll
 
@@ -131,332 +113,29 @@ Number of slides to scroll when navigating via swipe, drag, or navigation button
 slidesToScroll: number; // default: 1
 ```
 
-### Scroll 1 slide (default)
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      slidesToShow: 3,
-      slidesToScroll: 1,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
 ```js
-new BlazeSlider(el, {
+const config = {
   all: {
-    slidesToShow: 3,
-    slidesToScroll: 1,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      slidesToShow: 3,
-      slidesToScroll: 1,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      slidesToShow: 3,
-      slidesToScroll: 1,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  showNav
-  showPagination
-  config={{ all: { slidesToShow: 3, slidesToScroll: 1 } }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-### Scroll 3 slides
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
-    slidesToShow: 3,
     slidesToScroll: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  showNav
-  showPagination
-  config={{ all: { slidesToShow: 3, slidesToScroll: 3 } }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-<Callout>
-  Notice fewer pagination dots - the slider has fewer pages when scrolling
-  multiple slides at once.
-</Callout>
-
-### Too few slides left, loop enabled
-
-Blaze Slider automatically reduces `slidesToScroll` when there aren't enough slides remaining. Here it has 7 slides, showing 3, scrolling 3. Going from the last page to first scrolls only 1 slide:
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
     slidesToShow: 3,
-    slidesToScroll: 3,
   },
-});
+};
 ```
 
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  showNav
-  showPagination
-  config={{ all: { slidesToShow: 3, slidesToScroll: 3 } }}
->
+<ExampleSlider config={{ all: { slidesToShow: 3, slidesToScroll: 3 } }}>
   <div>1</div>
   <div>2</div>
   <div>3</div>
   <div>4</div>
   <div>5</div>
   <div>6</div>
-  <div>7</div>
 </ExampleSlider>
 
-### Too few slides left, loop disabled
+There are fewer pagination dots, because the slider has fewer pages when it scrolls several slides at once.
 
-Same setup, but scrolling from page 2 to page 3 scrolls only 1 slide:
+When fewer slides are left than that, it only scrolls those. With 7 slides, showing 3 and scrolling 3, the last step is 1 slide.
 
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      loop: false,
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
-    loop: false,
-    slidesToShow: 3,
-    slidesToScroll: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      loop: false,
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      loop: false,
-      slidesToShow: 3,
-      slidesToScroll: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  showNav
-  showPagination
-  config={{ all: { loop: false, slidesToShow: 3, slidesToScroll: 3 } }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-  <div>7</div>
-</ExampleSlider>
+---
 
 ## slideGap
 
@@ -466,78 +145,14 @@ Gap between slides using any CSS [length unit](https://developer.mozilla.org/en-
 slideGap: string; // default: '20px'
 ```
 
-Blaze Slider sets this value as the `--slide-gap` CSS variable on the slider element.
-
-<Callout>
-  Without React, Vue or Solid, also set `--slide-gap` in your CSS, so nothing
-  moves when the slider starts. See [Layout
-  shifts](/docs/tutorial/layout-shift).
-</Callout>
-
-### 50px gap
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      slideGap: '50px',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
 ```js
-new BlazeSlider(el, {
+const config = {
   all: {
     slideGap: '50px',
     slidesToShow: 3,
   },
-});
+};
 ```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      slideGap: '50px',
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      slideGap: '50px',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
 
 <ExampleSlider config={{ all: { slideGap: '50px', slidesToShow: 3 } }}>
   <div>1</div>
@@ -548,79 +163,7 @@ new BlazeSlider(el, {
   <div>6</div>
 </ExampleSlider>
 
-### 1rem gap
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      slideGap: '1rem',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
-    slideGap: '1rem',
-    slidesToShow: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      slideGap: '1rem',
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      slideGap: '1rem',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider config={{ all: { slideGap: '1rem', slidesToShow: 3 } }}>
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
+---
 
 ## loop
 
@@ -630,156 +173,18 @@ Whether the slider loops infinitely.
 loop: boolean; // default: true
 ```
 
-### Loop enabled (default)
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      loop: true,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
+Without it, navigation stops at the first and last slides:
 
 ```js
-new BlazeSlider(el, {
-  all: {
-    loop: true,
-    slidesToShow: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      loop: true,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      loop: true,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  showNav
-  showPagination
-  config={{ all: { loop: true, slidesToShow: 3 } }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-### Loop disabled
-
-Navigation stops at first and last slides:
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      loop: false,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
+const config = {
   all: {
     loop: false,
     slidesToShow: 3,
   },
-});
+};
 ```
 
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      loop: false,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      loop: false,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  showNav
-  showPagination
-  config={{ all: { loop: false, slidesToShow: 3 } }}
->
+<ExampleSlider config={{ all: { loop: false, slidesToShow: 3 } }}>
   <div>1</div>
   <div>2</div>
   <div>3</div>
@@ -787,6 +192,8 @@ new BlazeSlider(el, {
   <div>5</div>
   <div>6</div>
 </ExampleSlider>
+
+---
 
 ## draggable
 
@@ -796,152 +203,18 @@ Whether the slider can be dragged or swiped.
 draggable: boolean; // default: true
 ```
 
-### Draggable (default)
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      draggable: true,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
+This slider can't be dragged, but the dots still change slides:
 
 ```js
-new BlazeSlider(el, {
-  all: {
-    draggable: true,
-    slidesToShow: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      draggable: true,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      draggable: true,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider config={{ all: { draggable: true, slidesToShow: 3 } }}>
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-### Not draggable
-
-Try dragging - it won't work. Pagination and Navigation buttons are added in this example to allow changing slides since the dragging is disabled.
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      draggable: false,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
+const config = {
   all: {
     draggable: false,
     slidesToShow: 3,
   },
-});
+};
 ```
 
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      draggable: false,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      draggable: false,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  showNav
-  showPagination
-  config={{ all: { draggable: false, slidesToShow: 3 } }}
->
+<ExampleSlider config={{ all: { draggable: false, slidesToShow: 3 } }}>
   <div>1</div>
   <div>2</div>
   <div>3</div>
@@ -949,6 +222,8 @@ new BlazeSlider(el, {
   <div>5</div>
   <div>6</div>
 </ExampleSlider>
+
+---
 
 ## enablePagination
 
@@ -958,6 +233,8 @@ Whether the slider makes the pagination buttons.
 enablePagination: boolean; // default: true
 ```
 
+---
+
 ## enableAutoplay
 
 Whether the slider automatically advances slides.
@@ -966,82 +243,18 @@ Whether the slider automatically advances slides.
 enableAutoplay: boolean; // default: false
 ```
 
-### Autoplay enabled
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      stopAutoplayOnInteraction: false,
-      autoplayInterval: 1500,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
 ```js
-new BlazeSlider(el, {
+const config = {
   all: {
     enableAutoplay: true,
     stopAutoplayOnInteraction: false,
     autoplayInterval: 1500,
     slidesToShow: 3,
   },
-});
+};
 ```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      stopAutoplayOnInteraction: false,
-      autoplayInterval: 1500,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      stopAutoplayOnInteraction: false,
-      autoplayInterval: 1500,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
 
 <ExampleSlider
-  showNav
-  showPagination
   config={{
     all: {
       slidesToShow: 3,
@@ -1064,83 +277,7 @@ new BlazeSlider(el, {
   running after interaction.
 </Callout>
 
-### Autoplay disabled (default)
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: false,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
-    enableAutoplay: false,
-    slidesToShow: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: false,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: false,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  showNav
-  showPagination
-  config={{ all: { slidesToShow: 3, enableAutoplay: false } }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
+---
 
 ## autoplayInterval
 
@@ -1150,160 +287,15 @@ Time in milliseconds between automatic slide transitions.
 autoplayInterval: number; // default: 3000
 ```
 
-### 3 seconds (default)
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      autoplayInterval: 3000,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
 ```js
-new BlazeSlider(el, {
+const config = {
   all: {
-    enableAutoplay: true,
-    autoplayInterval: 3000,
-    slidesToShow: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      autoplayInterval: 3000,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      autoplayInterval: 3000,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      autoplayInterval: 3000,
-      slidesToShow: 3,
-    },
-  }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-### 1 second
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      autoplayInterval: 1000,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
-    enableAutoplay: true,
     autoplayInterval: 1000,
+    enableAutoplay: true,
     slidesToShow: 3,
   },
-});
+};
 ```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      autoplayInterval: 1000,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      autoplayInterval: 1000,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
 
 <ExampleSlider
   config={{
@@ -1321,6 +313,8 @@ new BlazeSlider(el, {
   <div>5</div>
   <div>6</div>
 </ExampleSlider>
+
+---
 
 ## autoplayDirection
 
@@ -1330,160 +324,15 @@ Direction the slider moves during autoplay.
 autoplayDirection: 'to left' | 'to right'; // default: 'to left'
 ```
 
-### To left (default)
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      autoplayDirection: 'to left',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
 ```js
-new BlazeSlider(el, {
+const config = {
   all: {
-    enableAutoplay: true,
-    autoplayDirection: 'to left',
-    slidesToShow: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      autoplayDirection: 'to left',
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      autoplayDirection: 'to left',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      autoplayDirection: 'to left',
-      slidesToShow: 3,
-    },
-  }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-### To right
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      autoplayDirection: 'to right',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
-    enableAutoplay: true,
     autoplayDirection: 'to right',
+    enableAutoplay: true,
     slidesToShow: 3,
   },
-});
+};
 ```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      autoplayDirection: 'to right',
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      autoplayDirection: 'to right',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
 
 <ExampleSlider
   config={{
@@ -1501,6 +350,8 @@ new BlazeSlider(el, {
   <div>5</div>
   <div>6</div>
 </ExampleSlider>
+
+---
 
 ## stopAutoplayOnInteraction
 
@@ -1510,170 +361,19 @@ Whether autoplay stops when the user interacts with the slider (drag, swipe, or 
 stopAutoplayOnInteraction: boolean; // default: true
 ```
 
-### Stop on interaction (default)
-
-Interact with the slider to stop autoplay:
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      stopAutoplayOnInteraction: true,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
+Here autoplay continues after an interaction:
 
 ```js
-new BlazeSlider(el, {
+const config = {
   all: {
-    enableAutoplay: true,
-    stopAutoplayOnInteraction: true,
-    slidesToShow: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      stopAutoplayOnInteraction: true,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      stopAutoplayOnInteraction: true,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  showNav
-  showPagination
-  config={{
-    all: {
-      slidesToShow: 3,
-      enableAutoplay: true,
-      stopAutoplayOnInteraction: true,
-    },
-  }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-### Continue after interaction
-
-Autoplay continues even after user interaction:
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      stopAutoplayOnInteraction: false,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
-    enableAutoplay: true,
     stopAutoplayOnInteraction: false,
+    enableAutoplay: true,
     slidesToShow: 3,
   },
-});
+};
 ```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      stopAutoplayOnInteraction: false,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      stopAutoplayOnInteraction: false,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
 
 <ExampleSlider
-  showNav
-  showPagination
   config={{
     all: {
       slidesToShow: 3,
@@ -1694,6 +394,8 @@ new BlazeSlider(el, {
   Disabling this can be annoying for users. Use with caution.
 </Callout>
 
+---
+
 ## transitionDuration
 
 Duration in milliseconds for the slide transition animation.
@@ -1702,266 +404,22 @@ Duration in milliseconds for the slide transition animation.
 transitionDuration: number; // default: 300
 ```
 
-### 300ms (default)
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionDuration: 300,
-      autoplayInterval: 2000,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
 ```js
-new BlazeSlider(el, {
+const config = {
   all: {
-    enableAutoplay: true,
-    transitionDuration: 300,
-    autoplayInterval: 2000,
-    slidesToShow: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      transitionDuration: 300,
-      autoplayInterval: 2000,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionDuration: 300,
-      autoplayInterval: 2000,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionDuration: 300,
-      slidesToShow: 3,
-      autoplayInterval: 2000,
-    },
-  }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-### 800ms (slower)
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionDuration: 800,
-      autoplayInterval: 2000,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
-    enableAutoplay: true,
     transitionDuration: 800,
-    autoplayInterval: 2000,
-    slidesToShow: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      transitionDuration: 800,
-      autoplayInterval: 2000,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionDuration: 800,
-      autoplayInterval: 2000,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionDuration: 800,
-      slidesToShow: 3,
-      autoplayInterval: 2000,
-    },
-  }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-### 200ms (faster)
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionDuration: 200,
-      autoplayInterval: 2000,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
     enableAutoplay: true,
-    transitionDuration: 200,
     autoplayInterval: 2000,
     slidesToShow: 3,
   },
-});
+};
 ```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      transitionDuration: 200,
-      autoplayInterval: 2000,
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionDuration: 200,
-      autoplayInterval: 2000,
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
 
 <ExampleSlider
   config={{
     all: {
       enableAutoplay: true,
-      transitionDuration: 200,
+      transitionDuration: 800,
       slidesToShow: 3,
       autoplayInterval: 2000,
     },
@@ -1974,6 +432,8 @@ new BlazeSlider(el, {
   <div>5</div>
   <div>6</div>
 </ExampleSlider>
+
+---
 
 ## transitionTimingFunction
 
@@ -1983,254 +443,17 @@ CSS [transition-timing-function](https://developer.mozilla.org/en-US/docs/Web/CS
 transitionTimingFunction: string; // default: 'ease'
 ```
 
-### ease (default)
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionTimingFunction: 'ease',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
 ```js
-new BlazeSlider(el, {
+const config = {
   all: {
-    enableAutoplay: true,
-    transitionTimingFunction: 'ease',
-    slidesToShow: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      transitionTimingFunction: 'ease',
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionTimingFunction: 'ease',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  showNav
-  showPagination
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionTimingFunction: 'ease',
-      slidesToShow: 3,
-    },
-  }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-### linear
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionTimingFunction: 'linear',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
-    enableAutoplay: true,
-    transitionTimingFunction: 'linear',
-    slidesToShow: 3,
-  },
-});
-```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      transitionTimingFunction: 'linear',
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionTimingFunction: 'linear',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
-
-<ExampleSlider
-  showNav
-  showPagination
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionTimingFunction: 'linear',
-      slidesToShow: 3,
-    },
-  }}
->
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
-</ExampleSlider>
-
-### Custom cubic-bezier
-
-<Versions legend="Framework">
-<Version name="React">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionTimingFunction: 'cubic-bezier(.18,.74,.2,1.27)',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
-    enableAutoplay: true,
     transitionTimingFunction: 'cubic-bezier(.18,.74,.2,1.27)',
+    enableAutoplay: true,
     slidesToShow: 3,
   },
-});
+};
 ```
-
-</Version>
-<Version name="Vue">
-
-```vue-html
-<BlazeSlider
-  :config="{
-    all: {
-      enableAutoplay: true,
-      transitionTimingFunction: 'cubic-bezier(.18,.74,.2,1.27)',
-      slidesToShow: 3,
-    },
-  }"
->
-  <!-- ... -->
-</BlazeSlider>
-```
-
-</Version>
-<Version name="Solid">
-
-```jsx
-<BlazeSlider
-  config={{
-    all: {
-      enableAutoplay: true,
-      transitionTimingFunction: 'cubic-bezier(.18,.74,.2,1.27)',
-      slidesToShow: 3,
-    },
-  }}
->
-  {/* ... */}
-</BlazeSlider>
-```
-
-</Version>
-</Versions>
 
 <ExampleSlider
-  showNav
-  showPagination
   config={{
     all: {
       enableAutoplay: true,

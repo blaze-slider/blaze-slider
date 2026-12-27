@@ -113,6 +113,7 @@ const components = {
       {children}
     </h3>
   ),
+  hr: () => <hr className="mt-10 border-t-[0.5px]" />,
   p: ({ children }) => <p className={`my-4 ${measure}`}>{children}</p>,
   a: Anchor,
   ul: ({ children }) => (

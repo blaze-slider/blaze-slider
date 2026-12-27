@@ -3,8 +3,9 @@ Layout shifts happen when page elements move unexpectedly after initial render. 
 Most slider libraries cause this - the layout jumps when JavaScript initializes. Blaze Slider eliminates this with CSS variables.
 
 <Callout>
-  You only need this without the components for [React](/docs/react),
-  [Vue](/docs/vue) or [Solid](/docs/solid). They do it for you.
+  This is for plain [JavaScript](/docs/javascript) and [Svelte](/docs/svelte).
+  The components for [React](/docs/react), [Vue](/docs/vue) and
+  [Solid](/docs/solid) do it for you.
 </Callout>
 
 ## The Problem
@@ -70,12 +71,12 @@ Now the layout is stable:
 
 ## CSS Variables
 
-| Variable           | Description                      |
-| ------------------ | -------------------------------- |
-| `--slides-to-show` | Number of visible slides         |
-| `--slide-gap`      | Gap between slides (e.g. `16px`) |
+| Variable           | Option                                           |
+| ------------------ | ------------------------------------------------ |
+| `--slides-to-show` | [`slidesToShow`](/docs/api/options#slidestoshow) |
+| `--slide-gap`      | [`slideGap`](/docs/api/options#slidegap)         |
 
-Keep CSS and JavaScript values in sync.
+When the slider starts, it sets these on its element from your config. Use the same values in your CSS, for every media query, so nothing changes at that moment.
 
 ## Example
 
