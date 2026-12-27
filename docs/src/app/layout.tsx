@@ -1,4 +1,5 @@
 import './global.css';
+import { siteUrl } from '@/lib/links';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import type { Metadata } from 'next';
@@ -9,7 +10,7 @@ const description =
   'A high-performance, lightweight carousel library built for speed with zero layout shifts and minimal bundle size. 30x faster than Slick, 2KB gzipped.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://blaze-slider.dev'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: title,
     template: `%s | ${title}`,
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://blaze-slider.dev',
+    url: siteUrl,
     siteName: title,
     title,
     description,

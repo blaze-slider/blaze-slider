@@ -1,3 +1,4 @@
+export const siteUrl = 'https://blaze-slider.dev';
 export const repo = 'https://github.com/blaze-slider/blaze-slider';
 export const playground =
   'https://codesandbox.io/s/blaze-slider-playground-ps0b9u';
