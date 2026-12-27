@@ -1,0 +1,22 @@
+{
+  "name": "sveltekit-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "typecheck": "svelte-kit sync && svelte-check"
+  },
+  "dependencies": {
+    "blaze-slider": "workspace:*",
+    "svelte": "^5.63.0"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^6",
+    "@sveltejs/kit": "^3",
+    "@sveltejs/vite-plugin-svelte": "^7",
+    "svelte-check": "^4",
+    "typescript": "^6",
+    "vite": "^8"
+  }
+}

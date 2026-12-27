@@ -1,5 +1,5 @@
-import { BlazeSlider } from '../slider'
-import { onSlideEnd } from './scroll'
+import type { BlazeSlider } from '../slider.ts'
+import { onSlideEnd } from './scroll.ts'
 
 // when loop is disabled, we must update the offset
 export function noLoopScroll(slider: BlazeSlider) {
@@ -8,19 +8,23 @@ export function noLoopScroll(slider: BlazeSlider) {
   onSlideEnd(slider)
 }
 
+// slides are moved with css `order` and not in the document, because
+// - frameworks like react break when the elements they made are moved
+// - moving an element reloads iframes, and restarts videos and animations
 export function wrapPrev(slider: BlazeSlider, count: number) {
-  const len = slider.slides.length
+  // pick the last and move to first
   for (let i = 0; i < count; i++) {
-    // pick the last and move to first
-    const slide = slider.slides[len - 1]
-    // @ts-ignore
-    slider.track.prepend(slide)
+    const slide = slider.shown.pop()!
+    slide.style.order = `${--slider.orders[0]}`
+    slider.shown.unshift(slide)
   }
 }
 
 export function wrapNext(slider: BlazeSlider, count: number) {
   for (let i = 0; i < count; i++) {
-    slider.track.append(slider.slides[0])
+    const slide = slider.shown.shift()!
+    slide.style.order = `${++slider.orders[1]}`
+    slider.shown.push(slide)
   }
 }
 

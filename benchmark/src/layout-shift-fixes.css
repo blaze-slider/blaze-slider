@@ -1,46 +1,92 @@
-/* blaze  */
+/*
+ * Shows 3 slides with a gap of 12px before a library starts, so nothing moves
+ * when it does. Only Blaze has something for this. The others need CSS that
+ * does the same as their JavaScript.
+ */
+
+/* Blaze */
 .blaze-slider {
-  /* API */
   --slides-to-show: 3;
-  --slide-gap: 20px;
+  --slide-gap: 12px;
 }
 
-/* glide */
+/* Glide: puts half of the gap at both sides of a slide, also of the first */
+.glide {
+  overflow: hidden;
+}
+
+.glide .glide__track {
+  margin: 0 6px 0 -6px;
+  overflow: visible;
+}
+
 .glide .glide__slide {
-  /* manual fix  */
-  width: calc((100% - 40px) / 3);
-  margin-left: 10px;
-  margin-right: 10px;
+  width: calc((100% - 24px) / 3);
+  margin: 0 6px;
 }
 
-/* swiper */
+/* Swiper */
 .swiper .swiper-slide {
-  /* manual fix  */
-  width: calc((100% - 40px) / 3);
-  margin-right: 20px;
+  width: calc((100% - 24px) / 3);
+  margin-right: 12px;
 }
 
-/* slick */
-.my-slick-slider .my-slick-slide {
-  width: calc((100% - 40px) / 3);
-  margin: 0 10px;
+/* It adds empty slides, to have 3 on the last page. */
+.swiper .swiper-slide-blank {
+  height: 160px;
 }
 
-.slick-slider {
-  margin: 0 -10px;
-}
-
+/* Slick: has no gap, so half of it is at both sides of a slide. It puts every
+ * slide in one of its own. */
 .my-slick-slider {
+  margin: 0 -6px;
+}
+
+.my-slick-slider:not(.slick-initialized) {
   display: flex;
   overflow: hidden;
 }
 
-.my-slick-slide {
+.my-slick-slider > .my-slick-slide {
   flex-shrink: 0;
-  width: 100%;
+  width: calc(100% / 3 - 12px);
+  margin: 0 6px;
 }
-/* flickity */
+
+.my-slick-slider .slick-slide {
+  margin: 0 6px;
+}
+
+/* Flickity: has no gap or width */
 .main-carousel:not(.flickity-enabled) {
-  overflow: hidden;
   display: flex;
+  overflow: hidden;
+}
+
+.main-carousel .carousel-cell {
+  flex-shrink: 0;
+  width: calc((100% - 24px) / 3);
+  margin-right: 12px;
+}
+
+/* Embla: has no gap or width */
+.embla__viewport {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+}
+
+.embla__slide {
+  flex-shrink: 0;
+  width: calc((100% - 24px) / 3);
+  margin-right: 12px;
+}
+
+/* Keen: sets styles on the slides when it starts */
+.keen-slider .keen-slider__slide:not([style]) {
+  min-width: calc((100% - 24px) / 3);
+  max-width: calc((100% - 24px) / 3);
+  margin-right: 12px;
 }

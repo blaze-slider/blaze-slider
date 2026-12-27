@@ -1,0 +1,53 @@
+/* The look of every example, so they only differ in their framework. */
+body {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+
+.blaze-slider {
+  margin: 20px 0;
+}
+
+.blaze-track > * {
+  display: grid;
+  place-items: center;
+  height: 160px;
+  border-radius: 12px;
+  background: #eee;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.blaze-pagination {
+  display: flex;
+  gap: 6px;
+}
+
+.blaze-pagination button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ccc;
+  font-size: 0;
+}
+
+.blaze-pagination button.active {
+  background: #111;
+}
+
+.start .blaze-prev,
+.end .blaze-next {
+  opacity: 0.3;
+}

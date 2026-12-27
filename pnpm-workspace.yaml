@@ -1,0 +1,5 @@
+packages:
+  - blaze-slider
+  - docs
+  - benchmark
+  - apps/*

@@ -1,4 +1,4 @@
-import { BlazeSlider } from './slider'
-export type { BlazeConfig, MediaConfig } from './types'
+import { BlazeSlider } from './slider.ts'
+export type { BlazeConfig, MediaConfig, SlideChangeCallback } from './types.ts'
 
 export default BlazeSlider

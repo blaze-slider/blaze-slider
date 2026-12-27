@@ -1,5 +1,4 @@
-import { BlazeSlider } from '../slider'
-import { isTouch } from './drag'
+import type { BlazeSlider } from '../slider.ts'
 import {
   noLoopScroll,
   wrapPrev,
@@ -7,10 +6,14 @@ import {
   updateTransform,
   disableTransition,
   enableTransition,
-} from './methods'
+} from './methods.ts'
 
 export function scrollPrev(slider: BlazeSlider, slideCount: number) {
-  const rAf = requestAnimationFrame
+  const { signal } = slider.listeners
+  const rAf = (cb: () => void) =>
+    requestAnimationFrame(() => {
+      if (!signal.aborted) cb()
+    })
 
   if (!slider.config.loop) {
     noLoopScroll(slider)
@@ -36,23 +39,17 @@ export function scrollPrev(slider: BlazeSlider, slideCount: number) {
       })
     }
 
-    // if the scroll was done as part of dragging
-    // reset should be done after the dragging is completed
-    if (slider.isDragging) {
-      if (isTouch()) {
-        slider.track.addEventListener('touchend', reset, { once: true })
-      } else {
-        slider.track.addEventListener('pointerup', reset, { once: true })
-      }
-    } else {
-      rAf(reset)
-    }
+    rAf(reset)
   }
 }
 
 // <--- move slider to left for showing content on right
 export function scrollNext(slider: BlazeSlider, slideCount: number) {
-  const rAf = requestAnimationFrame
+  const { signal } = slider.listeners
+  const rAf = (cb: () => void) =>
+    requestAnimationFrame(() => {
+      if (!signal.aborted) cb()
+    })
 
   if (!slider.config.loop) {
     noLoopScroll(slider)
@@ -63,6 +60,7 @@ export function scrollNext(slider: BlazeSlider, slideCount: number) {
 
     // once the transition is done
     setTimeout(() => {
+      if (signal.aborted) return
       // remove the elements from start that are no longer visible and put them at the end
       wrapNext(slider, slideCount)
 

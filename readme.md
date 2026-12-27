@@ -17,47 +17,41 @@ Most slider libraries weren't built with performance in mind. They:
 
 Blaze Slider solves all of this:
 
-- **30x faster** than Slick, **15x faster** than Swiper
+- **9x faster** than Slick, **3.5x faster** than Swiper
 - **Zero CLS** via CSS variable-based layout
-- **2KB gzipped** — smaller than most slider libraries
+- **Under 4 KB gzipped** — smaller than most slider libraries
 
 ## Benchmark
 
-| Rank | Library      | Init Time | vs Blaze         |
-| ---- | ------------ | --------- | ---------------- |
-| 1    | **Blaze** ⚡ | 1.4ms     | —                |
-| 2    | Keen         | 6.3ms     | 4.5x slower      |
-| 3    | Embla        | 7.5ms     | 5.3x slower      |
-| 4    | Glide        | 10.0ms    | 7.1x slower      |
-| 5    | Flickity     | 12.3ms    | 8.8x slower      |
-| 6    | Swiper       | 28.3ms    | 20x slower       |
-| 7    | Slick        | 49.3ms    | 35x slower       |
+| Library      | Init time | vs Blaze    |
+| ------------ | --------- | ----------- |
+| **Blaze** ⚡ | 4.5ms     | —           |
+| Flickity     | 9.3ms     | 2.1x slower |
+| Embla        | 9.7ms     | 2.2x slower |
+| Glide        | 11.3ms    | 2.5x slower |
+| Swiper       | 15.8ms    | 3.5x slower |
+| Slick        | 40.7ms    | 9.0x slower |
 
 <details>
 <summary>Benchmark methodology</summary>
 
 - 10 slides per slider
-- Apple M1 Pro, Chrome 103, 6x CPU slowdown
-- Average of 20 runs
+- Apple M4 Max, Chrome 159, 6x CPU slowdown
+- Median of 20 page loads
 - [See benchmark source](https://github.com/blaze-slider/blaze-slider/tree/main/benchmark)
 
 </details>
 
-<br/>
-
-<img src='https://raw.githubusercontent.com/blaze-slider/blaze-slider/main/assets/profile.png' alt='Blaze Slider Performance Profile' />
-
 ## Features
 
-- **Blazing fast** — 30x faster initialization than alternatives
+- **Blazing fast** — Initializes 9x faster than Slick and 3.5x faster than Swiper
 - **Zero layout shifts** — CSS-first layout prevents CLS
-- **Tiny bundle** — 2KB gzipped
+- **Tiny bundle** — Under 4 KB gzipped
 - **Feature rich** — Touch, drag, autoplay, pagination, navigation, loop
 - **Responsive** — Media query-based config, just like CSS
 - **Unstyled** — No default theme to override
 - **No cloning** — Infinite loop without duplicating slides
 - **TypeScript** — Full type support
-
 
 ## License
 

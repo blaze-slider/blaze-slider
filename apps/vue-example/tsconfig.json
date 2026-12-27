@@ -1,0 +1,8 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // the linked slider has its own copy, for its tests
+    "paths": { "vue": ["./node_modules/vue"] }
+  },
+  "include": ["src"]
+}

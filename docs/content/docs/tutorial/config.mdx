@@ -1,13 +1,105 @@
----
-title: Configuration
-description: How to configure Blaze Slider
----
-
-import { ExampleSlider } from '@/components/example-slider';
-
-See [BlazeConfig](/docs/api/config) for all available options and how configuration cascading works.
+The configuration is one object. Its keys are media queries, and each value has the [options](/docs/api/options) for that query. It's the same object in every framework.
 
 ## Example
+
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      autoplayInterval: 2000,
+      transitionDuration: 300,
+      slidesToShow: 3,
+    },
+    '(max-width: 900px)': {
+      slidesToShow: 2,
+    },
+    '(max-width: 500px)': {
+      slidesToShow: 1,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="Vue">
+
+```vue-html
+<BlazeSlider
+  :config="{
+    all: {
+      enableAutoplay: true,
+      autoplayInterval: 2000,
+      transitionDuration: 300,
+      slidesToShow: 3,
+    },
+    '(max-width: 900px)': {
+      slidesToShow: 2,
+    },
+    '(max-width: 500px)': {
+      slidesToShow: 1,
+    },
+  }"
+>
+  <!-- ... -->
+</BlazeSlider>
+```
+
+</Version>
+<Version name="Svelte">
+
+```svelte
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      autoplayInterval: 2000,
+      transitionDuration: 300,
+      slidesToShow: 3,
+    },
+    '(max-width: 900px)': {
+      slidesToShow: 2,
+    },
+    '(max-width: 500px)': {
+      slidesToShow: 1,
+    },
+  }}
+>
+  <!-- ... -->
+</BlazeSlider>
+```
+
+</Version>
+<Version name="Solid">
+
+```jsx
+<BlazeSlider
+  config={{
+    all: {
+      enableAutoplay: true,
+      autoplayInterval: 2000,
+      transitionDuration: 300,
+      slidesToShow: 3,
+    },
+    '(max-width: 900px)': {
+      slidesToShow: 2,
+    },
+    '(max-width: 500px)': {
+      slidesToShow: 1,
+    },
+  }}
+>
+  {/* ... */}
+</BlazeSlider>
+```
+
+</Version>
+<Version name="JavaScript">
 
 ```js
 new BlazeSlider(el, {
@@ -25,6 +117,9 @@ new BlazeSlider(el, {
   },
 });
 ```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   config={{
@@ -52,19 +147,19 @@ new BlazeSlider(el, {
   <div>8</div>
 </ExampleSlider>
 
-## How It Works
+## How it works
 
-The `all` key contains the base configuration. Media query keys override specific properties at different breakpoints.
+- **`all` is for every screen.** It goes first, with the options that you always want.
+- **Other keys are media queries,** the same as in CSS. They only need the options that are different.
+- **The last one that matches wins.** With `max-width`, put larger screens first. With `min-width`, put smaller screens first.
+- **Everything is optional.** An option that you leave out has its [default](/docs/api/options).
 
-In the example above:
+It doesn't have to be about width. Any [media query](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries) works:
 
-- Desktop shows 3 slides with autoplay
-- Tablets (≤900px) show 2 slides
-- Mobile (≤500px) shows 1 slide
-
-All other options (autoplay, transition duration) remain the same across breakpoints.
-
-<Callout>
-  Media queries use the same syntax as CSS. They're evaluated in order, so place
-  larger breakpoints first.
-</Callout>
+```js
+const config = {
+  all: { slidesToShow: 3, enableAutoplay: true },
+  '(orientation: portrait)': { slidesToShow: 1 },
+  '(prefers-reduced-motion)': { enableAutoplay: false },
+};
+```

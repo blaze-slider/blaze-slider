@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    // the linked slider has its own copy, for its tests
+    "paths": {
+      "solid-js": ["./node_modules/solid-js"],
+      "@solidjs/web": ["./node_modules/@solidjs/web"]
+    }
+  },
+  "include": ["src"]
+}

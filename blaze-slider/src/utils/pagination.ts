@@ -1,4 +1,5 @@
-import { BlazeSlider } from '../slider'
+import { PLACEHOLDER } from '../constants.ts'
+import type { BlazeSlider } from '../slider.ts'
 
 type Button = HTMLButtonElement & {
   slider: BlazeSlider
@@ -6,9 +7,15 @@ type Button = HTMLButtonElement & {
 }
 
 export function handlePagination(slider: BlazeSlider) {
-  if (!slider.config.enablePagination || slider.isStatic) return
   const paginationContainer = slider.el.querySelector('.blaze-pagination')
   if (!paginationContainer) return
+
+  // what the server made, for until the slider starts
+  paginationContainer
+    .querySelectorAll(`[${PLACEHOLDER}]`)
+    .forEach((element) => element.remove())
+
+  if (slider.isStatic) return
 
   slider.paginationButtons = []
 
@@ -16,6 +23,7 @@ export function handlePagination(slider: BlazeSlider) {
 
   for (let index = 0; index < total; index++) {
     const button = document.createElement('button')
+    button.type = 'button'
     slider.paginationButtons.push(button)
     button.textContent = 1 + index + ''
     button.ariaLabel = `${index + 1} of ${total}`
@@ -29,7 +37,15 @@ export function handlePagination(slider: BlazeSlider) {
   }
 
   // initially the first button is active
-  slider.paginationButtons[0].classList.add('active')
+  setActiveButton(slider, 0)
+}
+
+export function setActiveButton(slider: BlazeSlider, index: number) {
+  const button = slider.paginationButtons?.[index]
+  if (button === slider.activeButton) return
+  slider.activeButton?.classList.remove('active')
+  button?.classList.add('active')
+  slider.activeButton = button
 }
 
 function handlePaginationButtonClick(this: Button) {

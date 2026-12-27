@@ -1,48 +1,194 @@
----
-title: Get Started
-description: Getting Started with Blaze Slider
----
+Blaze Slider works in React, Vue, Svelte, Solid, or without a framework.
 
-## Why Blaze Slider?
+## Install
 
-Most slider libraries weren't built with performance in mind. They block the main thread during initialization, hurting your [FID](https://web.dev/fid/) scores and user experience.
+<Versions legend="Package manager">
+<Version name="npm">
 
-They also cause layout shifts - elements jump around as JavaScript loads, damaging your [CLS](https://web.dev/cls/) metrics. And they don't offer clean ways to prevent this.
+```bash
+npm i blaze-slider
+```
 
-## How Blaze Slider is Different
+</Version>
+<Version name="pnpm">
 
-Blaze Slider was designed from the ground up for speed and stability.
+```bash
+pnpm add blaze-slider
+```
 
-- **30x faster** initialization than Slick
-- **15x faster** than Swiper
-- **Zero layout shifts** - CSS variables define the layout before JavaScript runs
+</Version>
+<Version name="Yarn">
 
-Your slider looks identical before and after hydration. No flicker, no jumps.
+```bash
+yarn add blaze-slider
+```
 
-## Highlights
+</Version>
+<Version name="Bun">
 
-- The most performant slider library
-- Zero layout shifts via CSS configuration
-- Rich feature set: touch, drag, autoplay, pagination, navigation, infinite loop
-- Responsive configuration using CSS media queries
-- No slide cloning (eliminates a whole class of bugs)
-- Full TypeScript support
-- Tiny bundle size (~2KB gzipped)
+```bash
+bun add blaze-slider
+```
 
-## Performance Comparison
+</Version>
 
-| Rank  | Library   | Init Time | Comparison   |
-| ----- | --------- | --------- | ------------ |
-| **1** | **Blaze** | **2.1ms** | -            |
-| 2     | Glide     | 12.2ms    | 5.8x slower  |
-| 3     | Flickity  | 13.3ms    | 6.3x slower  |
-| 4     | Swiper    | 29.8ms    | 14.2x slower |
-| 5     | Slick     | 60.0ms    | 28.5x slower |
+<Version name="CDN">
 
-<Callout>
-  Benchmark: 10-slide slider initialization on Apple M1 Pro with 6x CPU
-  throttling in Chrome 103. All libraries use identical configuration and
-  content.
-</Callout>
+```html
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/blaze-slider@latest/dist/blaze.css"
+/>
+<script src="https://unpkg.com/blaze-slider@latest/dist/blaze-slider.min.js"></script>
+```
 
-See the [benchmark source](https://github.com/blaze-slider/blaze-slider/tree/main/benchmark) for methodology.
+</Version>
+</Versions>
+
+## Usage
+
+<Versions legend="Framework">
+<Version name="React">
+
+```jsx
+import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/react';
+
+export function Slider() {
+  return (
+    <BlazeSlider
+      config={{
+        all: { slidesToShow: 3 },
+        '(max-width: 500px)': { slidesToShow: 1 },
+      }}
+    >
+      <BlazeTrack>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </BlazeTrack>
+      <BlazePagination />
+    </BlazeSlider>
+  );
+}
+```
+
+</Version>
+<Version name="Vue">
+
+```vue
+<script setup>
+import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
+</script>
+
+<template>
+  <BlazeSlider
+    :config="{
+      all: { slidesToShow: 3 },
+      '(max-width: 500px)': { slidesToShow: 1 },
+    }"
+  >
+    <BlazeTrack>
+      <div>1</div>
+      <div>2</div>
+      <div>3</div>
+      <div>4</div>
+    </BlazeTrack>
+    <BlazePagination />
+  </BlazeSlider>
+</template>
+```
+
+</Version>
+<Version name="Svelte">
+
+```svelte
+<script>
+  import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
+</script>
+
+<BlazeSlider
+  config={{
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  }}
+>
+  <BlazeTrack>
+    <div>1</div>
+    <div>2</div>
+    <div>3</div>
+    <div>4</div>
+  </BlazeTrack>
+  <BlazePagination />
+</BlazeSlider>
+```
+
+</Version>
+<Version name="Solid">
+
+```jsx
+import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
+
+export function Slider() {
+  return (
+    <BlazeSlider
+      config={{
+        all: { slidesToShow: 3 },
+        '(max-width: 500px)': { slidesToShow: 1 },
+      }}
+    >
+      <BlazeTrack>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </BlazeTrack>
+      <BlazePagination />
+    </BlazeSlider>
+  );
+}
+```
+
+</Version>
+<Version name="JavaScript">
+
+```js
+import BlazeSlider from 'blaze-slider';
+import 'blaze-slider/dist/blaze.css';
+
+new BlazeSlider(document.querySelector('.blaze-slider'), {
+  all: { slidesToShow: 3 },
+  '(max-width: 500px)': { slidesToShow: 1 },
+});
+```
+
+```html
+<div class="blaze-slider">
+  <div class="blaze-container">
+    <div class="blaze-track-container">
+      <div class="blaze-track">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </div>
+    </div>
+    <div class="blaze-pagination"></div>
+  </div>
+</div>
+```
+
+</Version>
+</Versions>
+
+<ExampleSlider
+  config={{
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  }}
+>
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+</ExampleSlider>

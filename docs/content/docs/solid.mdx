@@ -1,0 +1,134 @@
+Blaze Slider has components for Solid 2. They're in the same package, so there's nothing else to install.
+
+## Example
+
+```jsx
+import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
+
+export function Slider() {
+  return (
+    <BlazeSlider
+      config={{
+        all: { slidesToShow: 3 },
+        '(max-width: 500px)': { slidesToShow: 1 },
+      }}
+    >
+      <BlazeTrack>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </BlazeTrack>
+      <BlazePagination />
+    </BlazeSlider>
+  );
+}
+```
+
+<ExampleSlider
+  config={{
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  }}
+>
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+</ExampleSlider>
+
+## Components
+
+| Component         | What it is                                                       |
+| ----------------- | ---------------------------------------------------------------- |
+| `BlazeSlider`     | The slider. Everything else goes inside it.                      |
+| `BlazeTrack`      | Holds the slides. Each child is one slide.                       |
+| `BlazePrev`       | A button to the previous slides.                                 |
+| `BlazeNext`       | A button to the next slides.                                     |
+| `BlazePagination` | Gets a button for each page. The current one has class `active`. |
+
+Only `BlazeSlider` and `BlazeTrack` are required. The others can go anywhere inside `BlazeSlider`, also in elements of your own.
+
+They all take the attributes of the element they render, like `class` and `style`.
+
+## Props
+
+`BlazeSlider` has these:
+
+| Prop      | What it does                                                             |
+| --------- | ------------------------------------------------------------------------ |
+| `config`  | The options, by media query. See [Configuration](/docs/tutorial/config). |
+| `onSlide` | Called after every slide change.                                         |
+| `ref`     | The slider itself, for [methods](#methods-and-events) like `next()`.     |
+
+## Server rendering
+
+The HTML from the server already looks like the slider that's about to start, on every screen size. There's nothing to set up for it.
+
+- **The slides have their size.** Nothing moves when the slider starts, and you don't write any CSS for it.
+- **The pagination has its buttons.** They don't pop in later, and each media query in `config` shows the right number of them.
+
+For the buttons, `BlazePagination` has to know how many slides there are. It counts them by itself, unless it comes before `BlazeTrack`. Then tell it with `slides`. Without it, the buttons show up when the slider starts.
+
+```jsx
+<BlazeSlider>
+  <BlazePagination slides={photos().length} />
+  <BlazeTrack>
+    <For each={photos()}>
+      {(photo) => <img src={photo.url} alt={photo.alt} />}
+    </For>
+  </BlazeTrack>
+</BlazeSlider>
+```
+
+## Changing slides
+
+Add, remove or reorder slides like any other list, with `<For>`. The slider updates by itself and keeps showing the same slide. The same goes for a new `config`.
+
+```jsx
+<BlazeSlider config={{ all: { slidesToShow: columns() } }}>
+  <BlazeTrack>
+    <For each={photos()}>
+      {(photo) => <img src={photo.url} alt={photo.alt} />}
+    </For>
+  </BlazeTrack>
+</BlazeSlider>
+```
+
+## Methods and events
+
+```jsx
+import { createSignal } from 'solid-js';
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
+
+export function Gallery(props) {
+  let slider;
+  const [page, setPage] = createSignal(0);
+
+  return (
+    <>
+      <BlazeSlider ref={slider} onSlide={(page) => setPage(page)}>
+        <BlazeTrack>{props.children}</BlazeTrack>
+      </BlazeSlider>
+      <button onClick={() => slider.next()}>Next</button>
+      <p>Page {page() + 1}</p>
+    </>
+  );
+}
+```
+
+The slider is there from `onSettled` on. It has these methods:
+
+| Method           | What it does                                      |
+| ---------------- | ------------------------------------------------- |
+| `next(count)`    | Goes to the next page, or `count` pages ahead.    |
+| `prev(count)`    | Goes to the previous page, or `count` pages back. |
+| `stopAutoplay()` | Stops the slider from moving by itself.           |
+
+`onSlide` is called with these, in this order:
+
+| Argument          | What it is                                 |
+| ----------------- | ------------------------------------------ |
+| `pageIndex`       | Index of the current page. The first is 0. |
+| `firstSlideIndex` | Index of the first slide in view.          |
+| `lastSlideIndex`  | Index of the last slide in view.           |

@@ -1,4 +1,4 @@
-import { BlazeConfig, MediaConfig } from '../types'
+import type { BlazeConfig, MediaConfig } from '../types.ts'
 
 export const defaultConfig: MediaConfig = {
   // layout
@@ -9,14 +9,10 @@ export const defaultConfig: MediaConfig = {
   loop: true,
   // autoplay
   enableAutoplay: false,
-  stopAutoplayOnInteraction: true,
   autoplayInterval: 3000,
   autoplayDirection: 'to left',
-  // pagination
-  enablePagination: true,
   // transition
   transitionDuration: 300,
-  transitionTimingFunction: 'ease',
   draggable: true,
 }
 

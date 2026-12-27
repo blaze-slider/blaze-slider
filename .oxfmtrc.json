@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "es5",
+  "sortPackageJson": false,
+  "ignorePatterns": [".agents", "CHANGELOG.md", "benchmark/results.json"],
+  "overrides": [
+    {
+      "files": ["docs/**"],
+      "options": { "semi": true, "sortTailwindcss": {} }
+    }
+  ]
+}

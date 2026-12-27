@@ -1,4 +1,4 @@
-import { BlazeSlider } from './slider'
+import type { BlazeSlider } from './slider.ts'
 
 export type AutomataConfig = {
   loop: boolean
@@ -15,12 +15,6 @@ export interface MediaConfig extends AutomataConfig {
    * default: `"20px"`
    */
   slideGap: string
-
-  /** enable or disable pagination
-   *
-   * default: `true`
-   */
-  enablePagination: boolean
 
   /** enable or disable autoplay
    *
@@ -45,33 +39,15 @@ export interface MediaConfig extends AutomataConfig {
   autoplayDirection: 'to right' | 'to left'
 
   /**
-   * stop the autoplay when user interacts with the slider
-   * either give `true` or `false`
-   * or specify the amount of time in milliseconds after which the slider should resume autoplay after stopping
-   *
-   * default: `true`
-   */
-  stopAutoplayOnInteraction: boolean | number
-
-  /**
    * css transition duration for the scroll effect in milliseconds
    *
-   * default: `500`
+   * default: `300`
    * */
   transitionDuration: number
 
   /**
-   * css transition timing function for the scroll effect
-   * {@link https://developer.mozilla.org/en-US/docs/Web/CSS/transition-timing-function}
-   *
-   * default: `"ease"`
-   *
-   *  */
-  transitionTimingFunction: string
-
-  /**
-   * Allow dragging the slider via mouse or touch
-   *
+   * Allow dragging the slider via mouse or touch.
+   * It keeps its speed when you let go, and slows down to stop at a page
    *
    * default: `true`
    */
@@ -103,8 +79,6 @@ export type State = {
 }
 
 export type Track = HTMLElement & {
-  isScrolled: boolean
-  startMouseClientX: number
   slider: BlazeSlider
 }
 

@@ -1,0 +1,68 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "import"],
+  "categories": { "correctness": "error" },
+  "env": { "browser": true, "node": true, "es2024": true },
+  "options": { "reportUnusedDisableDirectives": "error" },
+  "rules": {
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "no-var": "error",
+    "prefer-const": ["error", { "destructuring": "all" }],
+    "typescript/no-this-alias": ["error", { "allowedNames": ["slider"] }]
+  },
+  "overrides": [
+    {
+      "files": [
+        "docs/**",
+        "benchmark/**",
+        "apps/react-example/**",
+        "blaze-slider/src/react/**",
+        "blaze-slider/tests/react*"
+      ],
+      "plugins": ["react", "jsx-a11y"],
+      "rules": {
+        "react/display-name": "error",
+        "react/jsx-no-comment-textnodes": "error",
+        "react/no-unescaped-entities": "error",
+        "react/rules-of-hooks": "error",
+        "react/unsupported-syntax": "error",
+        // Reports cells and buttons that have text.
+        "jsx-a11y/control-has-associated-label": "off",
+        "jsx-a11y/prefer-tag-over-role": "off"
+      }
+    },
+    {
+      "files": ["docs/**", "benchmark/**"],
+      "plugins": ["nextjs"]
+    },
+    {
+      // Each page has to load to be measured, so it links with `<a>`.
+      "files": ["benchmark/**"],
+      "plugins": ["nextjs"],
+      "rules": { "nextjs/no-html-link-for-pages": "off" }
+    },
+    {
+      // The track counts its slides while it renders.
+      "files": ["blaze-slider/src/react/**", "blaze-slider/tests/react*"],
+      "plugins": ["react"],
+      "rules": { "react/globals": "off", "react/immutability": "off" }
+    },
+    {
+      // Solid assigns these with `ref`.
+      "files": ["apps/solid-*/**"],
+      "rules": { "no-unassigned-vars": "off" }
+    },
+    {
+      "files": ["blaze-slider/tests/**"],
+      "plugins": ["vitest"],
+      "rules": {
+        "vitest/expect-expect": [
+          "error",
+          { "assertFunctionNames": ["expect*"] }
+        ],
+        "vitest/no-conditional-expect": "off",
+        "vitest/require-mock-type-parameters": "off"
+      }
+    }
+  ]
+}

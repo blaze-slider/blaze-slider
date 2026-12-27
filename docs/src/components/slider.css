@@ -1,0 +1,90 @@
+/* Wider than the text. On a phone, that's up to the edges of the screen. */
+.demo {
+  margin-inline: -24px;
+}
+
+/* From here there's room for more, also with links on both sides. */
+@media (min-width: 1200px) {
+  .demo {
+    margin-inline: -48px;
+  }
+}
+
+.demo .blaze-track {
+  user-select: none;
+}
+
+.demo .blaze-track > * {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-muted);
+  color: var(--color-subtle-foreground);
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slides fade into the page at both sides. */
+.demo .blaze-track-container {
+  position: relative;
+}
+
+.demo .blaze-track-container::before,
+.demo .blaze-track-container::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: 12%;
+  background: linear-gradient(to right, var(--color-background), transparent);
+  pointer-events: none;
+}
+
+.demo .blaze-track-container::after {
+  inset: 0 0 0 auto;
+  scale: -1 1;
+}
+
+.demo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  margin-top: 8px;
+}
+
+.demo .blaze-pagination {
+  display: flex;
+}
+
+.demo .blaze-pagination button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 0;
+}
+
+.demo .blaze-pagination button::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-foreground);
+  opacity: 0.2;
+  transition: opacity 150ms;
+}
+
+@media (hover: hover) {
+  .demo .blaze-pagination button:hover::before {
+    opacity: 0.5;
+  }
+}
+
+.demo .blaze-pagination button.active::before {
+  opacity: 1;
+}

@@ -1,70 +1,142 @@
 {
   "type": "module",
   "name": "blaze-slider",
-  "version": "1.9.3",
+  "version": "2.0.0-alpha.0",
   "description": "Blazing Fast Slider For High Performance Web",
-  "main": "dist/blaze-slider.cjs.js",
-  "module": "dist/blaze-slider.esm.js",
+  "main": "dist/blaze-slider.prod.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "browser": {
-        "development": {
-          "import": "./dist/blaze-slider.esm.js",
-          "require": "./dist/blaze-slider.cjs.dev.js"
-        },
-        "import": "./dist/blaze-slider.esm.js",
-        "require": "./dist/blaze-slider.cjs.prod.js"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": {
+        "development": "./dist/blaze-slider.dev.cjs",
+        "default": "./dist/blaze-slider.prod.cjs"
       },
-      "node": {
-        "development": {
-          "import": "./dist/blaze-slider.esm.js",
-          "require": "./dist/blaze-slider.cjs.dev.js"
-        },
-        "import": "./dist/blaze-slider.esm.js",
-        "require": "./dist/blaze-slider.cjs.prod.js"
-      },
-      "development": {
-        "import": "./dist/blaze-slider.esm.js",
-        "require": "./dist/blaze-slider.cjs.dev.js"
-      },
-      "import": "./dist/blaze-slider.esm.js",
-      "require": "./dist/blaze-slider.cjs.prod.js"
+      "default": "./dist/index.js"
     },
-    "./dist/*": {
-      "import": "./dist/*",
-      "require": "./dist/*"
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "default": "./dist/vue/index.js"
+    },
+    "./solid": {
+      "types": "./dist/solid/index.d.ts",
+      "default": "./dist/solid/index.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte/index.d.ts",
+      "svelte": "./dist/svelte/index.js",
+      "default": "./dist/svelte/index.js"
+    },
+    "./dist/*": "./dist/*"
+  },
+  "imports": {
+    "#count-slides": {
+      "types": "./dist/svelte/count-slides.d.ts",
+      "worker": "./dist/svelte/count-slides.js",
+      "browser": "./dist/svelte/count-slides.browser.js",
+      "default": "./dist/svelte/count-slides.js"
     }
   },
-  "types": "dist/blaze-slider.esm.d.ts",
+  "typesVersions": {
+    "*": {
+      "react": [
+        "./dist/react/index.d.ts"
+      ],
+      "vue": [
+        "./dist/vue/index.d.ts"
+      ],
+      "solid": [
+        "./dist/solid/index.d.ts"
+      ],
+      "svelte": [
+        "./dist/svelte/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
-    "test": "jest",
-    "build:css": "csso src/blaze.css --output dist/blaze.css",
-    "build": "rimraf dist && rollup -c && npm run build:css",
-    "prepublishOnly": "npm run build"
+    "build": "rimraf dist && tsc -p tsconfig.build.json && npm run build:svelte && rollup -c && npm run build:css",
+    "dev": "node --watch-path=src/svelte scripts/build-svelte.js & tsc -p tsconfig.build.json --watch",
+    "build:svelte": "node scripts/build-svelte.js",
+    "build:css": "node scripts/build-css.js",
+    "test": "vitest run",
+    "typecheck": "svelte-check --fail-on-warnings",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@solidjs/web": ">=2",
+    "react": ">=18",
+    "solid-js": ">=1",
+    "svelte": ">=3",
+    "vue": ">=3.5"
+  },
+  "peerDependenciesMeta": {
+    "@solidjs/web": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
   },
   "keywords": [
     "blaze-slider",
     "slider",
     "swiper",
     "carousel",
-    "gallery"
+    "gallery",
+    "react",
+    "vue",
+    "solid",
+    "svelte"
   ],
   "author": "Manan Tank",
   "license": "MIT",
+  "homepage": "https://blaze-slider.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blaze-slider/blaze-slider.git",
+    "directory": "blaze-slider"
+  },
   "devDependencies": {
-    "@rollup/plugin-replace": "^4.0.0",
-    "@types/jest": "^27.0.3",
-    "@types/node": "^17.0.33",
-    "csso-cli": "^3.0.0",
-    "jest": "^27.4.5",
-    "rimraf": "^3.0.2",
-    "rollup": "^3.9.1",
-    "rollup-plugin-banner": "^0.2.1",
-    "rollup-plugin-delete": "^2.0.0",
-    "rollup-plugin-eslint-bundle": "^6.0.0",
-    "rollup-plugin-terser": "^7.0.2",
-    "rollup-plugin-ts": "^3.1.1",
-    "ts-jest": "^27.1.2",
-    "typescript": "^4.9.4"
+    "@rollup/plugin-replace": "^6.1.0",
+    "@rollup/plugin-terser": "^1.1.0",
+    "@solidjs/web": "^2.0.6",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rimraf": "^6.1.6",
+    "rollup": "^4.71.1",
+    "solid-js": "^2.0.6",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "svelte2tsx": "^0.7.68",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48"
   }
 }

@@ -1,0 +1,25 @@
+---
+'blaze-slider': major
+---
+
+Components for every framework, and dragging with momentum.
+
+**New**
+
+- Components for React, Vue, Svelte and Solid, in `blaze-slider/react`, `blaze-slider/vue`, `blaze-slider/svelte` and `blaze-slider/solid`. They render the layout and the pagination on the server, and need no CSS import. `blaze-slider/react` replaces `react-blaze-slider`.
+- A drag keeps its speed when you let go, and slows down to stop at a page. The active dot follows it.
+- `update()` changes the configuration, and `stop()` stops the slider and leaves it the way it looks.
+- `refresh()` keeps showing the same slide.
+
+**Breaking changes**
+
+- `enablePagination` is gone. There are dots when the slider has an element with the class `blaze-pagination`, and none without it. To hide them on some screens, use CSS.
+- `stopAutoplayOnInteraction` is gone. Autoplay always stops when someone uses the slider, now also with the keyboard. It doesn't start again when the window gets another size.
+- `transitionTimingFunction` is gone. Every move slows down the way it does after a drag. `transitionDuration` still sets how long it takes with buttons, dots and autoplay.
+- One drag can move several pages, except when one slide shows at a time. `transitionDuration` doesn't change how a drag ends.
+- Without `loop`, `onSlide` is called when the slider stops after a drag, and not when you let go.
+- With `loop`, slides move with the CSS `order` property, and stay where they are in the document. Selectors like `:first-child` always match the same slide.
+- `destroy()` removes everything the slider added, and it can't start again. Make a new one instead.
+- `blaze.css` has no `position: relative` for `.blaze-container` anymore. Add it if you position something inside it, like the buttons.
+- Some files in `dist` have a new name. Import `blaze-slider` instead of `dist/blaze-slider.esm.js`. The CommonJS files are `blaze-slider.prod.cjs` and `blaze-slider.dev.cjs`. The files for a script tag, `blaze-slider.min.js` and `blaze-slider.dev.js`, have the same name.
+- It needs Chrome 90, Safari 15 or Firefox 86, or newer.

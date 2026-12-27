@@ -1,0 +1,147 @@
+/* Looks like the website, in `docs`. */
+:root {
+  --background: #fff;
+  --foreground: #1a1817;
+  --muted: #f5f5f4;
+  --muted-foreground: #635d58;
+  --subtle-foreground: #716963;
+  --border: #e7e5e4;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 623px;
+  margin: 0 auto;
+  padding: 56px 24px 160px;
+}
+
+@media (min-width: 1120px) {
+  main {
+    padding-top: 112px;
+  }
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+h1 {
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: -0.025em;
+}
+
+h1 + p {
+  margin: 12px 0 0;
+}
+
+h2 {
+  margin: 40px 0 12px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+nav a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 150ms;
+}
+
+nav a:is(:hover, [aria-current]) {
+  color: var(--foreground);
+}
+
+nav a[aria-current] {
+  font-weight: 500;
+}
+
+a:focus-visible {
+  outline: 2px solid #2488f5;
+  outline-offset: 2px;
+}
+
+/* As high as the seven rows, so the sliders don't move when they're there. */
+#results {
+  height: 252px;
+  padding-bottom: 40px;
+  border-bottom: 0.5px solid var(--border);
+}
+
+#results table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+#results tr:first-child {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+#results th {
+  box-sizing: border-box;
+  min-width: 56px;
+  padding: 4px 12px 4px 0;
+  font-weight: inherit;
+  text-align: left;
+}
+
+#results td {
+  width: 100%;
+  padding: 4px 0;
+}
+
+#results td > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.bar {
+  flex-shrink: 0;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--subtle-foreground);
+}
+
+#results tr:first-child .bar {
+  background: var(--foreground);
+}
+
+.slide {
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 160px;
+  border-radius: 12px;
+  background: var(--muted);
+  color: var(--subtle-foreground);
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}

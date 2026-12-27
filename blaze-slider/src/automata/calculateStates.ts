@@ -1,6 +1,6 @@
-import { Automata } from './automata'
-import { State } from '../types'
-import { calculatePages } from './calculatePages'
+import type { Automata } from './automata.ts'
+import type { State } from '../types.ts'
+import { calculatePages } from './calculatePages.ts'
 
 /**
  * calculate all possible states of given slider

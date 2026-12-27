@@ -1,0 +1,73 @@
+export interface DocsPage {
+  /** The path after `/docs`, also the name of the file in `content/docs`. */
+  slug: string;
+  title: string;
+  description: string;
+  /** Whether to list its sections beside it. */
+  contents?: boolean;
+}
+
+/** Every page of the docs, in order. */
+export const groups: { label: string; pages: DocsPage[] }[] = [
+  {
+    label: 'Basics',
+    pages: [
+      {
+        slug: '',
+        title: 'Get started',
+        description: 'Install Blaze Slider and make your first slider',
+      },
+      {
+        slug: 'tutorial/config',
+        title: 'Configuration',
+        description: 'How to configure Blaze Slider',
+      },
+      {
+        slug: 'api/options',
+        title: 'Options',
+        description: 'Every option, with examples',
+        contents: true,
+      },
+    ],
+  },
+  {
+    label: 'Frameworks',
+    pages: [
+      {
+        slug: 'react',
+        title: 'React',
+        description: 'The React components, their props, and server rendering',
+      },
+      {
+        slug: 'vue',
+        title: 'Vue',
+        description: 'The Vue components, their props, and server rendering',
+      },
+      {
+        slug: 'svelte',
+        title: 'Svelte',
+        description: 'The Svelte components, their props, and server rendering',
+      },
+      {
+        slug: 'solid',
+        title: 'Solid',
+        description: 'The Solid components, their props, and server rendering',
+      },
+      {
+        slug: 'javascript',
+        title: 'JavaScript',
+        description: 'Use Blaze Slider without a framework, from npm or a CDN',
+      },
+    ],
+  },
+];
+
+export const pages = groups.flatMap(({ pages }) => pages);
+
+export const pageUrl = ({ slug }: DocsPage) =>
+  slug ? `/docs/${slug}` : '/docs';
+
+export const pageFile = ({ slug }: DocsPage) => `${slug || 'index'}.mdx`;
+
+export const findPage = (segments: string[] = []) =>
+  pages.find(({ slug }) => slug === segments.join('/'));
