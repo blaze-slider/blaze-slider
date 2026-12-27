@@ -3,7 +3,7 @@
 import { type ComponentPropsWithoutRef, useState } from 'react'
 import { useAddedLater, useSliderContext } from './context.ts'
 import { countSlides, isPromise } from './count-slides.ts'
-import { layoutCss, paginationHtml } from './first-render.ts'
+import { layoutCss, paginationHtml } from '../utils/firstRender.ts'
 
 const join = (name: string, className?: string) =>
   className ? `${name} ${className}` : name

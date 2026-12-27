@@ -10,7 +10,7 @@ import {
   BlazeTrack,
   type BlazeSliderProps,
 } from '../src/react'
-import { opposites } from '../src/react/media'
+import { opposites } from '../src/utils/media'
 
 // @ts-expect-error - tells react that act is used
 globalThis.IS_REACT_ACT_ENVIRONMENT = true

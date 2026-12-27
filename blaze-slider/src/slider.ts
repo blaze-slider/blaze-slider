@@ -148,14 +148,21 @@ export class BlazeSlider extends Automata {
     this.refresh()
   }
 
+  /** Stops the slider, and leaves it the way it looks. It can't start again */
+  stop() {
+    this.lifetime.abort()
+    this.listeners.abort()
+    this.stopAutoplay()
+    this.onSlideCbs?.clear()
+  }
+
   /** Stops the slider and removes everything it added to the page */
   destroy() {
-    this.lifetime.abort()
+    this.stop()
     teardown(this)
     resetOrder(this)
     this.track.style.transform = ''
     this.track.style.transition = ''
-    this.onSlideCbs?.clear()
     // @ts-ignore - for debugging
     delete this.el.blazeSlider
   }

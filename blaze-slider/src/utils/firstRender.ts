@@ -3,7 +3,7 @@
 import { countPages } from '../automata/calculatePages.ts'
 import { PLACEHOLDER } from '../constants.ts'
 import type { BlazeConfig, MediaConfig } from '../types.ts'
-import { defaultConfig } from '../utils/config.ts'
+import { defaultConfig } from './config.ts'
 import { type Condition, inMedia } from './media.ts'
 
 interface Case {
