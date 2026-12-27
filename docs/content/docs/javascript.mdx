@@ -84,9 +84,46 @@ With the CDN, leave out the imports. `BlazeSlider` is a global there.
 | `el`      | `HTMLElement` | The `.blaze-slider` element. Don't start more than one slider on it.    |
 | `config`  | `BlazeConfig` | Optional. The same object as the `config` prop in the rest of the docs. |
 
-What you get back is the slider, with these [methods](/docs/api/methods). After adding or removing slides, call `refresh()`.
+What you get back is the slider, to call [methods](#methods) on.
 
 To keep the page still while it loads, also add the CSS from [Layout shifts](/docs/tutorial/layout-shift).
+
+## Methods
+
+```js
+slider.next();
+slider.prev(2);
+slider.update({ all: { slidesToShow: 2 } });
+```
+
+| Method              | What it does                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `next(count)`       | Goes to the next page, or `count` pages ahead.                                      |
+| `prev(count)`       | Goes to the previous page, or `count` pages back.                                   |
+| `stopAutoplay()`    | Stops the slider from moving by itself.                                             |
+| `onSlide(callback)` | Calls `callback` after every slide change. Returns a function that stops that.      |
+| `update(config)`    | Changes the options. The slider keeps showing the same slide.                       |
+| `refresh()`         | Starts over with the current slides. Call it after you add or remove some.          |
+| `destroy()`         | Stops the slider and removes everything it added to the page. It can't start again. |
+
+### Slide changes
+
+```js
+const unsubscribe = slider.onSlide(
+  (pageIndex, firstSlideIndex, lastSlideIndex) => {
+    console.log(`Page ${pageIndex + 1}`);
+  }
+);
+
+// Stop listening
+unsubscribe();
+```
+
+| Argument          | What it is                                 |
+| ----------------- | ------------------------------------------ |
+| `pageIndex`       | Index of the current page. The first is 0. |
+| `firstSlideIndex` | Index of the first slide in view.          |
+| `lastSlideIndex`  | Index of the last slide in view.           |
 
 ## Several sliders
 

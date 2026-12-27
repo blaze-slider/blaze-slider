@@ -64,7 +64,7 @@ They all take the props of the element they render, like `className` and `style`
 | --------- | ----------------------------------------------------------------- |
 | `config`  | The options, by media query. See [BlazeConfig](/docs/api/config). |
 | `onSlide` | Called after every slide change.                                  |
-| `ref`     | The slider, to call [methods](/docs/api/methods) on.              |
+| `ref`     | The slider, to call [methods](#methods-and-events) on.            |
 
 ## Server rendering
 
@@ -132,7 +132,23 @@ export function Example({ children }) {
 }
 ```
 
-`onSlide` gets the same arguments as in [Methods](/docs/api/methods#onslide). In TypeScript, the type for the ref is the default export of `blaze-slider`:
+The slider has these methods:
+
+| Method           | What it does                                      |
+| ---------------- | ------------------------------------------------- |
+| `next(count)`    | Goes to the next page, or `count` pages ahead.    |
+| `prev(count)`    | Goes to the previous page, or `count` pages back. |
+| `stopAutoplay()` | Stops the slider from moving by itself.           |
+
+`onSlide` is called with these, in this order:
+
+| Argument          | What it is                                 |
+| ----------------- | ------------------------------------------ |
+| `pageIndex`       | Index of the current page. The first is 0. |
+| `firstSlideIndex` | Index of the first slide in view.          |
+| `lastSlideIndex`  | Index of the last slide in view.           |
+
+In TypeScript, the type for the ref is the default export of `blaze-slider`:
 
 ```tsx
 import type Slider from 'blaze-slider';

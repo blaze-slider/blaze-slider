@@ -62,7 +62,7 @@ You can check out the documentation on the website [blaze-slider.dev](https://bl
 
 - [Get started](https://blaze-slider.dev/docs)
 - [Configuration](https://blaze-slider.dev/docs/tutorial/config)
-- [Methods](https://blaze-slider.dev/docs/api/methods)
+- [Options](https://blaze-slider.dev/docs/api/options)
 
 <br/>
 
@@ -112,11 +112,11 @@ export function Example() {
 
 Every component takes the props of the element it renders, like `className`. `BlazeSlider` also takes:
 
-| Prop      | What it does                                                                       |
-| --------- | ---------------------------------------------------------------------------------- |
-| `config`  | The [configuration object](https://blaze-slider.dev/docs/api/config)               |
-| `onSlide` | Called after every slide change with `(page, firstSlide, lastSlide)`               |
-| `ref`     | The slider, for [methods](https://blaze-slider.dev/docs/api/methods) like `next()` |
+| Prop      | What it does                                                                                    |
+| --------- | ----------------------------------------------------------------------------------------------- |
+| `config`  | The [configuration object](https://blaze-slider.dev/docs/api/config)                            |
+| `onSlide` | Called after every slide change with `(page, firstSlide, lastSlide)`                            |
+| `ref`     | The slider, for [methods](https://blaze-slider.dev/docs/react#methods-and-events) like `next()` |
 
 `BlazePagination` also takes `slides`, the number of slides. It's only needed to have the buttons in the HTML from the server when it comes before `BlazeTrack`, or when all slides are in a single client component.
 

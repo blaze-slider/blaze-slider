@@ -71,11 +71,6 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         title: 'Options',
         description: 'Every option, with examples',
       },
-      {
-        slug: 'api/methods',
-        title: 'Methods',
-        description: 'Control the slider from your own code',
-      },
     ],
   },
 ];

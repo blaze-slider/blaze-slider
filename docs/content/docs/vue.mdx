@@ -126,7 +126,23 @@ const page = ref(0);
 </template>
 ```
 
-`@slide` gets the same arguments as in [Methods](/docs/api/methods#onslide). The slider itself is in `slider.value.slider`.
+The `ref` has these methods. In a script, call them on `slider.value`.
+
+| Method           | What it does                                      |
+| ---------------- | ------------------------------------------------- |
+| `next(count)`    | Goes to the next page, or `count` pages ahead.    |
+| `prev(count)`    | Goes to the previous page, or `count` pages back. |
+| `stopAutoplay()` | Stops the slider from moving by itself.           |
+
+The slider itself is in `slider.value.slider`.
+
+`@slide` is called with these, in this order:
+
+| Argument          | What it is                                 |
+| ----------------- | ------------------------------------------ |
+| `pageIndex`       | Index of the current page. The first is 0. |
+| `firstSlideIndex` | Index of the first slide in view.          |
+| `lastSlideIndex`  | Index of the last slide in view.           |
 
 ## Scoped styles
 

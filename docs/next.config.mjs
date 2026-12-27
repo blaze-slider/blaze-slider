@@ -29,6 +29,16 @@ const config = {
         destination: '/docs/javascript',
         permanent: true,
       })),
+      {
+        source: '/docs/api/methods',
+        destination: '/docs/javascript#methods',
+        permanent: true,
+      },
+      {
+        source: '/docs/api/methods.mdx',
+        destination: '/docs/javascript.mdx',
+        permanent: true,
+      },
       // Each option used to have a page of its own.
       ...[
         'slides-to-show',
