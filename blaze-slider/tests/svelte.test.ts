@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import type { MockInstance } from 'vitest'
 import { type Component, flushSync, hydrate, mount, unmount } from 'svelte'
 import { type BlazeConfig, BlazePrev, type BlazeSlider } from '../src/svelte'
+import { baseCss } from '../src/css'
 import Case from './svelte/Case.svelte'
 import type { Served } from './svelte/entry-server'
 import Example, { createState } from './svelte/Example.svelte'
@@ -213,6 +214,7 @@ test('stops when it leaves the page, and keeps its looks until then', async () =
 
 test('has the layout and dots in the html from the server, and hydrates', async () => {
   page.innerHTML = served.responsive
+  expect(page.innerHTML).toContain(`<style>${baseCss}`)
   expect(page.innerHTML).toContain('{--slides-to-show:3;--slide-gap:10px;}')
   const html = () =>
     dots().map((dot) => dot.outerHTML.replace(' data-blaze-placeholder=""', ''))

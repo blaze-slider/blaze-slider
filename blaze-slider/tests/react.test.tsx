@@ -2,6 +2,7 @@ import { act, createRef, StrictMode, useState, type ReactNode } from 'react'
 import { createRoot, hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import type Slider from '../src/index'
+import { baseCss } from '../src/css'
 import {
   BlazeNext,
   BlazePagination,
@@ -250,6 +251,7 @@ test('has its layout in the html from the server, and hydrates', async () => {
     />
   )
   const html = renderToString(node)
+  expect(html).toContain(`<style>${baseCss}`)
   expect(html).toContain('{--slides-to-show:3;--slide-gap:10px;}')
   expect(html).toContain('@media (width < 500px){')
 

@@ -2,6 +2,7 @@
 // size of the screen, so everything that depends on it is in CSS.
 import { countPages } from '../automata/calculatePages.ts'
 import { PLACEHOLDER } from '../constants.ts'
+import { baseCss } from '../css.ts'
 import type { AutomataConfig, BlazeConfig, MediaConfig } from '../types.ts'
 import { defaultConfig } from './config.ts'
 import { type Condition, inMedia } from './media.ts'
@@ -73,9 +74,9 @@ const select = (id: string) => `.blaze-slider[data-blaze="${id}"]`
 /** Nothing in a config can end the style element early. */
 const escape = (css: string) => css.replace(/<\//g, '<\\/')
 
-/** The size of the slides, for every media query. */
+/** All the CSS of a slider, with the size of its slides for every media query. */
 export function layoutCss(id: string, slides?: number, config?: BlazeConfig) {
-  let css = ''
+  let css = baseCss
   for (const [media, { slidesToShow, slideGap }] of Object.entries(
     config ?? {}
   )) {

@@ -21,7 +21,7 @@ export const BlazeTrack: DefineComponent<HTMLAttributes> = defineComponent({
       slides.count = countSlides(children)
       const css = layoutCss(id, slides.count, props.config)
       return h('div', { class: 'blaze-track-container' }, [
-        css ? h('style', { innerHTML: css }) : null,
+        h('style', { innerHTML: css }),
         h('div', mergeProps({ class: 'blaze-track' }, attrs), children),
       ])
     }

@@ -13,7 +13,6 @@ Holds the slides. Every child is one. Goes inside `BlazeSlider`.
 </script>
 
 <div class="blaze-track-container">
-  <!-- Always there, because Svelte can't hydrate HTML that's empty on one side. -->
   <!-- svelte-ignore hydration_html_changed -->
   {@html layoutStyle(context)}
   <div {...props} class={['blaze-track', className]}>

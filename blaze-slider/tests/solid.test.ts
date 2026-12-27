@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { createComponent, createSignal, flush, onSettled } from 'solid-js'
 import { hydrate, isServer, render, type JSX } from '@solidjs/web'
 import type Slider from '../src/index'
+import { baseCss } from '../src/css'
 import { BlazePrev, type BlazeConfig } from '../src/solid'
 import { cases, Example } from './solid-example'
 
@@ -189,6 +190,7 @@ test('has the layout and dots in the html from the server, and hydrates', async 
   const error = vi.spyOn(console, 'error')
   const warn = vi.spyOn(console, 'warn')
   page.innerHTML = served.responsive
+  expect(page.innerHTML).toContain(`>${baseCss}`)
   expect(page.innerHTML).toContain('{--slides-to-show:3;--slide-gap:10px;}')
   const html = () =>
     dots().map((dot) => dot.outerHTML.replace(' data-blaze-placeholder=""', ''))

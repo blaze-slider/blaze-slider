@@ -19,6 +19,7 @@ import {
   type BlazeConfig,
   type BlazeSliderExposed,
 } from '../src/vue'
+import { baseCss } from '../src/css'
 
 // @ts-expect-error - jsdom has no matchMedia
 window.matchMedia = (media: string) => ({ matches: media === 'all' })
@@ -218,6 +219,7 @@ test('has the layout and dots in the html from the server, and hydrates', async 
   }
   const { root } = example(config)
   page.replaceChildren(await serve(root))
+  expect(page.innerHTML).toContain(`<style>${baseCss}`)
   expect(page.innerHTML).toContain('{--slides-to-show:3;--slide-gap:10px;}')
   const html = () =>
     dots().map((dot) => dot.outerHTML.replace(' data-blaze-placeholder=""', ''))

@@ -69,7 +69,7 @@
     "build": "rimraf dist && tsc -p tsconfig.build.json && npm run build:svelte && rollup -c && npm run build:css",
     "dev": "node --watch-path=src/svelte scripts/build-svelte.js & tsc -p tsconfig.build.json --watch",
     "build:svelte": "node scripts/build-svelte.js",
-    "build:css": "csso src/blaze.css --output dist/blaze.css",
+    "build:css": "node scripts/build-css.js",
     "test": "vitest run",
     "typecheck": "svelte-check --fail-on-warnings",
     "prepack": "npm run build"
@@ -119,7 +119,6 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "csso-cli": "^4.0.2",
     "jsdom": "^31.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

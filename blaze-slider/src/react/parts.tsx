@@ -22,10 +22,10 @@ export function BlazeTrack({
     if (isPromise(error)) slides.pending = error
     throw error
   }
-  const css = layoutCss(id, slides.count, config)
+  const css = { __html: layoutCss(id, slides.count, config) }
   return (
     <div className="blaze-track-container">
-      {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
+      <style dangerouslySetInnerHTML={css} />
       <div {...props} className={join('blaze-track', className)}>
         {children}
       </div>

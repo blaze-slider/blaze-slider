@@ -11,7 +11,7 @@ import { Swiper } from 'swiper'
 import 'swiper/css'
 // Blaze ( use source directly for live benchmarking )
 import BlazeSlider from '../../blaze-slider/src/index'
-import '../../blaze-slider/src/blaze.css'
+import '../../blaze-slider/dist/blaze.css'
 // Embla
 import EmblaCarousel from 'embla-carousel'
 // Keen

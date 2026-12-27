@@ -82,7 +82,6 @@ import {
   BlazeSlider,
   BlazeTrack,
 } from 'blaze-slider/react'
-import 'blaze-slider/dist/blaze.css'
 
 export function Example() {
   return (
@@ -133,7 +132,6 @@ import {
   BlazeSlider,
   BlazeTrack,
 } from 'blaze-slider/vue'
-import 'blaze-slider/dist/blaze.css'
 </script>
 
 <template>
@@ -171,7 +169,6 @@ The same components are in `blaze-slider/svelte`, for Svelte 5.20 and newer, wit
     BlazeSlider,
     BlazeTrack,
   } from 'blaze-slider/svelte'
-  import 'blaze-slider/dist/blaze.css'
 </script>
 
 <BlazeSlider
@@ -206,7 +203,6 @@ import {
   BlazeSlider,
   BlazeTrack,
 } from 'blaze-slider/solid'
-import 'blaze-slider/dist/blaze.css'
 
 export function Slider() {
   return (
