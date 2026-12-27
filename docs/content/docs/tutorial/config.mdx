@@ -27,26 +27,6 @@ The configuration is one object. Its keys are media queries, and each value has 
 ```
 
 </Version>
-<Version name="JavaScript">
-
-```js
-new BlazeSlider(el, {
-  all: {
-    enableAutoplay: true,
-    autoplayInterval: 2000,
-    transitionDuration: 300,
-    slidesToShow: 3,
-  },
-  '(max-width: 900px)': {
-    slidesToShow: 2,
-  },
-  '(max-width: 500px)': {
-    slidesToShow: 1,
-  },
-});
-```
-
-</Version>
 <Version name="Vue">
 
 ```vue-html
@@ -119,6 +99,26 @@ new BlazeSlider(el, {
 ```
 
 </Version>
+<Version name="JavaScript">
+
+```js
+new BlazeSlider(el, {
+  all: {
+    enableAutoplay: true,
+    autoplayInterval: 2000,
+    transitionDuration: 300,
+    slidesToShow: 3,
+  },
+  '(max-width: 900px)': {
+    slidesToShow: 2,
+  },
+  '(max-width: 500px)': {
+    slidesToShow: 1,
+  },
+});
+```
+
+</Version>
 </Versions>
 
 <ExampleSlider
@@ -147,8 +147,6 @@ new BlazeSlider(el, {
   <div>8</div>
 </ExampleSlider>
 
-This shows 3 slides, 2 on tablets and 1 on phones. Everything else is the same on every screen.
-
 ## How it works
 
 - **`all` is for every screen.** It goes first, with the options that you always want.
@@ -165,5 +163,3 @@ const config = {
   '(prefers-reduced-motion)': { enableAutoplay: false },
 };
 ```
-
-In TypeScript, the type of the object is `BlazeConfig`. You can import it from the same place as the slider.

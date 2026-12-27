@@ -74,35 +74,6 @@ export function Slider() {
 ```
 
 </Version>
-<Version name="JavaScript">
-
-```js
-import BlazeSlider from 'blaze-slider';
-import 'blaze-slider/dist/blaze.css';
-
-new BlazeSlider(document.querySelector('.blaze-slider'), {
-  all: { slidesToShow: 3 },
-  '(max-width: 500px)': { slidesToShow: 1 },
-});
-```
-
-```html
-<div class="blaze-slider">
-  <div class="blaze-container">
-    <div class="blaze-track-container">
-      <div class="blaze-track">
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-      </div>
-    </div>
-    <div class="blaze-pagination"></div>
-  </div>
-</div>
-```
-
-</Version>
 <Version name="Vue">
 
 ```vue
@@ -176,6 +147,35 @@ export function Slider() {
     </BlazeSlider>
   );
 }
+```
+
+</Version>
+<Version name="JavaScript">
+
+```js
+import BlazeSlider from 'blaze-slider';
+import 'blaze-slider/dist/blaze.css';
+
+new BlazeSlider(document.querySelector('.blaze-slider'), {
+  all: { slidesToShow: 3 },
+  '(max-width: 500px)': { slidesToShow: 1 },
+});
+```
+
+```html
+<div class="blaze-slider">
+  <div class="blaze-container">
+    <div class="blaze-track-container">
+      <div class="blaze-track">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </div>
+    </div>
+    <div class="blaze-pagination"></div>
+  </div>
+</div>
 ```
 
 </Version>
