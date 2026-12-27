@@ -1,10 +1,3 @@
----
-title: stopAutoplayOnInteraction
-description: Stop autoplay when user interacts
----
-
-import { ExampleSlider } from '@/components/example-slider';
-
 Whether autoplay stops when the user interacts with the slider (drag, swipe, or click).
 
 ```ts
@@ -26,7 +19,8 @@ new BlazeSlider(el, {
 ```
 
 <ExampleSlider
-  addNav
+  showNav
+  showPagination
   config={{
     all: {
       slidesToShow: 3,
@@ -58,7 +52,8 @@ new BlazeSlider(el, {
 ```
 
 <ExampleSlider
-  addNav
+  showNav
+  showPagination
   config={{
     all: {
       slidesToShow: 3,

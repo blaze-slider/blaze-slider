@@ -1,10 +1,3 @@
----
-title: loop
-description: Enable infinite looping
----
-
-import { ExampleSlider } from '@/components/example-slider';
-
 Whether the slider loops infinitely.
 
 ```ts
@@ -22,7 +15,11 @@ new BlazeSlider(el, {
 });
 ```
 
-<ExampleSlider addNav config={{ all: { loop: true, slidesToShow: 3 } }}>
+<ExampleSlider
+  showNav
+  showPagination
+  config={{ all: { loop: true, slidesToShow: 3 } }}
+>
   <div>1</div>
   <div>2</div>
   <div>3</div>
@@ -44,7 +41,11 @@ new BlazeSlider(el, {
 });
 ```
 
-<ExampleSlider addNav config={{ all: { loop: false, slidesToShow: 3 } }}>
+<ExampleSlider
+  showNav
+  showPagination
+  config={{ all: { loop: false, slidesToShow: 3 } }}
+>
   <div>1</div>
   <div>2</div>
   <div>3</div>

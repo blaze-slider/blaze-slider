@@ -1,10 +1,9 @@
-import { getLLMText, source } from '@/lib/source';
+import { getMarkdown } from '@/lib/markdown';
+import { pages } from '@/lib/pages';
 
-export const revalidate = false;
+export const dynamic = 'force-static';
 
 export async function GET() {
-  const scan = source.getPages().map(getLLMText);
-  const scanned = await Promise.all(scan);
-
-  return new Response(scanned.join('\n\n'));
+  const texts = await Promise.all(pages.map(getMarkdown));
+  return new Response(texts.join('\n\n'));
 }

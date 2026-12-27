@@ -1,10 +1,3 @@
----
-title: Preventing Layout Shifts
-description: Achieve zero CLS with CSS variables
----
-
-import { LayoutShiftDemo, ExampleSlider } from '@/components/example-slider';
-
 Layout shifts happen when page elements move unexpectedly after initial render. They frustrate users and hurt your [CLS](https://web.dev/cls/) score.
 
 Most slider libraries cause this - the layout jumps when JavaScript initializes. Blaze Slider eliminates this with CSS variables.
@@ -21,7 +14,7 @@ new BlazeSlider(el, {
 ```
 
 Without CSS configuration, the browser renders all slides stacked. When JavaScript runs, they suddenly snap into place.
-Toggle between these states to see the shift below
+Toggle between these states to see the shift.
 
 <LayoutShiftDemo
   config={{
@@ -83,13 +76,13 @@ Keep CSS and JavaScript values in sync.
 
 ```css
 .my-slider.blaze-slider {
-  --slides-to-show: 3; /* [!code highlight] */
-  --slide-gap: 16px; /* [!code highlight] */
+  --slides-to-show: 3;
+  --slide-gap: 16px;
 }
 
 @media (max-width: 500px) {
   .my-slider.blaze-slider {
-    --slides-to-show: 2; /* [!code highlight] */
+    --slides-to-show: 2;
   }
 }
 ```
@@ -97,11 +90,11 @@ Keep CSS and JavaScript values in sync.
 ```js
 new BlazeSlider(document.querySelector('.my-slider'), {
   all: {
-    slidesToShow: 3, // [!code highlight]
-    slideGap: '16px', // [!code highlight]
+    slidesToShow: 3,
+    slideGap: '16px',
   },
   '(max-width: 500px)': {
-    slidesToShow: 2, // [!code highlight]
+    slidesToShow: 2,
   },
 });
 ```

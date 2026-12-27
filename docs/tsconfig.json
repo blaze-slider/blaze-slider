@@ -16,8 +16,8 @@
     "jsx": "react-jsx",
     "incremental": true,
     "paths": {
-      "@/*": ["./src/*"],
-      "fumadocs-mdx:collections/*": [".source/*"]
+      "@/content/*": ["./content/*"],
+      "@/*": ["./src/*"]
     },
     "plugins": [
       {

@@ -1,10 +1,3 @@
----
-title: slidesToShow
-description: Number of slides visible at once
----
-
-import { ExampleSlider } from '@/components/example-slider';
-
 Number of slides visible in the slider at a time.
 
 ```ts
@@ -26,7 +19,7 @@ new BlazeSlider(el, {
 });
 ```
 
-<ExampleSlider addNav config={{ all: { slidesToShow: 1 } }}>
+<ExampleSlider showNav showPagination config={{ all: { slidesToShow: 1 } }}>
   <div>1</div>
   <div>2</div>
   <div>3</div>
@@ -43,7 +36,7 @@ new BlazeSlider(el, {
 });
 ```
 
-<ExampleSlider addNav config={{ all: { slidesToShow: 3 } }}>
+<ExampleSlider showNav showPagination config={{ all: { slidesToShow: 3 } }}>
   <div>1</div>
   <div>2</div>
   <div>3</div>

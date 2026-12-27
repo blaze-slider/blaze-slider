@@ -1,15 +1,7 @@
-import { RootProvider } from 'fumadocs-ui/provider/next';
 import './global.css';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
-import { Instrument_Serif } from 'next/font/google';
 import type { Metadata } from 'next';
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-instrument-serif',
-});
 
 const title = 'Blaze Slider';
 const description =
@@ -44,8 +36,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title,
-    description,
   },
   robots: {
     index: true,
@@ -53,16 +43,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Layout({ children }: LayoutProps<'/'>) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable}`}
-      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased`}
     >
-      <body className="flex min-h-screen flex-col font-sans">
-        <RootProvider>{children}</RootProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

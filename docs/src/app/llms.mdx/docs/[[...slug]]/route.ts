@@ -1,23 +1,20 @@
-import { getLLMText, source } from '@/lib/source';
 import { notFound } from 'next/navigation';
+import { getMarkdown } from '@/lib/markdown';
+import { findPage, pages } from '@/lib/pages';
 
-export const revalidate = false;
+export const dynamic = 'force-static';
 
 export async function GET(
-  _req: Request,
+  _request: Request,
   { params }: RouteContext<'/llms.mdx/docs/[[...slug]]'>
 ) {
-  const { slug } = await params;
-  const page = source.getPage(slug);
+  const page = findPage((await params).slug);
   if (!page) notFound();
-
-  return new Response(await getLLMText(page), {
-    headers: {
-      'Content-Type': 'text/markdown',
-    },
+  return new Response(await getMarkdown(page), {
+    headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
   });
 }
 
 export function generateStaticParams() {
-  return source.generateParams();
+  return pages.map(({ slug }) => ({ slug: slug ? slug.split('/') : [] }));
 }

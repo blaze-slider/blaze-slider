@@ -1,10 +1,3 @@
----
-title: slidesToScroll
-description: Number of slides to scroll per navigation
----
-
-import { ExampleSlider } from '@/components/example-slider';
-
 Number of slides to scroll when navigating via swipe, drag, or navigation buttons.
 
 ```ts
@@ -22,7 +15,11 @@ new BlazeSlider(el, {
 });
 ```
 
-<ExampleSlider addNav config={{ all: { slidesToShow: 3, slidesToScroll: 1 } }}>
+<ExampleSlider
+  showNav
+  showPagination
+  config={{ all: { slidesToShow: 3, slidesToScroll: 1 } }}
+>
   <div>1</div>
   <div>2</div>
   <div>3</div>
@@ -42,7 +39,11 @@ new BlazeSlider(el, {
 });
 ```
 
-<ExampleSlider addNav config={{ all: { slidesToShow: 3, slidesToScroll: 3 } }}>
+<ExampleSlider
+  showNav
+  showPagination
+  config={{ all: { slidesToShow: 3, slidesToScroll: 3 } }}
+>
   <div>1</div>
   <div>2</div>
   <div>3</div>
@@ -73,7 +74,11 @@ new BlazeSlider(el, {
 });
 ```
 
-<ExampleSlider addNav config={{ all: { slidesToShow: 3, slidesToScroll: 3 } }}>
+<ExampleSlider
+  showNav
+  showPagination
+  config={{ all: { slidesToShow: 3, slidesToScroll: 3 } }}
+>
   <div>1</div>
   <div>2</div>
   <div>3</div>
@@ -98,7 +103,8 @@ new BlazeSlider(el, {
 ```
 
 <ExampleSlider
-  addNav
+  showNav
+  showPagination
   config={{ all: { loop: false, slidesToShow: 3, slidesToScroll: 3 } }}
 >
   <div>1</div>

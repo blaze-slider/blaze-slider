@@ -1,0 +1,109 @@
+.demo {
+  --inset: 12px;
+  padding: var(--inset);
+  border-radius: 16px;
+  background: var(--color-muted);
+  /* Slides are cut off here, so they go all the way to the edge of the gray. */
+  overflow: clip;
+}
+
+.demo .blaze-track-container {
+  overflow: visible;
+}
+
+.demo .blaze-track {
+  user-select: none;
+}
+
+.demo .blaze-track > * {
+  height: var(--slide-height, 160px);
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--color-background);
+  color: var(--color-subtle-foreground);
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo[data-draggable] .blaze-track {
+  cursor: grab;
+}
+
+.demo[data-draggable] .blaze-track:active {
+  cursor: grabbing;
+}
+
+.demo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  /* The dots are added later. This keeps their place. */
+  height: 32px;
+  margin-top: var(--inset);
+}
+
+.demo .blaze-prev,
+.demo .blaze-next {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--color-subtle-foreground);
+  transition:
+    color 150ms,
+    background-color 150ms,
+    opacity 150ms;
+}
+
+@media (hover: hover) {
+  .demo .blaze-prev:hover,
+  .demo .blaze-next:hover {
+    background: var(--color-accent);
+    color: var(--color-foreground);
+  }
+}
+
+/* At either end of a slider that doesn't loop. */
+.demo .blaze-slider.start .blaze-prev,
+.demo .blaze-slider.end .blaze-next {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.demo .blaze-pagination {
+  display: flex;
+}
+
+.demo .blaze-pagination button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 0;
+}
+
+.demo .blaze-pagination button::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-foreground);
+  opacity: 0.2;
+  transition: opacity 150ms;
+}
+
+@media (hover: hover) {
+  .demo .blaze-pagination button:hover::before {
+    opacity: 0.5;
+  }
+}
+
+.demo .blaze-pagination button.active::before {
+  opacity: 1;
+}
