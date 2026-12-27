@@ -1,0 +1,20 @@
+{
+  "name": "vue-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "vue-tsc"
+  },
+  "dependencies": {
+    "blaze-slider": "link:../../blaze-slider",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6",
+    "typescript": "^5.9.3",
+    "vite": "^8",
+    "vue-tsc": "^3"
+  }
+}

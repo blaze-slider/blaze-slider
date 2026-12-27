@@ -1,0 +1,19 @@
+{
+  "name": "nuxt-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "blaze-slider": "link:../../blaze-slider",
+    "nuxt": "^4",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3"
+  }
+}

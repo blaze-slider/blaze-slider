@@ -3,3 +3,5 @@ dist
 fixtures/*
 .DS_Store
 .vscode
+.nuxt
+.output

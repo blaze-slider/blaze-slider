@@ -1,0 +1,23 @@
+# Examples
+
+Small apps to try the slider in, one for each framework. They all do the same,
+and use the build in `../blaze-slider/dist`.
+
+From the root of the repo:
+
+```bash
+pnpm -C apps install
+pnpm example:react
+```
+
+| Command                   | What it is                                     |
+| ------------------------- | ---------------------------------------------- |
+| `pnpm example:react`      | `blaze-slider/react`                           |
+| `pnpm example:vue`        | `blaze-slider/vue`                             |
+| `pnpm example:nuxt`       | `blaze-slider/vue`, rendered on a server first |
+| `pnpm example:typescript` | `blaze-slider`, without a framework            |
+
+Each of them builds the slider first. To see your changes to it right away, run
+`pnpm -C blaze-slider dev` next to it.
+
+The website in `../docs` is the example for React on a server.
