@@ -26,7 +26,10 @@
     {#if name === 'one component' || name === 'the pagination first'}
       <List />
     {:else if name === 'nested and empty elements'}
-      <div><p>a <b>b</b></p><br /><img alt="</div><div>" src="a.png" /></div>
+      <div>
+        <p>a <b>b</b></p>
+        <br /><img alt="</div><div>" src="a.png" />
+      </div>
       <img alt=">" src="b.png" />
       <a href="/a/">a</a>
       <svg><path d="M0 0" /></svg>
@@ -39,7 +42,9 @@
       {#key name}<div>d</div>{/key}
     {:else if name === 'html, and a list in a slide'}
       {@html '<div><!-- </div> --><hr></div><div class="blaze-track">b</div>'}
-      <ul><List /></ul>
+      <ul>
+        <List />
+      </ul>
     {:else if name === 'a slider in a slide'}
       <div>
         <BlazeSlider>

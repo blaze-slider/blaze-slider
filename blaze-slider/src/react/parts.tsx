@@ -65,8 +65,10 @@ export function BlazeNext({
   )
 }
 
-export interface BlazePaginationProps
-  extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
+export interface BlazePaginationProps extends Omit<
+  ComponentPropsWithoutRef<'div'>,
+  'children'
+> {
   /**
    * How many slides there are. Only needed to have the buttons in the HTML from
    * the server when this comes before `BlazeTrack`, or when the slides are all

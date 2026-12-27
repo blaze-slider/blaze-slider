@@ -213,7 +213,7 @@ test('follows media queries from the first resize', async () => {
   const matchMedia = vi
     .spyOn(window, 'matchMedia')
     .mockImplementation(
-      (media) => ({ matches: media === 'all' || isNarrow } as MediaQueryList)
+      (media) => ({ matches: media === 'all' || isNarrow }) as MediaQueryList
     )
   await render(
     <Example config={{ ...three, '(max-width: 500px)': { slidesToShow: 1 } }} />

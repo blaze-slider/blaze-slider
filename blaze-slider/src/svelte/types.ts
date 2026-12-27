@@ -12,8 +12,10 @@ export type BlazeTrackProps = HTMLAttributes<HTMLDivElement>
 
 export type BlazeButtonProps = HTMLButtonAttributes
 
-export interface BlazePaginationProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+export interface BlazePaginationProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'children'
+> {
   /**
    * How many slides there are. Only needed to have the buttons in the HTML from
    * the server when a slide uses `await`.

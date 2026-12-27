@@ -76,8 +76,10 @@ export function BlazeNext(
   )
 }
 
-export interface BlazePaginationProps
-  extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'> {
+export interface BlazePaginationProps extends Omit<
+  JSX.HTMLAttributes<HTMLDivElement>,
+  'children'
+> {
   /**
    * How many slides there are. Only needed to have the buttons in the HTML from
    * the server when this comes before `BlazeTrack`.

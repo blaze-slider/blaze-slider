@@ -13,8 +13,10 @@ import type { BlazeConfig, SlideChangeCallback } from '../types.ts'
 import { SliderContext } from './context.ts'
 import { element } from './element.ts'
 
-export interface BlazeSliderProps
-  extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'ref'> {
+export interface BlazeSliderProps extends Omit<
+  JSX.HTMLAttributes<HTMLDivElement>,
+  'ref'
+> {
   /** Options by media query. `all` is for every screen. */
   config?: BlazeConfig
   /** Called after every slide change. */

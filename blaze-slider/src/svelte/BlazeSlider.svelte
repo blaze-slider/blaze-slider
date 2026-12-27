@@ -87,11 +87,7 @@ any time, and it keeps showing the same slide.
   {...props}
   bind:this={element}
   data-blaze={id}
-  class={[
-    'blaze-slider',
-    { start: config?.all?.loop === false },
-    className,
-  ]}
+  class={['blaze-slider', { start: config?.all?.loop === false }, className]}
 >
   {@render children?.()}
 </div>
