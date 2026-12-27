@@ -50,14 +50,25 @@ const sliders = (
 
 /** A slider for each library. All of them are in the HTML from the server. */
 export function Sliders({ count }: { count: number }) {
-  const slides = (className?: string) =>
+  const slides = (className = '') =>
     Array.from({ length: count }, (_, index) => (
-      <div key={index} className={className}>
+      <div key={index} className={`slide ${className}`}>
         {index + 1}
       </div>
     ))
   return (
     <main>
+      <h1>Slider benchmark</h1>
+      <p>How long each library takes to start a slider with {count} slides.</p>
+      <nav aria-label="Number of slides">
+        {/* Not `Link`, because each page has to load to be measured. */}
+        <a href="/" aria-current={count === 10 ? 'page' : undefined}>
+          10 slides
+        </a>
+        <a href="/100" aria-current={count === 100 ? 'page' : undefined}>
+          100 slides
+        </a>
+      </nav>
       <Benchmark />
       {Object.entries(sliders(slides)).map(([name, slider]) => (
         <section key={name}>

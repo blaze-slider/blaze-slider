@@ -15,6 +15,7 @@
     "blaze-slider": "link:../blaze-slider",
     "embla-carousel": "^8.6.0",
     "flickity": "^3.0.0",
+    "geist": "^1.10.0",
     "jquery": "^3.8.0",
     "keen-slider": "^6.8.6",
     "next": "^16.5.3",

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { GeistSans } from 'geist/font/sans'
 import '@glidejs/glide/dist/css/glide.core.min.css'
 import 'blaze-slider/dist/blaze.css'
 import 'flickity/css/flickity.css'
@@ -12,7 +13,7 @@ export const metadata = { title: 'Slider benchmark' }
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={GeistSans.className}>
       <body>{children}</body>
     </html>
   )

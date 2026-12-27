@@ -6,7 +6,7 @@
  */
 const SHOW = 3
 const SCROLL = 3
-const GAP = 20
+const GAP = 12
 const DURATION = 300
 
 type Start = (slider: HTMLElement) => void

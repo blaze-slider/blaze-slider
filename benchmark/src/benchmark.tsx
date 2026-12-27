@@ -46,23 +46,34 @@ export function Benchmark() {
     running.then(setResults)
   }, [])
 
+  const rows = Object.entries(results ?? {}).sort(([, a], [, b]) => a - b)
+  const longest = rows.at(-1)?.[1] ?? 0
   return (
     <div id="results">
       {results ? (
         <table>
           <tbody>
-            {Object.entries(results)
-              .sort(([, a], [, b]) => a - b)
-              .map(([name, ms]) => (
-                <tr key={name}>
-                  <th scope="row">{name}</th>
-                  <td>{ms.toFixed(1)} ms</td>
-                </tr>
-              ))}
+            {rows.map(([name, ms]) => (
+              <tr key={name}>
+                <th scope="row">{name}</th>
+                <td>
+                  <div>
+                    <div
+                      className="bar"
+                      // Leaves room for the time after the longest bar.
+                      style={{
+                        width: `calc((100% - 4.5rem) * ${ms / longest})`,
+                      }}
+                    />
+                    {ms.toFixed(1)} ms
+                  </div>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       ) : (
-        'Running'
+        'Measuring…'
       )}
     </div>
   )

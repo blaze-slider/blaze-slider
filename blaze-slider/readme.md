@@ -23,11 +23,11 @@ Blaze Slider allows you to specify the layout configuration via CSS variables wh
 | Library   | Time   | Speed             | Layout Shift Fixable? |
 | --------- | ------ | ----------------- | --------------------- |
 | Blaze ⚡️ | 4.5ms  | **1**x            | Yes                   |
-| Flickity  | 9.4ms  | **2.1**x _slower_ | Yes - Manually\*      |
+| Flickity  | 9.3ms  | **2.1**x _slower_ | Yes - Manually\*      |
 | Embla     | 9.7ms  | **2.2**x _slower_ | Yes - Manually\*      |
-| Glide     | 11.0ms | **2.4**x _slower_ | Yes - Manually\*      |
-| Swiper    | 15.6ms | **3.5**x _slower_ | Yes - Manually\*      |
-| Slick     | 40.9ms | **9.1**x _slower_ | Yes - Manually\*      |
+| Glide     | 11.3ms | **2.5**x _slower_ | Yes - Manually\*      |
+| Swiper    | 15.8ms | **3.5**x _slower_ | Yes - Manually\*      |
+| Slick     | 40.7ms | **9.0**x _slower_ | Yes - Manually\*      |
 
 Manually\* means that the slider library itself does not provide an idiomatic way to fix the layout shift. You have to manually add CSS to fix the layout shifts
 

@@ -26,11 +26,11 @@ Blaze Slider solves all of this:
 | Library      | Init time | vs Blaze    |
 | ------------ | --------- | ----------- |
 | **Blaze** ⚡ | 4.5ms     | —           |
-| Flickity     | 9.4ms     | 2.1x slower |
+| Flickity     | 9.3ms     | 2.1x slower |
 | Embla        | 9.7ms     | 2.2x slower |
-| Glide        | 11.0ms    | 2.4x slower |
-| Swiper       | 15.6ms    | 3.5x slower |
-| Slick        | 40.9ms    | 9.1x slower |
+| Glide        | 11.3ms    | 2.5x slower |
+| Swiper       | 15.8ms    | 3.5x slower |
+| Slick        | 40.7ms    | 9.0x slower |
 
 <details>
 <summary>Benchmark methodology</summary>
