@@ -2,6 +2,7 @@
 
 import {
   type ReactNode,
+  type RefObject,
   useEffect,
   useId,
   useLayoutEffect,
@@ -12,8 +13,7 @@ import {
 import { animate, useReducedMotion } from 'motion/react';
 import { slide, Tabs } from './tabs';
 
-function useCopy() {
-  const code = useRef<HTMLPreElement>(null);
+function useCopy(code: RefObject<HTMLElement | null>) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -24,7 +24,7 @@ function useCopy() {
     await navigator.clipboard.writeText(code.current!.textContent);
     setCopied(true);
   }
-  return { code, copied, copy };
+  return { copied, copy };
 }
 
 function CopyIcon({ copied }: { copied: boolean }) {
@@ -96,26 +96,36 @@ export function Code({
   animated?: boolean;
   children: ReactNode;
 }) {
-  const { code, copied, copy } = useCopy();
+  const code = useRef<HTMLPreElement>(null);
+  const { copied, copy } = useCopy(code);
   const box = useHeightChange(children, animated);
+  // Another tab starts at the left again.
+  useLayoutEffect(() => {
+    code.current!.scrollLeft = 0;
+  }, [children]);
   return (
-    <div className="bg-muted overflow-clip rounded-xl">
+    <div className="bg-muted overflow-clip rounded-xl has-[pre:focus-visible]:outline-2">
       {tabs && <div className="border-b p-2">{tabs}</div>}
       <div ref={box} className="relative overflow-clip">
         <pre
           ref={code}
-          className="text-foreground py-3 pr-12 pl-4 font-mono text-[13px] leading-[1.6] wrap-anywhere whitespace-pre-wrap"
+          // The fades fit in the padding, so only code that goes on past an edge
+          // is under them.
+          className="text-foreground overflow-x-auto overscroll-x-contain mask-[linear-gradient(to_right,transparent,#000_1rem,#000_calc(100%-3rem),transparent)] py-3 font-mono text-[13px] leading-[1.6] outline-none [scrollbar-width:none]"
         >
-          <code>{children}</code>
+          <code className="block w-max pr-14 pl-4">{children}</code>
         </pre>
-        <button
-          type="button"
-          aria-label="Copy code"
-          onClick={copy}
-          className="text-subtle-foreground hover:bg-accent hover:text-foreground absolute top-1.5 right-1.5 grid size-8 place-items-center rounded-lg transition-colors duration-150 focus-visible:outline-2"
-        >
-          <CopyIcon copied={copied} />
-        </button>
+        {/* As high as the first line, which fades out before the button. */}
+        <div className="pointer-events-none absolute top-0 right-0 h-8 bg-[linear-gradient(to_left,var(--color-muted)_2.375rem,transparent)] pt-1.5 pr-1.5 pl-4.5">
+          <button
+            type="button"
+            aria-label="Copy code"
+            onClick={copy}
+            className="text-subtle-foreground hover:bg-accent hover:text-foreground pointer-events-auto grid size-8 place-items-center rounded-lg transition-colors duration-150 focus-visible:outline-2"
+          >
+            <CopyIcon copied={copied} />
+          </button>
+        </div>
       </div>
     </div>
   );
