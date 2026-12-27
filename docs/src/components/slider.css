@@ -1,26 +1,13 @@
-.demo {
-  --inset: 12px;
-  padding: var(--inset);
-  border-radius: 16px;
-  background: var(--color-muted);
-  /* Slides are cut off here, so they go all the way to the edge of the gray. */
-  overflow: clip;
-}
-
-.demo .blaze-track-container {
-  overflow: visible;
-}
-
 .demo .blaze-track {
   user-select: none;
 }
 
 .demo .blaze-track > * {
-  height: var(--slide-height, 160px);
+  height: 160px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  background: var(--color-background);
+  border-radius: 12px;
+  background: var(--color-muted);
   color: var(--color-subtle-foreground);
   font-size: 1.25rem;
   font-weight: 500;
@@ -42,7 +29,7 @@
   gap: 4px;
   /* The dots are added later. This keeps their place. */
   height: 32px;
-  margin-top: var(--inset);
+  margin-top: 8px;
 }
 
 .demo .blaze-prev,
