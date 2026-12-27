@@ -16,12 +16,6 @@ export interface MediaConfig extends AutomataConfig {
    */
   slideGap: string
 
-  /** enable or disable pagination
-   *
-   * default: `true`
-   */
-  enablePagination: boolean
-
   /** enable or disable autoplay
    *
    * default: `false`
@@ -56,7 +50,7 @@ export interface MediaConfig extends AutomataConfig {
   /**
    * css transition duration for the scroll effect in milliseconds
    *
-   * default: `500`
+   * default: `300`
    * */
   transitionDuration: number
 

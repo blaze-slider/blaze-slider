@@ -264,7 +264,7 @@ function handleStateChange(slider: BlazeSlider, prevStateIndex: number) {
     }
   }
 
-  if (buttons && slider.config.enablePagination) {
+  if (buttons) {
     buttons[prevStateIndex].classList.remove('active')
     buttons[stateIndex].classList.add('active')
   }

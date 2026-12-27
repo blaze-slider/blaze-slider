@@ -312,9 +312,6 @@ test('the server makes as many dots as the slider', async () => {
     }
   }
   warn.mockRestore()
-
-  const hidden = { all: { slidesToShow: 3, enablePagination: false } }
-  expect(servedDots(<Example config={hidden} />)).toBe(0)
 })
 
 test('the server makes dots for the media query with the most', () => {

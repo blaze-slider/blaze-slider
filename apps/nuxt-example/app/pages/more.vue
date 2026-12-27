@@ -19,10 +19,6 @@ const examples = {
     '(max-width: 900px)': { slidesToScroll: 2 },
     '(max-width: 500px)': { slidesToShow: 2 },
   },
-  'No dots on a phone': {
-    all: { slidesToShow: 2 },
-    '(max-width: 500px)': { enablePagination: false },
-  },
   'More room than slides': {
     all: { slidesToShow: 8 },
     '(max-width: 900px)': { slidesToShow: 2 },

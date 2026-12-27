@@ -12,8 +12,6 @@ export const defaultConfig: MediaConfig = {
   stopAutoplayOnInteraction: true,
   autoplayInterval: 3000,
   autoplayDirection: 'to left',
-  // pagination
-  enablePagination: true,
   // transition
   transitionDuration: 300,
   transitionTimingFunction: 'ease',

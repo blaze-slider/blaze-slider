@@ -15,7 +15,7 @@ export function handlePagination(slider: BlazeSlider) {
     .querySelectorAll(`[${PLACEHOLDER}]`)
     .forEach((element) => element.remove())
 
-  if (!slider.config.enablePagination || slider.isStatic) return
+  if (slider.isStatic) return
 
   slider.paginationButtons = []
 

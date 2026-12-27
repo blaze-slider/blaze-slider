@@ -2,7 +2,7 @@
 // size of the screen, so everything that depends on it is in CSS.
 import { countPages } from '../automata/calculatePages.ts'
 import { PLACEHOLDER } from '../constants.ts'
-import type { BlazeConfig, MediaConfig } from '../types.ts'
+import type { AutomataConfig, BlazeConfig, MediaConfig } from '../types.ts'
 import { defaultConfig } from './config.ts'
 import { type Condition, inMedia } from './media.ts'
 
@@ -12,20 +12,19 @@ interface Case {
   pages: number
 }
 
-type Options = Pick<
-  MediaConfig,
-  'slidesToShow' | 'slidesToScroll' | 'loop' | 'enablePagination'
->
-
-const merge = (base: Options, options: Partial<MediaConfig>): Options => ({
+const merge = (
+  base: AutomataConfig,
+  options: Partial<MediaConfig>
+): AutomataConfig => ({
   slidesToShow: options.slidesToShow ?? base.slidesToShow,
   slidesToScroll: options.slidesToScroll ?? base.slidesToScroll,
   loop: options.loop ?? base.loop,
-  enablePagination: options.enablePagination ?? base.enablePagination,
 })
 
-const isSame = (a: { options: Options }, b: { options: Options }) =>
-  JSON.stringify(a.options) === JSON.stringify(b.options)
+const isSame = (
+  a: { options: AutomataConfig },
+  b: { options: AutomataConfig }
+) => JSON.stringify(a.options) === JSON.stringify(b.options)
 
 const maxCases = 64
 
@@ -65,9 +64,7 @@ function getCases(slides: number, config: BlazeConfig = {}): Case[] {
   return cases.map(({ conditions, options }) => ({
     conditions,
     slidesToShow: options.slidesToShow,
-    pages: options.enablePagination
-      ? countPages(slides, { ...defaultConfig, ...options })
-      : 0,
+    pages: countPages(slides, options),
   }))
 }
 
