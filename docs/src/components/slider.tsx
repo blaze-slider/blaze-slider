@@ -7,7 +7,6 @@ import {
   BlazeSlider,
   BlazeTrack,
 } from 'blaze-slider/react';
-import 'blaze-slider/dist/blaze.css';
 import './slider.css';
 
 function Arrow({ d }: { d: string }) {
