@@ -69,7 +69,5 @@ export const pages = groups.flatMap(({ pages }) => pages);
 export const pageUrl = ({ slug }: DocsPage) =>
   slug ? `/docs/${slug}` : '/docs';
 
-export const pageFile = ({ slug }: DocsPage) => `${slug || 'index'}.mdx`;
-
 export const findPage = (segments: string[] = []) =>
   pages.find(({ slug }) => slug === segments.join('/'));

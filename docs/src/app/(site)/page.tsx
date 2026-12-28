@@ -1,5 +1,5 @@
 import { Hero } from '@/components/hero';
-import Content from '@/content/home.mdx';
+import { HomeContent } from '@/content/home';
 import { description } from '@/lib/links';
 
 export default function HomePage() {
@@ -33,7 +33,7 @@ export default function HomePage() {
 
       {/*<div className="h-6" />*/}
 
-      <Content />
+      <HomeContent />
     </>
   );
 }

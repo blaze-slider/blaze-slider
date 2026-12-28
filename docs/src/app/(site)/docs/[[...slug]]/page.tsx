@@ -1,8 +1,9 @@
 import type { Metadata, ResolvingMetadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Contents } from '@/components/contents';
+import { getContent } from '@/lib/content';
 import { getHeadings } from '@/lib/markdown';
-import { findPage, pageFile, pages, pageUrl } from '@/lib/pages';
+import { findPage, pages, pageUrl } from '@/lib/pages';
 
 export const dynamicParams = false;
 
@@ -36,9 +37,7 @@ export async function generateMetadata(
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const page = await getPage(props);
-  const { default: Content } = await import(
-    `@/content/docs/${pageFile(page).replace('.mdx', '')}.mdx`
-  );
+  const Content = await getContent(page);
 
   return (
     <>
