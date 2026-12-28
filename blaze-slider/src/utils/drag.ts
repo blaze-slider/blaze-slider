@@ -186,7 +186,9 @@ export function dragSupport(slider: BlazeSlider) {
   }
 
   function onWheel(event: any) {
-    const { deltaX, deltaY, timeStamp } = event
+    // the mode has to be first. otherwise Firefox turns lines into pixels, and
+    // says that they always were
+    const { deltaMode, deltaX, deltaY, timeStamp } = event
     // some browsers leave it to the page to turn it sideways with shift
     const moved = -(deltaX || (event.shiftKey && deltaY))
     // the page scrolls instead
@@ -195,9 +197,10 @@ export function dragSupport(slider: BlazeSlider) {
     event.preventDefault()
     if (slider.config.enableAutoplay) slider.stopAutoplay()
 
-    // the wheel of a mouse has steps, and a trackpad doesn't
+    // the wheel of a mouse has steps, and a trackpad doesn't. only a mouse
+    // counts in lines or pages. in pixels, a step is 120
     const steps = (event.wheelDeltaX || event.wheelDeltaY) / 120
-    if (!wheelTimer && steps && steps % 1 === 0) {
+    if (deltaMode || (!wheelTimer && steps && steps % 1 === 0)) {
       if (slider.isTransitioning) return
       // a fast wheel waits until it's most of the way there
       if (frame ? Math.abs(distance) < slideSize / 2 : grab()) {

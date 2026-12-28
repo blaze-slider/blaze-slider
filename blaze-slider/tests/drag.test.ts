@@ -357,6 +357,36 @@ test('every step of a mouse wheel goes to the next page', () => {
   expectRest(slider.stateIndex)
 })
 
+test('a mouse wheel can count in lines or pages, and not in pixels', () => {
+  start()
+  wheel({ deltaX: 3, deltaMode: WheelEvent.DOM_DELTA_LINE })
+  vi.advanceTimersByTime(5000)
+  expectRest(1)
+
+  wheel({ deltaX: 1, deltaMode: WheelEvent.DOM_DELTA_PAGE })
+  vi.advanceTimersByTime(5000)
+  expectRest(2)
+
+  const init = { deltaY: -3, deltaMode: WheelEvent.DOM_DELTA_LINE }
+  wheel({ ...init, shiftKey: true })
+  vi.advanceTimersByTime(5000)
+  expectRest(1)
+  expect(wheel(init).defaultPrevented).toBe(false)
+})
+
+test('reads the unit of the wheel first, or Firefox says it is pixels', () => {
+  start()
+  const event = new WheelEvent('wheel', { bubbles: true, cancelable: true })
+  let unit: 'line' | 'pixel' | undefined
+  Object.defineProperties(event, {
+    deltaMode: { get: () => ((unit ??= 'line') === 'line' ? 1 : 0) },
+    deltaX: { get: () => ((unit ??= 'pixel') === 'line' ? 3 : 48) },
+  })
+  slider.slides[0].dispatchEvent(event)
+  vi.advanceTimersByTime(5000)
+  expectRest(1)
+})
+
 test('leaves vertical scrolling to the page', () => {
   start({ enableAutoplay: true })
   expect(wheel({ deltaX: 5, deltaY: 50 }).defaultPrevented).toBe(false)
