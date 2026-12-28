@@ -1,4 +1,5 @@
 import { Sidebar } from '@/components/sidebar';
+import { version } from '../../../../blaze-slider/package.json';
 
 export default function SiteLayout({
   children,
@@ -19,6 +20,7 @@ export default function SiteLayout({
         >
           Manan Tank
         </a>
+        <p className="text-subtle-foreground/60">v{version}</p>
       </footer>
     </div>
   );
