@@ -33,6 +33,13 @@
     @media (min-width: 1120px) {
       scroll-padding-top: 7rem;
     }
+
+    /* The open menu covers the page. */
+    @media (max-width: 1119px) {
+      &:has(#folded-pages[data-open]) {
+        overflow: hidden;
+      }
+    }
   }
 
   body {

@@ -9,4 +9,4 @@ export const linkStyle =
 
 /** The look of a link in the lists beside the column. */
 export const navLinkStyle =
-  'block py-1 text-sm leading-normal text-subtle-foreground outline-offset-2 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 aria-[current]:font-medium aria-[current]:text-foreground max-[1119px]:py-2';
+  'block py-1 text-sm leading-normal text-subtle-foreground outline-offset-2 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 aria-[current]:font-medium aria-[current]:text-foreground';
