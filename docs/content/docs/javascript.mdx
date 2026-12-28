@@ -10,7 +10,7 @@ npm i blaze-slider
 ```
 
 </Version>
-<Version name="CDN">
+<Version name="script">
 
 ```html
 <link
@@ -50,6 +50,9 @@ The slider adds a button for each page to `.blaze-pagination`. For buttons to th
 
 ## Start it
 
+<Versions legend="Start from">
+<Version name="npm">
+
 ```js
 import BlazeSlider from 'blaze-slider';
 import 'blaze-slider/dist/blaze.css';
@@ -60,6 +63,22 @@ const slider = new BlazeSlider(el, {
   '(max-width: 500px)': { slidesToShow: 1 },
 });
 ```
+
+</Version>
+<Version name="script">
+
+```html
+<script>
+  const el = document.querySelector('.blaze-slider');
+  const slider = new BlazeSlider(el, {
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  });
+</script>
+```
+
+</Version>
+</Versions>
 
 <ExampleSlider
   config={{
@@ -72,8 +91,6 @@ const slider = new BlazeSlider(el, {
   <div>3</div>
   <div>4</div>
 </ExampleSlider>
-
-With the CDN, leave out the imports. `BlazeSlider` is a global there.
 
 There's no visual style to begin with, so the slides and buttons look the way you make them.
 
@@ -189,9 +206,9 @@ document.querySelectorAll('.blaze-slider').forEach((el) => {
 
 Starting one is so fast that you rarely need to wait until it's in view.
 
-## CDN
+## Script
 
-There are working examples on CodeSandbox, [with the CDN](https://codesandbox.io/s/blaze-slider-playground-ps0b9u) and [with npm](https://codesandbox.io/s/blaze-slider-npm-playground-hm60ip?file=/src/index.js).
+There are working examples on CodeSandbox, [with a script tag](https://codesandbox.io/s/blaze-slider-playground-ps0b9u) and [with npm](https://codesandbox.io/s/blaze-slider-npm-playground-hm60ip?file=/src/index.js).
 
 ### Builds
 
@@ -213,5 +230,6 @@ https://unpkg.com/blaze-slider@1.0.0/dist/blaze-slider.min.js
 ```
 
 <Callout type="warn">
-  For production, consider self-hosting these files instead of relying on a CDN.
+  For production, consider self-hosting these files instead of loading them from
+  unpkg.
 </Callout>

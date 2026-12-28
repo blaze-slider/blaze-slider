@@ -56,7 +56,8 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       {
         slug: 'javascript',
         title: 'JavaScript',
-        description: 'Use Blaze Slider without a framework, from npm or a CDN',
+        description:
+          'Use Blaze Slider without a framework, from npm or with a script tag',
       },
     ],
   },
