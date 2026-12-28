@@ -155,7 +155,7 @@ const slider = new BlazeSlider(el, {
 
       <p>
         What you get back is the slider, to call{' '}
-        <Link href="/docs/api/methods">methods</Link> on.
+        <Link href="/methods">methods</Link> on.
       </p>
 
       <h2 id="layout-shifts">Layout shifts</h2>
@@ -221,7 +221,7 @@ const slider = new BlazeSlider(el, {
               <code>--slides-to-show</code>
             </td>
             <td>
-              <Link href="/docs/api/options#slidestoshow">
+              <Link href="/configuration#slidestoshow">
                 <code>slidesToShow</code>
               </Link>
             </td>
@@ -231,7 +231,7 @@ const slider = new BlazeSlider(el, {
               <code>--slide-gap</code>
             </td>
             <td>
-              <Link href="/docs/api/options#slidegap">
+              <Link href="/configuration#slidegap">
                 <code>slideGap</code>
               </Link>
             </td>

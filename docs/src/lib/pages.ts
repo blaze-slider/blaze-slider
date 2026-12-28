@@ -1,5 +1,5 @@
 export interface DocsPage {
-  /** The path after `/docs`, also the folder of its `page.tsx`. */
+  /** The path of the page, also the folder of its `page.tsx`. */
   slug: string;
   title: string;
   description: string;
@@ -13,19 +13,19 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
     label: 'Basics',
     pages: [
       {
-        slug: '',
+        slug: 'get-started',
         title: 'Get started',
-        description:
-          'Install Blaze Slider, make your first slider, and configure it',
+        description: 'Install Blaze Slider and make your first slider',
       },
       {
-        slug: 'api/options',
-        title: 'Options',
-        description: 'Every option, with examples',
+        slug: 'configuration',
+        title: 'Configuration',
+        description:
+          'Set options for each media query, and see every option with examples',
         contents: true,
       },
       {
-        slug: 'api/methods',
+        slug: 'methods',
         title: 'Methods',
         description: 'Control the slider programmatically, in every framework',
         contents: true,
@@ -72,8 +72,7 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
 
 export const pages = groups.flatMap(({ pages }) => pages);
 
-export const pageUrl = ({ slug }: DocsPage) =>
-  slug ? `/docs/${slug}` : '/docs';
+export const pageUrl = ({ slug }: DocsPage) => `/${slug}`;
 
 export const findPage = (slug: string) =>
   pages.find((page) => page.slug === slug);

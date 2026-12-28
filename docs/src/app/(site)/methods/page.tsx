@@ -1,11 +1,11 @@
 import { CodeBlock, Version, Versions } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 
-export const generateMetadata = docsMetadata('api/methods');
+export const generateMetadata = docsMetadata('methods');
 
 export default function MethodsPage() {
   return (
-    <DocsArticle slug="api/methods">
+    <DocsArticle slug="methods">
       <p>
         Programmatically control the slider with these methods. They're the same
         in every framework, but each one has its own way to access them:

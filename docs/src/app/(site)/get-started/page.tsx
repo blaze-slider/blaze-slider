@@ -3,14 +3,14 @@ import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Link } from '@/components/link';
 import { ExampleSlider } from '@/components/slider';
 
-export const generateMetadata = docsMetadata('');
+export const generateMetadata = docsMetadata('get-started');
 
 export default function GetStarted() {
   return (
-    <DocsArticle slug="">
+    <DocsArticle slug="get-started">
       <p>
         Blaze Slider works in React, Vue, Svelte, Solid, or{' '}
-        <Link href="/docs/javascript">without a framework</Link>.
+        <Link href="/javascript">without a framework</Link>.
       </p>
 
       <h2 id="install">Install</h2>
@@ -175,47 +175,10 @@ new BlazeSlider(document.querySelector('.blaze-slider'), {
         <div>4</div>
       </ExampleSlider>
 
-      <h2 id="configuration">Configuration</h2>
-
       <p>
-        The <code>config</code> is one object, and it's shape is same in every
-        framework. Its keys are media queries, and you can customize the{' '}
-        <Link href="/docs/api/options">options</Link> for that query.
+        See <Link href="/configuration">Configuration</Link> for all of the
+        options, and how to set them for each media query.
       </p>
-
-      <ul>
-        <li>
-          <strong>
-            <code>all</code> is for every screen.
-          </strong>{' '}
-          It goes first, with the options that you always want.
-        </li>
-        <li>
-          <strong>The last one that matches wins.</strong> With{' '}
-          <code>max-width</code>, put larger screens first. With{' '}
-          <code>min-width</code>, put smaller screens first.
-        </li>
-        <li>
-          <strong>All options have defaults.</strong> An option that you leave
-          out uses its <Link href="/docs/api/options">default</Link>.
-        </li>
-      </ul>
-
-      <p>
-        Media queries don't have to be about width. Any{' '}
-        <Link href="https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries">
-          media query
-        </Link>{' '}
-        works:
-      </p>
-
-      <CodeBlock lang="ts">{`
-const config: BlazeConfig = {
-  all: { slidesToShow: 3, enableAutoplay: true },
-  '(orientation: portrait)': { slidesToShow: 1 },
-  '(prefers-reduced-motion)': { enableAutoplay: false },
-};
-`}</CodeBlock>
     </DocsArticle>
   );
 }

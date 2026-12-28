@@ -66,7 +66,7 @@ export function Slider() {
             </td>
             <td>
               The options, by media query. See{' '}
-              <Link href="/docs#configuration">Configuration</Link>.
+              <Link href="/configuration">Configuration</Link>.
             </td>
           </tr>
           <tr>
@@ -83,8 +83,7 @@ export function Slider() {
               <code>ref</code>
             </td>
             <td>
-              The slider itself, for{' '}
-              <Link href="/docs/api/methods">methods</Link> like{' '}
+              The slider itself, for <Link href="/methods">methods</Link> like{' '}
               <code>next()</code>.
             </td>
           </tr>

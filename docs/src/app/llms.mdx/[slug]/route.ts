@@ -6,10 +6,10 @@ export const dynamic = 'force-static';
 
 export async function GET(
   _request: Request,
-  { params }: RouteContext<'/llms.mdx/docs/[[...slug]]'>
+  { params }: RouteContext<'/llms.mdx/[slug]'>
 ) {
-  const { slug = [] } = await params;
-  const page = findPage(slug.join('/'));
+  const { slug } = await params;
+  const page = findPage(slug);
   if (!page) notFound();
   return new Response(await getMarkdown(page), {
     headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
@@ -17,5 +17,5 @@ export async function GET(
 }
 
 export function generateStaticParams() {
-  return pages.map(({ slug }) => ({ slug: slug ? slug.split('/') : [] }));
+  return pages.map(({ slug }) => ({ slug }));
 }

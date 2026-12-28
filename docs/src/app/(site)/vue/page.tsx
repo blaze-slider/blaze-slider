@@ -66,7 +66,7 @@ export default function VuePage() {
             </td>
             <td>
               The options, by media query. See{' '}
-              <Link href="/docs#configuration">Configuration</Link>.
+              <Link href="/configuration">Configuration</Link>.
             </td>
           </tr>
           <tr>
@@ -83,8 +83,7 @@ export default function VuePage() {
               <code>ref</code>
             </td>
             <td>
-              The slider, to call <Link href="/docs/api/methods">methods</Link>{' '}
-              on.
+              The slider, to call <Link href="/methods">methods</Link> on.
             </td>
           </tr>
         </tbody>

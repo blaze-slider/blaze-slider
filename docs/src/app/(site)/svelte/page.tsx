@@ -3,51 +3,52 @@ import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Link } from '@/components/link';
 import { ExampleSlider } from '@/components/slider';
 
-export const generateMetadata = docsMetadata('react');
+export const generateMetadata = docsMetadata('svelte');
 
-export default function ReactPage() {
+export default function SveltePage() {
   return (
-    <DocsArticle slug="react">
+    <DocsArticle slug="svelte">
       <p>
-        Import the components from <code>blaze-slider/react</code> and put your
+        Import the components from <code>blaze-slider/svelte</code> and put your
         slides inside <code>BlazeTrack</code>.
       </p>
 
-      <CodeBlock lang="jsx">{`
-import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/react';
+      <CodeBlock lang="svelte">{`
+<script>
+  import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
+</script>
 
-export function Example() {
-  return (
-    <BlazeSlider config={{ all: { slidesToShow: 3 } }}>
-      <BlazeTrack>
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-        <div>5</div>
-        <div>6</div>
-      </BlazeTrack>
-      <BlazePagination />
-    </BlazeSlider>
-  );
-}
+<BlazeSlider
+  config={{
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  }}
+>
+  <BlazeTrack>
+    <div>1</div>
+    <div>2</div>
+    <div>3</div>
+    <div>4</div>
+  </BlazeTrack>
+  <BlazePagination />
+</BlazeSlider>
 `}</CodeBlock>
 
-      <ExampleSlider config={{ all: { slidesToShow: 3 } }}>
+      <ExampleSlider
+        config={{
+          all: { slidesToShow: 3 },
+          '(max-width: 500px)': { slidesToShow: 1 },
+        }}
+      >
         <div>1</div>
         <div>2</div>
         <div>3</div>
         <div>4</div>
-        <div>5</div>
-        <div>6</div>
       </ExampleSlider>
 
       <h2 id="blazeslider">BlazeSlider</h2>
 
-      <p>
-        The slider. Everything else goes inside it. It also takes the props of a{' '}
-        <code>{'<div>'}</code>.
-      </p>
+      <p>The slider. Everything else goes inside it.</p>
 
       <table>
         <thead>
@@ -63,7 +64,7 @@ export function Example() {
             </td>
             <td>
               The options, by media query. See{' '}
-              <Link href="/docs#configuration">Configuration</Link>.
+              <Link href="/configuration">Configuration</Link>.
             </td>
           </tr>
           <tr>
@@ -73,6 +74,14 @@ export function Example() {
             <td>
               Called after every slide change. See its{' '}
               <Link href="#onslide">arguments</Link>.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>bind:this</code>
+            </td>
+            <td>
+              The slider, to call <Link href="/methods">methods</Link> on.
             </td>
           </tr>
         </tbody>
@@ -113,13 +122,13 @@ export function Example() {
         </tbody>
       </table>
 
-      <CodeBlock lang="jsx">{`
+      <CodeBlock lang="svelte">{`
 <BlazeSlider
   onSlide={(pageIndex, firstSlideIndex, lastSlideIndex) => {
     console.log(\`Page \${pageIndex + 1}\`);
   }}
 >
-  {/* ... */}
+  <!-- ... -->
 </BlazeSlider>
 `}</CodeBlock>
 
@@ -169,7 +178,7 @@ export function Example() {
       <p>
         The HTML from the server already looks like the slider that's about to
         start, on every screen size. There's nothing to set up for it, in
-        Next.js or anywhere else.
+        SvelteKit or anywhere else.
       </p>
 
       <ul>
@@ -185,35 +194,44 @@ export function Example() {
       </ul>
 
       <p>
-        For the pagination buttons, <code>BlazePagination</code> has to know how
-        many slides there are. It counts them by itself, except in two cases:
+        For the pagination buttons, the server has to know how many slides there
+        are. It renders what's in <code>BlazeSlider</code> twice, the first time
+        only to count them. That doesn't work when something in it uses{' '}
+        <code>await</code>. Then tell <code>BlazePagination</code> with{' '}
+        <code>slides</code>, or the pagination buttons show up when the slider
+        starts.
       </p>
 
-      <ul>
-        <li>
-          It comes before <code>BlazeTrack</code>.
-        </li>
-        <li>
-          All the slides are in a single client component, like{' '}
-          <code>{'<BlazeTrack><Slides /></BlazeTrack>'}</code>.
-        </li>
-      </ul>
-
-      <p>
-        Then tell it with <code>slides</code>. Without it, the pagination
-        buttons show up when the slider starts.
-      </p>
-
-      <CodeBlock lang="jsx">{`
+      <CodeBlock lang="svelte">{`
 <BlazeSlider>
-  <BlazePagination slides={photos.length} />
   <BlazeTrack>
-    {photos.map((photo) => (
-      <img key={photo.id} src={photo.url} alt={photo.alt} />
-    ))}
+    {#each photos as photo (photo.id)}
+      <img src={await getUrl(photo)} alt={photo.alt} />
+    {/each}
   </BlazeTrack>
+  <BlazePagination slides={photos.length} />
 </BlazeSlider>
 `}</CodeBlock>
+
+      <h2 id="scoped-styles">Scoped styles</h2>
+
+      <p>
+        Styles in a Svelte component don't reach the elements that these
+        components render. Use <code>:global()</code>:
+      </p>
+
+      <CodeBlock lang="svelte">{`
+<style>
+  :global(.blaze-pagination button) {
+    border-radius: 50%;
+  }
+</style>
+`}</CodeBlock>
+
+      <p>
+        The same goes for a class that you put on one of them, like{' '}
+        <code>{'<BlazeTrack class="photos">'}</code>.
+      </p>
     </DocsArticle>
   );
 }

@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { CodeBlock, Version, Versions } from '@/components/code-block';
 import HomePage from '@/app/(site)/page';
-import { type DocsPage, pageUrl } from './pages';
+import type { DocsPage } from './pages';
 
 type Component = (props: object) => ReactNode;
 
@@ -79,7 +79,6 @@ export const getOverview = () => toMarkdown(createElement(HomePage));
 
 /** A page of the docs, for reading outside the site. */
 export async function getMarkdown(page: DocsPage) {
-  const folder = pageUrl(page).slice(1);
-  const { default: Page } = await import(`@/app/(site)/${folder}/page.tsx`);
+  const { default: Page } = await import(`@/app/(site)/${page.slug}/page.tsx`);
   return `${toMarkdown(createElement(Page))}\n`;
 }
