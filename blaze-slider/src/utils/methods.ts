@@ -1,12 +1,4 @@
 import type { BlazeSlider } from '../slider.ts'
-import { onSlideEnd } from './scroll.ts'
-
-// when loop is disabled, we must update the offset
-export function noLoopScroll(slider: BlazeSlider) {
-  slider.offset = -1 * slider.states[slider.stateIndex].page[0]
-  updateTransform(slider)
-  onSlideEnd(slider)
-}
 
 // slides are moved with css `order` and not in the document, because
 // - frameworks like react break when the elements they made are moved
