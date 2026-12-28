@@ -183,14 +183,13 @@ new BlazeSlider(document.querySelector('.blaze-slider'), {
 
 ## Configuration
 
-The `config` is one object, and it's the same in every framework. Its keys are media queries, and each value has the [options](/docs/api/options) for that query.
+The `config` is one object, and it's shape is same in every framework. Its keys are media queries, and you can customize the [options](/docs/api/options) for that query.
 
 - **`all` is for every screen.** It goes first, with the options that you always want.
-- **Other keys are media queries,** the same as in CSS. They only need the options that are different.
 - **The last one that matches wins.** With `max-width`, put larger screens first. With `min-width`, put smaller screens first.
-- **Everything is optional.** An option that you leave out has its [default](/docs/api/options).
+- **All options have defaults.** An option that you leave out uses its [default](/docs/api/options).
 
-It doesn't have to be about width. Any [media query](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries) works:
+Media queries don't have to be about width. Any [media query](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries) works:
 
 ```ts
 const config: BlazeConfig = {

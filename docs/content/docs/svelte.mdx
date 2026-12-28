@@ -37,13 +37,13 @@ Blaze Slider has components for Svelte 5.20 and newer. They're in the same packa
 
 ## Components
 
-| Component         | What it is                                                       |
-| ----------------- | ---------------------------------------------------------------- |
-| `BlazeSlider`     | The slider. Everything else goes inside it.                      |
-| `BlazeTrack`      | Holds the slides. Each child is one slide.                       |
-| `BlazePrev`       | A button to the previous slides.                                 |
-| `BlazeNext`       | A button to the next slides.                                     |
-| `BlazePagination` | Gets a button for each page. The current one has class `active`. |
+| Component         | What it is                                                                  |
+| ----------------- | --------------------------------------------------------------------------- |
+| `BlazeSlider`     | The slider. Everything else goes inside it.                                 |
+| `BlazeTrack`      | Holds the slides. Each child is one slide.                                  |
+| `BlazePrev`       | A navigation button to the previous slides.                                 |
+| `BlazeNext`       | A navigation button to the next slides.                                     |
+| `BlazePagination` | Gets a pagination button for each page. The current one has class `active`. |
 
 Only `BlazeSlider` and `BlazeTrack` are required. The others can go anywhere inside `BlazeSlider`, also in elements of your own.
 
@@ -66,7 +66,7 @@ The HTML from the server already looks like the slider that's about to start, on
 - **The slides have their size.** Nothing moves when the slider starts, and you don't write any CSS for it.
 - **The pagination has its buttons.** They don't pop in later, and each media query in `config` shows the right number of them.
 
-For the buttons, the server has to know how many slides there are. It renders what's in `BlazeSlider` twice, the first time only to count them. That doesn't work when something in it uses `await`. Then tell `BlazePagination` with `slides`, or the buttons show up when the slider starts.
+For the pagination buttons, the server has to know how many slides there are. It renders what's in `BlazeSlider` twice, the first time only to count them. That doesn't work when something in it uses `await`. Then tell `BlazePagination` with `slides`, or the pagination buttons show up when the slider starts.
 
 ```svelte
 <BlazeSlider>

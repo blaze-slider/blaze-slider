@@ -1,4 +1,4 @@
-Each media query can be given a configuration object containing various options. `all` is for every screen.
+The `config` is one object, and it's shape is same in every framework. Its keys are media queries, and you can customize the options for that query.
 
 <Versions legend="Framework">
 <Version name="React">
@@ -118,7 +118,7 @@ const config: BlazeConfig = {
 
 ## slidesToScroll
 
-Number of slides to scroll at a time. Buttons, dots and autoplay move by this many, and a drag or scroll always stops at a multiple of it. The default is `1`.
+Number of slides to scroll at a time. Pagination, navigation buttons and autoplay move by this many, and a drag or scroll always stops at a multiple of it. The default is `1`.
 
 ```ts
 const config: BlazeConfig = {
@@ -204,9 +204,9 @@ const config: BlazeConfig = {
 
 ## draggable
 
-Whether the slider can be dragged, swiped, or scrolled sideways with a trackpad or mouse wheel. It keeps moving when you let go, then slows down and stops. A faster drag goes further, but never skips a slide when only one shows at a time. The default is `true`.
+Whether the slider can be dragged, swiped, or scrolled sideways with a trackpad or mouse wheel. The default is `true`.
 
-This slider can't be dragged or scrolled, but the dots still change slides:
+With `draggable: false` This slider can't be dragged or scrolled
 
 ```ts
 const config: BlazeConfig = {
@@ -234,7 +234,7 @@ const config: BlazeConfig = {
 
 ## enableAutoplay
 
-Whether the slider automatically advances slides. It stops for good once someone uses the slider, like with a drag, a scroll, a tap or a button. The default is `false`.
+Whether the slider automatically advances slides. It stops for good once someone uses the slider, like with a drag, a scroll, a tap, the pagination or a navigation button. The default is `false`.
 
 ```ts
 const config: BlazeConfig = {
@@ -271,7 +271,9 @@ const config: BlazeConfig = {
 
 ## autoplayInterval
 
-Time in milliseconds between automatic slide transitions. The default is `3000`.
+Time in milliseconds between automatic slide transitions.
+
+The default is `3000` (3 seconds).
 
 ```ts
 const config: BlazeConfig = {
@@ -345,7 +347,7 @@ const config: BlazeConfig = {
 
 ## transitionDuration
 
-Duration in milliseconds for the slide transition animation. It's for buttons, dots and autoplay. After a drag or scroll, it depends on the speed. The default is `300`.
+Duration in milliseconds for the slide transition animation. It's for pagination, navigation buttons and autoplay. After a drag or scroll, it depends on the speed. The default is `300`.
 
 ```ts
 const config: BlazeConfig = {

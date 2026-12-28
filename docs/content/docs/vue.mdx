@@ -39,13 +39,13 @@ Blaze Slider has components for Vue 3.5 and newer. They're in the same package, 
 
 ## Components
 
-| Component         | What it is                                                       |
-| ----------------- | ---------------------------------------------------------------- |
-| `BlazeSlider`     | The slider. Everything else goes inside it.                      |
-| `BlazeTrack`      | Holds the slides. Each child is one slide.                       |
-| `BlazePrev`       | A button to the previous slides.                                 |
-| `BlazeNext`       | A button to the next slides.                                     |
-| `BlazePagination` | Gets a button for each page. The current one has class `active`. |
+| Component         | What it is                                                                  |
+| ----------------- | --------------------------------------------------------------------------- |
+| `BlazeSlider`     | The slider. Everything else goes inside it.                                 |
+| `BlazeTrack`      | Holds the slides. Each child is one slide.                                  |
+| `BlazePrev`       | A navigation button to the previous slides.                                 |
+| `BlazeNext`       | A navigation button to the next slides.                                     |
+| `BlazePagination` | Gets a pagination button for each page. The current one has class `active`. |
 
 Only `BlazeSlider` and `BlazeTrack` are required. The others can go anywhere inside `BlazeSlider`, also in elements of your own.
 
@@ -68,12 +68,12 @@ The HTML from the server already looks like the slider that's about to start, on
 - **The slides have their size.** Nothing moves when the slider starts, and you don't write any CSS for it.
 - **The pagination has its buttons.** They don't pop in later, and each media query in `config` shows the right number of them.
 
-For the buttons, `BlazePagination` has to know how many slides there are. It counts them by itself, except in two cases:
+For the pagination buttons, `BlazePagination` has to know how many slides there are. It counts them by itself, except in two cases:
 
 - It comes before `BlazeTrack`.
 - All the slides are in a single component, like `<BlazeTrack><Slides /></BlazeTrack>`.
 
-Then tell it with `slides`. Without it, the buttons show up when the slider starts.
+Then tell it with `slides`. Without it, the pagination buttons show up when the slider starts.
 
 ```vue-html
 <BlazeSlider>
