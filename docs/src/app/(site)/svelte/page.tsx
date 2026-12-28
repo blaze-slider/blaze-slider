@@ -1,5 +1,6 @@
 import { CodeBlock } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
+import { Install } from '@/components/install';
 import { Link } from '@/components/link';
 import { ExampleSlider } from '@/components/slider';
 
@@ -8,6 +9,16 @@ export const generateMetadata = docsMetadata('svelte');
 export default function SveltePage() {
   return (
     <DocsArticle slug="svelte">
+      <p>
+        Build carousels in Svelte with full SSR support and zero layout shifts.
+      </p>
+
+      <h2 id="install">Install</h2>
+
+      <Install />
+
+      <h2 id="usage">Usage</h2>
+
       <p>
         Import the components from <code>blaze-slider/svelte</code> and put your
         slides inside <code>BlazeTrack</code>.
@@ -30,7 +41,7 @@ export default function SveltePage() {
     <div>3</div>
     <div>4</div>
   </BlazeTrack>
-  <BlazePagination />
+  <BlazePagination slides={4} />
 </BlazeSlider>
 `}</CodeBlock>
 
@@ -48,7 +59,10 @@ export default function SveltePage() {
 
       <h2 id="blazeslider">BlazeSlider</h2>
 
-      <p>The slider. Everything else goes inside it.</p>
+      <p>
+        The root component. It takes the slider's <code>config</code>, and all
+        the other components go inside it.
+      </p>
 
       <table>
         <thead>
@@ -63,8 +77,8 @@ export default function SveltePage() {
               <code>config</code>
             </td>
             <td>
-              The options, by media query. See{' '}
-              <Link href="/configuration">Configuration</Link>.
+              The slider's options, grouped by media query. See{' '}
+              <Link href="/configuration">Configuration</Link> for all of them.
             </td>
           </tr>
           <tr>
@@ -72,8 +86,10 @@ export default function SveltePage() {
               <code>onSlide</code>
             </td>
             <td>
-              Called after every slide change. See its{' '}
-              <Link href="#onslide">arguments</Link>.
+              Called after every slide change, with <code>pageIndex</code>,{' '}
+              <code>firstSlideIndex</code> and <code>lastSlideIndex</code>: the
+              index of the current page, and of the first and last slides in
+              view. They all start at 0.
             </td>
           </tr>
           <tr>
@@ -81,56 +97,12 @@ export default function SveltePage() {
               <code>bind:this</code>
             </td>
             <td>
-              The slider, to call <Link href="/methods">methods</Link> on.
+              Gives you the slider, to call <Link href="/methods">methods</Link>{' '}
+              like <code>next()</code> on.
             </td>
           </tr>
         </tbody>
       </table>
-
-      <h3 id="onslide">onSlide</h3>
-
-      <p>
-        Called after every slide change, with these arguments in this order:
-      </p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Argument</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <code>pageIndex</code>
-            </td>
-            <td>Index of the current page. The first is 0.</td>
-          </tr>
-          <tr>
-            <td>
-              <code>firstSlideIndex</code>
-            </td>
-            <td>Index of the first slide in view.</td>
-          </tr>
-          <tr>
-            <td>
-              <code>lastSlideIndex</code>
-            </td>
-            <td>Index of the last slide in view.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <CodeBlock lang="svelte">{`
-<BlazeSlider
-  onSlide={(pageIndex, firstSlideIndex, lastSlideIndex) => {
-    console.log(\`Page \${pageIndex + 1}\`);
-  }}
->
-  <!-- ... -->
-</BlazeSlider>
-`}</CodeBlock>
 
       <h2 id="blazetrack">BlazeTrack</h2>
 
@@ -143,7 +115,34 @@ export default function SveltePage() {
 
       <h2 id="blazeprev-and-blazenext">BlazePrev and BlazeNext</h2>
 
-      <p>Optional navigation buttons to the previous and next slides.</p>
+      <p>
+        Optional navigation buttons to the previous and next slides. They're
+        empty by default, so put your own icon or text inside.
+      </p>
+
+      <CodeBlock lang="svelte">{`
+<BlazeSlider config={{ all: { slidesToShow: 3 } }}>
+  <BlazeTrack>
+    <div>1</div>
+    <div>2</div>
+    <div>3</div>
+    <div>4</div>
+    <div>5</div>
+    <div>6</div>
+  </BlazeTrack>
+  <BlazePrev />
+  <BlazeNext />
+</BlazeSlider>
+`}</CodeBlock>
+
+      <ExampleSlider config={{ all: { slidesToShow: 3 } }} withNavigation>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+        <div>5</div>
+        <div>6</div>
+      </ExampleSlider>
 
       <h2 id="blazepagination">BlazePagination</h2>
 
@@ -165,53 +164,36 @@ export default function SveltePage() {
               <code>slides</code>
             </td>
             <td>
-              How many slides there are. Only needed for{' '}
-              <Link href="#server-rendering">server rendering</Link>, when it
-              can't count them by itself.
+              Required. The number of slides, like <code>photos.length</code>.
+              It's used to render the pagination buttons on the server, so they
+              don't pop in when the slider starts.
             </td>
           </tr>
         </tbody>
       </table>
 
-      <h2 id="server-rendering">Server rendering</h2>
-
-      <p>
-        The HTML from the server already looks like the slider that's about to
-        start, on every screen size. There's nothing to set up for it, in
-        SvelteKit or anywhere else.
-      </p>
-
-      <ul>
-        <li>
-          <strong>The slides have their size.</strong> Nothing moves when the
-          slider starts, and you don't write any CSS for it.
-        </li>
-        <li>
-          <strong>The pagination has its buttons.</strong> They don't pop in
-          later, and each media query in <code>config</code> shows the right
-          number of them.
-        </li>
-      </ul>
-
-      <p>
-        For the pagination buttons, the server has to know how many slides there
-        are. It renders what's in <code>BlazeSlider</code> twice, the first time
-        only to count them. That doesn't work when something in it uses{' '}
-        <code>await</code>. Then tell <code>BlazePagination</code> with{' '}
-        <code>slides</code>, or the pagination buttons show up when the slider
-        starts.
-      </p>
-
       <CodeBlock lang="svelte">{`
-<BlazeSlider>
+<BlazeSlider config={{ all: { slidesToShow: 3 } }}>
   <BlazeTrack>
-    {#each photos as photo (photo.id)}
-      <img src={await getUrl(photo)} alt={photo.alt} />
-    {/each}
+    <div>1</div>
+    <div>2</div>
+    <div>3</div>
+    <div>4</div>
+    <div>5</div>
+    <div>6</div>
   </BlazeTrack>
-  <BlazePagination slides={photos.length} />
+  <BlazePagination slides={6} />
 </BlazeSlider>
 `}</CodeBlock>
+
+      <ExampleSlider config={{ all: { slidesToShow: 3 } }}>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+        <div>5</div>
+        <div>6</div>
+      </ExampleSlider>
 
       <h2 id="scoped-styles">Scoped styles</h2>
 

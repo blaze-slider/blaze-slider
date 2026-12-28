@@ -21,7 +21,7 @@ const highlight = ({ lang = 'text', children }: CodeBlockProps) => (
 
 export function CodeBlock(props: CodeBlockProps) {
   return (
-    <div className="mt-8 mb-4">
+    <div className="my-4">
       <Code>{highlight(props)}</Code>
     </div>
   );
@@ -64,7 +64,7 @@ export function Versions({
     };
   });
   return (
-    <div className="mt-8 mb-4">
+    <div className="my-4">
       <CodeTabs legend={legend} versions={versions} />
     </div>
   );

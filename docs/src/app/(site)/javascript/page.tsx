@@ -1,6 +1,7 @@
 import { Callout } from '@/components/callout';
 import { CodeBlock, Version, Versions } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
+import { Install } from '@/components/install';
 import { LayoutShiftDemo } from '@/components/layout-shift-demo';
 import { Link } from '@/components/link';
 import { ExampleSlider } from '@/components/slider';
@@ -17,22 +18,7 @@ export default function JavaScriptPage() {
 
       <h2 id="install">Install</h2>
 
-      <Versions legend="Install from">
-        <Version name="npm">
-          <CodeBlock lang="bash">{`
-npm i blaze-slider
-`}</CodeBlock>
-        </Version>
-        <Version name="script">
-          <CodeBlock lang="html">{`
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/blaze-slider@latest/dist/blaze.css"
-/>
-<script src="https://unpkg.com/blaze-slider@latest/dist/blaze-slider.min.js"></script>
-`}</CodeBlock>
-        </Version>
-      </Versions>
+      <Install withScript />
 
       <h2 id="markup">Markup</h2>
 

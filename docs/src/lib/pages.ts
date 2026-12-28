@@ -13,11 +13,6 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
     label: 'Basics',
     pages: [
       {
-        slug: 'get-started',
-        title: 'Get started',
-        description: 'Install Blaze Slider and make your first slider',
-      },
-      {
         slug: 'configuration',
         title: 'Configuration',
         description:
@@ -38,25 +33,25 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       {
         slug: 'react',
         title: 'React',
-        description: 'The React components, their props, and server rendering',
+        description: 'The React components and their props',
         contents: true,
       },
       {
         slug: 'vue',
         title: 'Vue',
-        description: 'The Vue components, their props, and server rendering',
+        description: 'The Vue components and their props',
         contents: true,
       },
       {
         slug: 'svelte',
         title: 'Svelte',
-        description: 'The Svelte components, their props, and server rendering',
+        description: 'The Svelte components and their props',
         contents: true,
       },
       {
         slug: 'solid',
         title: 'Solid',
-        description: 'The Solid components, their props, and server rendering',
+        description: 'The Solid components and their props',
         contents: true,
       },
       {
