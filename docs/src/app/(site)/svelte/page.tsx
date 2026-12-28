@@ -26,7 +26,13 @@ export default function SveltePage() {
 
       <CodeBlock lang="svelte">{`
 <script>
-  import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
+  import {
+    BlazeNext,
+    BlazePagination,
+    BlazePrev,
+    BlazeSlider,
+    BlazeTrack,
+  } from 'blaze-slider/svelte';
 </script>
 
 <BlazeSlider
@@ -41,7 +47,9 @@ export default function SveltePage() {
     <div>3</div>
     <div>4</div>
   </BlazeTrack>
+  <BlazePrev />
   <BlazePagination slides={4} />
+  <BlazeNext />
 </BlazeSlider>
 `}</CodeBlock>
 
@@ -50,6 +58,7 @@ export default function SveltePage() {
           all: { slidesToShow: 3 },
           '(max-width: 500px)': { slidesToShow: 1 },
         }}
+        withNavigation
       >
         <div>1</div>
         <div>2</div>
@@ -120,30 +129,6 @@ export default function SveltePage() {
         empty by default, so put your own icon or text inside.
       </p>
 
-      <CodeBlock lang="svelte">{`
-<BlazeSlider config={{ all: { slidesToShow: 3 } }}>
-  <BlazeTrack>
-    <div>1</div>
-    <div>2</div>
-    <div>3</div>
-    <div>4</div>
-    <div>5</div>
-    <div>6</div>
-  </BlazeTrack>
-  <BlazePrev />
-  <BlazeNext />
-</BlazeSlider>
-`}</CodeBlock>
-
-      <ExampleSlider config={{ all: { slidesToShow: 3 } }} withNavigation>
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-        <div>5</div>
-        <div>6</div>
-      </ExampleSlider>
-
       <h2 id="blazepagination">BlazePagination</h2>
 
       <p>
@@ -171,29 +156,6 @@ export default function SveltePage() {
           </tr>
         </tbody>
       </table>
-
-      <CodeBlock lang="svelte">{`
-<BlazeSlider config={{ all: { slidesToShow: 3 } }}>
-  <BlazeTrack>
-    <div>1</div>
-    <div>2</div>
-    <div>3</div>
-    <div>4</div>
-    <div>5</div>
-    <div>6</div>
-  </BlazeTrack>
-  <BlazePagination slides={6} />
-</BlazeSlider>
-`}</CodeBlock>
-
-      <ExampleSlider config={{ all: { slidesToShow: 3 } }}>
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-        <div>5</div>
-        <div>6</div>
-      </ExampleSlider>
 
       <h2 id="scoped-styles">Scoped styles</h2>
 

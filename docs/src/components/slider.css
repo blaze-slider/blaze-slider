@@ -96,13 +96,13 @@
 
 .demo :is(.blaze-prev, .blaze-next) {
   position: absolute;
-  inset-block: 0;
+  /* In the middle of the slides, not of the pagination below them too. */
+  top: calc((160px - 28px) / 2);
   z-index: 1;
   display: grid;
   place-items: center;
   width: 28px;
   height: 28px;
-  margin-block: auto;
   border-radius: 50%;
   background: var(--color-background);
   box-shadow:

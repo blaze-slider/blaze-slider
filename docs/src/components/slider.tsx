@@ -29,14 +29,14 @@ export function ExampleSlider({
 }: {
   children: ReactNode;
   config?: BlazeConfig;
-  /** Has navigation buttons instead of the pagination. */
+  /** Has navigation buttons too, not only the pagination. */
   withNavigation?: boolean;
 }) {
   return (
     <div className="demo">
       <BlazeSlider config={config}>
         <BlazeTrack>{children}</BlazeTrack>
-        {withNavigation ? (
+        {withNavigation && (
           <>
             <BlazePrev>
               <Chevron d="m10 3.5-4.5 4.5 4.5 4.5" />
@@ -45,11 +45,10 @@ export function ExampleSlider({
               <Chevron d="m6 3.5 4.5 4.5-4.5 4.5" />
             </BlazeNext>
           </>
-        ) : (
-          <div className="demo-controls">
-            <BlazePagination slides={Children.count(children)} />
-          </div>
         )}
+        <div className="demo-controls">
+          <BlazePagination slides={Children.count(children)} />
+        </div>
       </BlazeSlider>
     </div>
   );

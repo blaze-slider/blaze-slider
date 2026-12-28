@@ -25,7 +25,13 @@ export default function ReactPage() {
       </p>
 
       <CodeBlock lang="jsx">{`
-import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/react';
+import {
+  BlazeNext,
+  BlazePagination,
+  BlazePrev,
+  BlazeSlider,
+  BlazeTrack,
+} from 'blaze-slider/react';
 
 export function Example() {
   return (
@@ -38,13 +44,15 @@ export function Example() {
         <div>5</div>
         <div>6</div>
       </BlazeTrack>
+      <BlazePrev />
       <BlazePagination slides={6} />
+      <BlazeNext />
     </BlazeSlider>
   );
 }
 `}</CodeBlock>
 
-      <ExampleSlider config={{ all: { slidesToShow: 3 } }}>
+      <ExampleSlider config={{ all: { slidesToShow: 3 } }} withNavigation>
         <div>1</div>
         <div>2</div>
         <div>3</div>
@@ -107,30 +115,6 @@ export function Example() {
         empty by default, so put your own icon or text inside.
       </p>
 
-      <CodeBlock lang="jsx">{`
-<BlazeSlider config={{ all: { slidesToShow: 3 } }}>
-  <BlazeTrack>
-    <div>1</div>
-    <div>2</div>
-    <div>3</div>
-    <div>4</div>
-    <div>5</div>
-    <div>6</div>
-  </BlazeTrack>
-  <BlazePrev />
-  <BlazeNext />
-</BlazeSlider>
-`}</CodeBlock>
-
-      <ExampleSlider config={{ all: { slidesToShow: 3 } }} withNavigation>
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-        <div>5</div>
-        <div>6</div>
-      </ExampleSlider>
-
       <h2 id="blazepagination">BlazePagination</h2>
 
       <p>
@@ -158,29 +142,6 @@ export function Example() {
           </tr>
         </tbody>
       </table>
-
-      <CodeBlock lang="jsx">{`
-<BlazeSlider config={{ all: { slidesToShow: 3 } }}>
-  <BlazeTrack>
-    <div>1</div>
-    <div>2</div>
-    <div>3</div>
-    <div>4</div>
-    <div>5</div>
-    <div>6</div>
-  </BlazeTrack>
-  <BlazePagination slides={6} />
-</BlazeSlider>
-`}</CodeBlock>
-
-      <ExampleSlider config={{ all: { slidesToShow: 3 } }}>
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-        <div>5</div>
-        <div>6</div>
-      </ExampleSlider>
     </DocsArticle>
   );
 }

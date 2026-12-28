@@ -16,7 +16,10 @@ export default function Configuration() {
       <Versions legend="Framework">
         <Version name="React">
           <CodeBlock lang="tsx">{`
-import { type BlazeConfig, BlazeSlider } from 'blaze-slider/react';
+import {
+  type BlazeConfig,
+  BlazeSlider,
+} from 'blaze-slider/react';
 
 const config: BlazeConfig = {
   all: { slidesToShow: 3 },
@@ -31,7 +34,10 @@ export function Slider() {
         <Version name="Vue">
           <CodeBlock lang="vue">{`
 <script setup lang="ts">
-  import { type BlazeConfig, BlazeSlider } from 'blaze-slider/vue';
+  import {
+    type BlazeConfig,
+    BlazeSlider,
+  } from 'blaze-slider/vue';
 
   const config: BlazeConfig = {
     all: { slidesToShow: 3 },
@@ -49,7 +55,10 @@ export function Slider() {
         <Version name="Svelte">
           <CodeBlock lang="svelte">{`
 <script lang="ts">
-  import { type BlazeConfig, BlazeSlider } from 'blaze-slider/svelte';
+  import {
+    type BlazeConfig,
+    BlazeSlider,
+  } from 'blaze-slider/svelte';
 
   const config: BlazeConfig = {
     all: { slidesToShow: 3 },
@@ -64,7 +73,10 @@ export function Slider() {
         </Version>
         <Version name="Solid">
           <CodeBlock lang="tsx">{`
-import { type BlazeConfig, BlazeSlider } from 'blaze-slider/solid';
+import {
+  type BlazeConfig,
+  BlazeSlider,
+} from 'blaze-slider/solid';
 
 const config: BlazeConfig = {
   all: { slidesToShow: 3 },
