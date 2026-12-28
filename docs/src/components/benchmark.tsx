@@ -40,7 +40,7 @@ export function Benchmark({ results }: { results: Result[] }) {
                     className="bg-foreground/10 group-first:bg-foreground flex h-7 shrink-0 items-center justify-end rounded-md font-medium"
                   >
                     {index > 0 && (
-                      <span className="px-1.5 max-[359px]:px-0.5 max-[359px]:text-[11px] sm:px-2">
+                      <span className="px-1 text-[11px] max-[359px]:px-0.5 max-[359px]:text-[10px] sm:px-2 sm:text-[13px]">
                         {(ms / results[0].ms).toFixed(1)}×
                         <span className="sr-only"> slower, </span>
                       </span>

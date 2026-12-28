@@ -5,10 +5,6 @@ import { Prose } from '@/components/prose';
 import { description } from '@/lib/links';
 import benchmark from '../../../../benchmark/results.json';
 
-const results = benchmark.results[10].filter(
-  ({ library }) => library !== 'Keen'
-);
-
 export default function HomePage() {
   return (
     <>
@@ -93,7 +89,7 @@ export default function HomePage() {
 
         <div className="h-2" />
 
-        <Benchmark results={results} />
+        <Benchmark results={benchmark.results[10]} />
 
         <div className="h-6" />
 
