@@ -24,6 +24,12 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         description: 'Every option, with examples',
         contents: true,
       },
+      {
+        slug: 'api/methods',
+        title: 'Methods',
+        description: 'Control the slider programmatically, in every framework',
+        contents: true,
+      },
     ],
   },
   {

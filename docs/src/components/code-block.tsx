@@ -7,6 +7,7 @@ import {
 } from 'react';
 import { Code, CodeTabs } from './code';
 import { Highlight } from './highlight';
+import { Prose } from './prose';
 
 type CodeBlockProps = {
   lang?: ComponentProps<typeof Highlight>['lang'];
@@ -28,7 +29,7 @@ export function CodeBlock(props: CodeBlockProps) {
 
 type VersionProps = {
   name: string;
-  /** A `CodeBlock`, or several. */
+  /** A `CodeBlock`, or several. Text after them goes below the code. */
   children: ReactNode;
 };
 
@@ -46,22 +47,25 @@ export function Versions({
   children: ReactElement<VersionProps>[];
 }) {
   const versions = children.map(({ props }) => {
-    const blocks = Children.toArray(
-      props.children
-    ) as ReactElement<CodeBlockProps>[];
-    return [
-      props.name,
-      blocks.map((block, index) => (
+    const parts = Children.toArray(props.children) as ReactElement[];
+    const isBlock = (
+      part: ReactElement
+    ): part is ReactElement<CodeBlockProps> => part.type === CodeBlock;
+    const text = parts.filter((part) => !isBlock(part));
+    return {
+      name: props.name,
+      code: parts.filter(isBlock).map((block, index) => (
         <Fragment key={index}>
           {index > 0 && '\n\n'}
           {highlight(block.props)}
         </Fragment>
       )),
-    ];
+      text: text.length > 0 && <Prose>{text}</Prose>,
+    };
   });
   return (
     <div className="mt-8 mb-4">
-      <CodeTabs legend={legend} versions={Object.fromEntries(versions)} />
+      <CodeTabs legend={legend} versions={versions} />
     </div>
   );
 }

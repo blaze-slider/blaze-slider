@@ -29,16 +29,6 @@ const config = {
         destination: '/docs/javascript.mdx',
         permanent: true,
       },
-      {
-        source: '/docs/api/methods',
-        destination: '/docs/javascript#methods',
-        permanent: true,
-      },
-      {
-        source: '/docs/api/methods.mdx',
-        destination: '/docs/javascript.mdx',
-        permanent: true,
-      },
       ...['tutorial/config', 'api/config'].flatMap((page) => [
         {
           source: `/docs/${page}`,

@@ -1,5 +1,4 @@
 import { CodeBlock } from '@/components/code-block';
-import { Definition, Definitions } from '@/components/definitions';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Link } from '@/components/link';
 import { ExampleSlider } from '@/components/slider';
@@ -49,49 +48,137 @@ export default function VuePage() {
         <div>4</div>
       </ExampleSlider>
 
-      <h2 id="components">Components</h2>
+      <h2 id="blazeslider">BlazeSlider</h2>
 
-      <Definitions>
-        <Definition name="BlazeSlider">
-          The slider. Everything else goes inside it.
-        </Definition>
-        <Definition name="BlazeTrack">
-          Holds the slides. Each child is one slide.
-        </Definition>
-        <Definition name="BlazePrev">
-          Optional navigation button to the previous slides.
-        </Definition>
-        <Definition name="BlazeNext">
-          Optional navigation button to the next slides.
-        </Definition>
-        <Definition name="BlazePagination">
-          Optional pagination, with a button for each page. The current one has
-          class <code>active</code>.
-        </Definition>
-      </Definitions>
+      <p>The slider. Everything else goes inside it.</p>
 
-      <h2 id="props-and-events">Props and events</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>:config</code>
+            </td>
+            <td>
+              The options, by media query. See{' '}
+              <Link href="/docs#configuration">Configuration</Link>.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>@slide</code>
+            </td>
+            <td>
+              Emitted after every slide change. See its{' '}
+              <Link href="#slide">arguments</Link>.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>ref</code>
+            </td>
+            <td>
+              The slider, to call <Link href="/docs/api/methods">methods</Link>{' '}
+              on.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="slide">@slide</h3>
 
       <p>
-        <code>BlazeSlider</code> has these:
+        Emitted after every slide change, with these arguments in this order:
       </p>
 
-      <Definitions>
-        <Definition name=":config" type="BlazeConfig">
-          The options, by media query. See{' '}
-          <Link href="/docs#configuration">Configuration</Link>.
-        </Definition>
-        <Definition
-          name="@slide"
-          type="(pageIndex, firstSlideIndex, lastSlideIndex) => void"
-        >
-          Emitted after every slide change.
-        </Definition>
-        <Definition name="ref" type="BlazeSliderExposed">
-          Has <code>next()</code>, <code>prev()</code> and{' '}
-          <code>stopAutoplay()</code>, and the slider itself.
-        </Definition>
-      </Definitions>
+      <table>
+        <thead>
+          <tr>
+            <th>Argument</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>pageIndex</code>
+            </td>
+            <td>Index of the current page. The first is 0.</td>
+          </tr>
+          <tr>
+            <td>
+              <code>firstSlideIndex</code>
+            </td>
+            <td>Index of the first slide in view.</td>
+          </tr>
+          <tr>
+            <td>
+              <code>lastSlideIndex</code>
+            </td>
+            <td>Index of the last slide in view.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <CodeBlock lang="vue">{`
+<script setup>
+  function onSlide(pageIndex, firstSlideIndex, lastSlideIndex) {
+    console.log(\`Page \${pageIndex + 1}\`);
+  }
+</script>
+
+<template>
+  <BlazeSlider @slide="onSlide">
+    <!-- ... -->
+  </BlazeSlider>
+</template>
+`}</CodeBlock>
+
+      <h2 id="blazetrack">BlazeTrack</h2>
+
+      <p>
+        Holds the slides. All of your slides should be children of this
+        component, and each child becomes one slide. Anything that isn't a
+        slide, like the pagination and navigation buttons, goes outside it,
+        anywhere in <code>BlazeSlider</code>.
+      </p>
+
+      <h2 id="blazeprev-and-blazenext">BlazePrev and BlazeNext</h2>
+
+      <p>Optional navigation buttons to the previous and next slides.</p>
+
+      <h2 id="blazepagination">BlazePagination</h2>
+
+      <p>
+        Optional pagination, with a button for each page. The current one has
+        class <code>active</code>.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Prop</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>:slides</code>
+            </td>
+            <td>
+              How many slides there are. Only needed for{' '}
+              <Link href="#server-rendering">server rendering</Link>, when it
+              can't count them by itself.
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
       <h2 id="server-rendering">Server rendering</h2>
 
@@ -141,101 +228,6 @@ export default function VuePage() {
   </BlazeTrack>
 </BlazeSlider>
 `}</CodeBlock>
-
-      <h2 id="methods-and-events">Methods and events</h2>
-
-      <CodeBlock lang="vue">{`
-<script setup>
-  import { ref, useTemplateRef } from 'vue';
-  import { BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
-
-  const slider = useTemplateRef('slider');
-  const page = ref(0);
-</script>
-
-<template>
-  <BlazeSlider ref="slider" @slide="(newPage) => (page = newPage)">
-    <BlazeTrack><slot /></BlazeTrack>
-  </BlazeSlider>
-  <button @click="slider.next()">Next</button>
-  <p>Page {{ page + 1 }}</p>
-</template>
-`}</CodeBlock>
-
-      <p>
-        The <code>ref</code> has these methods. In a script, call them on{' '}
-        <code>slider.value</code>.
-      </p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Method</th>
-            <th>What it does</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <code>next(count)</code>
-            </td>
-            <td>
-              Goes to the next page, or <code>count</code> pages ahead.
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>prev(count)</code>
-            </td>
-            <td>
-              Goes to the previous page, or <code>count</code> pages back.
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>stopAutoplay()</code>
-            </td>
-            <td>Stops the slider from moving by itself.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p>
-        The slider itself is in <code>slider.value.slider</code>.
-      </p>
-
-      <p>
-        <code>@slide</code> is called with these, in this order:
-      </p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Argument</th>
-            <th>What it is</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <code>pageIndex</code>
-            </td>
-            <td>Index of the current page. The first is 0.</td>
-          </tr>
-          <tr>
-            <td>
-              <code>firstSlideIndex</code>
-            </td>
-            <td>Index of the first slide in view.</td>
-          </tr>
-          <tr>
-            <td>
-              <code>lastSlideIndex</code>
-            </td>
-            <td>Index of the last slide in view.</td>
-          </tr>
-        </tbody>
-      </table>
 
       <h2 id="scoped-styles">Scoped styles</h2>
 

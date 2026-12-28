@@ -5,7 +5,6 @@ import {
   isValidElement,
   type ReactNode,
 } from 'react';
-import { Definition } from '@/components/definitions';
 import { CodeBlock, Version, Versions } from '@/components/code-block';
 import HomePage from '@/app/(site)/page';
 import { type DocsPage, pageUrl } from './pages';
@@ -38,13 +37,6 @@ function toMarkdown(node: ReactNode): string {
       const { name, children } = props as ComponentProps<typeof Version>;
       return `\n\n**${name}**${toMarkdown(children)}`;
     }
-    case Definition: {
-      const definition = props as ComponentProps<typeof Definition>;
-      const name = [definition.name, definition.type]
-        .filter(Boolean)
-        .join(': ');
-      return `\n- \`${name}\`: ${toMarkdown(definition.children)}`;
-    }
   }
   if (typeof type === 'function' && !props.href) {
     // A demo that runs in the browser has nothing to read.
@@ -62,7 +54,6 @@ function toMarkdown(node: ReactNode): string {
       return `\n\n### ${text}`;
     case 'p':
     case 'ul':
-    case 'dl':
     case 'table':
       return `\n\n${text.trim()}`;
     case 'li':

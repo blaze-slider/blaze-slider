@@ -155,7 +155,7 @@ const slider = new BlazeSlider(el, {
 
       <p>
         What you get back is the slider, to call{' '}
-        <Link href="#methods">methods</Link> on.
+        <Link href="/docs/api/methods">methods</Link> on.
       </p>
 
       <h2 id="layout-shifts">Layout shifts</h2>
@@ -244,83 +244,12 @@ const slider = new BlazeSlider(el, {
         sliders, give each one a class of its own.
       </p>
 
-      <h2 id="methods">Methods</h2>
+      <h2 id="onslide">onSlide</h2>
 
-      <CodeBlock lang="js">{`
-slider.next();
-slider.prev(2);
-slider.update({ all: { slidesToShow: 2 } });
-`}</CodeBlock>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Method</th>
-            <th>What it does</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <code>next(count)</code>
-            </td>
-            <td>
-              Goes to the next page, or <code>count</code> pages ahead.
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>prev(count)</code>
-            </td>
-            <td>
-              Goes to the previous page, or <code>count</code> pages back.
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>stopAutoplay()</code>
-            </td>
-            <td>Stops the slider from moving by itself.</td>
-          </tr>
-          <tr>
-            <td>
-              <code>onSlide(callback)</code>
-            </td>
-            <td>
-              Calls <code>callback</code> after every slide change. Returns a
-              function that stops that.
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>update(config)</code>
-            </td>
-            <td>
-              Changes the options. The slider keeps showing the same slide.
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>refresh()</code>
-            </td>
-            <td>
-              Starts over with the current slides. Call it after you add or
-              remove some.
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>destroy()</code>
-            </td>
-            <td>
-              Stops the slider and removes everything it added to the page. It
-              can't start again.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3 id="slide-changes">Slide changes</h3>
+      <p>
+        Pass it a function to call after every slide change. It returns another
+        one, to stop listening.
+      </p>
 
       <CodeBlock lang="js">{`
 const unsubscribe = slider.onSlide(
@@ -333,11 +262,13 @@ const unsubscribe = slider.onSlide(
 unsubscribe();
 `}</CodeBlock>
 
+      <p>Your function gets these arguments, in this order:</p>
+
       <table>
         <thead>
           <tr>
             <th>Argument</th>
-            <th>What it is</th>
+            <th>Description</th>
           </tr>
         </thead>
         <tbody>

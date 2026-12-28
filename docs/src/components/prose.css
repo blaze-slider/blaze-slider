@@ -19,11 +19,6 @@
     @apply text-foreground mt-16 mb-3 text-base leading-6 font-medium tracking-[-0.01em];
   }
 
-  /* A list of definitions has a line beside its title, up to the edge. */
-  .prose > h2:has(+ dl, + p + dl) {
-    @apply after:border-border mb-6 flex items-center gap-3 after:flex-1 after:border-t-[0.5px];
-  }
-
   .prose > h3 {
     @apply text-foreground mt-7 mb-2 text-sm leading-6 font-medium;
   }
@@ -32,7 +27,7 @@
     @apply my-4 w-full text-sm leading-[1.6] tabular-nums;
 
     :is(th, td) {
-      @apply border-b-[0.5px] py-2 pr-3 text-left align-top last:pr-0 sm:first:pr-10;
+      @apply border-b-[0.5px] py-2 pr-3 text-left align-top last:pr-0 sm:first:w-1/3;
     }
 
     th {
@@ -61,7 +56,7 @@
     @apply text-[13px];
   }
 
-  .prose :is(p, li, dd, td) a {
+  .prose :is(p, li, td) a {
     @apply hover:text-foreground underline decoration-[oklch(0.891_0.006_59.6)] decoration-[0.09em] underline-offset-[0.2em] transition-colors duration-150 hover:decoration-current;
   }
 }

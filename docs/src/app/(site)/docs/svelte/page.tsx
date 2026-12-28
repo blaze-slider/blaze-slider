@@ -1,5 +1,4 @@
 import { CodeBlock } from '@/components/code-block';
-import { Definition, Definitions } from '@/components/definitions';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Link } from '@/components/link';
 import { ExampleSlider } from '@/components/slider';
@@ -47,49 +46,133 @@ export default function SveltePage() {
         <div>4</div>
       </ExampleSlider>
 
-      <h2 id="components">Components</h2>
+      <h2 id="blazeslider">BlazeSlider</h2>
 
-      <Definitions>
-        <Definition name="BlazeSlider">
-          The slider. Everything else goes inside it.
-        </Definition>
-        <Definition name="BlazeTrack">
-          Holds the slides. Each child is one slide.
-        </Definition>
-        <Definition name="BlazePrev">
-          Optional navigation button to the previous slides.
-        </Definition>
-        <Definition name="BlazeNext">
-          Optional navigation button to the next slides.
-        </Definition>
-        <Definition name="BlazePagination">
-          Optional pagination, with a button for each page. The current one has
-          class <code>active</code>.
-        </Definition>
-      </Definitions>
+      <p>The slider. Everything else goes inside it.</p>
 
-      <h2 id="props">Props</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Prop</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>config</code>
+            </td>
+            <td>
+              The options, by media query. See{' '}
+              <Link href="/docs#configuration">Configuration</Link>.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>onSlide</code>
+            </td>
+            <td>
+              Called after every slide change. See its{' '}
+              <Link href="#onslide">arguments</Link>.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>bind:this</code>
+            </td>
+            <td>
+              The slider, to call <Link href="/docs/api/methods">methods</Link>{' '}
+              on.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="onslide">onSlide</h3>
 
       <p>
-        <code>BlazeSlider</code> has these:
+        Called after every slide change, with these arguments in this order:
       </p>
 
-      <Definitions>
-        <Definition name="config" type="BlazeConfig">
-          The options, by media query. See{' '}
-          <Link href="/docs#configuration">Configuration</Link>.
-        </Definition>
-        <Definition
-          name="onSlide"
-          type="(pageIndex, firstSlideIndex, lastSlideIndex) => void"
-        >
-          Called after every slide change.
-        </Definition>
-        <Definition name="bind:this" type="BlazeSlider">
-          Has <code>next()</code>, <code>prev()</code> and{' '}
-          <code>stopAutoplay()</code>, and the slider itself.
-        </Definition>
-      </Definitions>
+      <table>
+        <thead>
+          <tr>
+            <th>Argument</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>pageIndex</code>
+            </td>
+            <td>Index of the current page. The first is 0.</td>
+          </tr>
+          <tr>
+            <td>
+              <code>firstSlideIndex</code>
+            </td>
+            <td>Index of the first slide in view.</td>
+          </tr>
+          <tr>
+            <td>
+              <code>lastSlideIndex</code>
+            </td>
+            <td>Index of the last slide in view.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <CodeBlock lang="svelte">{`
+<BlazeSlider
+  onSlide={(pageIndex, firstSlideIndex, lastSlideIndex) => {
+    console.log(\`Page \${pageIndex + 1}\`);
+  }}
+>
+  <!-- ... -->
+</BlazeSlider>
+`}</CodeBlock>
+
+      <h2 id="blazetrack">BlazeTrack</h2>
+
+      <p>
+        Holds the slides. All of your slides should be children of this
+        component, and each child becomes one slide. Anything that isn't a
+        slide, like the pagination and navigation buttons, goes outside it,
+        anywhere in <code>BlazeSlider</code>.
+      </p>
+
+      <h2 id="blazeprev-and-blazenext">BlazePrev and BlazeNext</h2>
+
+      <p>Optional navigation buttons to the previous and next slides.</p>
+
+      <h2 id="blazepagination">BlazePagination</h2>
+
+      <p>
+        Optional pagination, with a button for each page. The current one has
+        class <code>active</code>.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Prop</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>slides</code>
+            </td>
+            <td>
+              How many slides there are. Only needed for{' '}
+              <Link href="#server-rendering">server rendering</Link>, when it
+              can't count them by itself.
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
       <h2 id="server-rendering">Server rendering</h2>
 
@@ -130,100 +213,6 @@ export default function SveltePage() {
   <BlazePagination slides={photos.length} />
 </BlazeSlider>
 `}</CodeBlock>
-
-      <h2 id="methods-and-events">Methods and events</h2>
-
-      <CodeBlock lang="svelte">{`
-<script>
-  import { BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
-
-  let { children } = $props();
-  let slider;
-  let page = $state(0);
-</script>
-
-<BlazeSlider bind:this={slider} onSlide={(newPage) => (page = newPage)}>
-  <BlazeTrack>{@render children()}</BlazeTrack>
-</BlazeSlider>
-<button onclick={() => slider.next()}>Next</button>
-<p>Page {page + 1}</p>
-`}</CodeBlock>
-
-      <p>
-        <code>bind:this</code> gives you these methods:
-      </p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Method</th>
-            <th>What it does</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <code>next(count)</code>
-            </td>
-            <td>
-              Goes to the next page, or <code>count</code> pages ahead.
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>prev(count)</code>
-            </td>
-            <td>
-              Goes to the previous page, or <code>count</code> pages back.
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>stopAutoplay()</code>
-            </td>
-            <td>Stops the slider from moving by itself.</td>
-          </tr>
-          <tr>
-            <td>
-              <code>getSlider()</code>
-            </td>
-            <td>Returns the slider itself.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p>
-        <code>onSlide</code> is called with these, in this order:
-      </p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Argument</th>
-            <th>What it is</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <code>pageIndex</code>
-            </td>
-            <td>Index of the current page. The first is 0.</td>
-          </tr>
-          <tr>
-            <td>
-              <code>firstSlideIndex</code>
-            </td>
-            <td>Index of the first slide in view.</td>
-          </tr>
-          <tr>
-            <td>
-              <code>lastSlideIndex</code>
-            </td>
-            <td>Index of the last slide in view.</td>
-          </tr>
-        </tbody>
-      </table>
 
       <h2 id="scoped-styles">Scoped styles</h2>
 

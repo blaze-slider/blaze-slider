@@ -150,13 +150,14 @@ export function CodeTabs({
   versions,
 }: {
   legend: string;
-  versions: Record<string, ReactNode>;
+  /** `text` goes below the code. */
+  versions: { name: string; code: ReactNode; text?: ReactNode }[];
 }) {
   const box = useRef<HTMLDivElement>(null);
   /** Where this was in the window when a tab in it was picked. */
   const top = useRef<number>(null);
   const id = useId();
-  const names = Object.keys(versions);
+  const names = versions.map(({ name }) => name);
   const pick = useSyncExternalStore(
     subscribe,
     () => picks.get(legend),
@@ -167,6 +168,8 @@ export function CodeTabs({
     [pick?.name, pick && 'JavaScript'].find(
       (name) => name && names.includes(name)
     ) ?? names[0];
+
+  const { code, text } = versions.find((version) => version.name === name)!;
 
   // The code above this can get a new height too. Stay under the pointer.
   useLayoutEffect(() => {
@@ -192,8 +195,9 @@ export function CodeTabs({
           <Tabs legend={legend} names={names} value={name} onChange={change} />
         }
       >
-        {versions[name]}
+        {code}
       </Code>
+      {text && <div className="mt-4">{text}</div>}
     </div>
   );
 }
