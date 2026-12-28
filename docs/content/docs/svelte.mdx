@@ -1,6 +1,4 @@
-Blaze Slider has components for Svelte 5.20 and newer. They're in the same package, so there's nothing else to install.
-
-## Example
+Import the components from `blaze-slider/svelte` and put your slides inside `BlazeTrack`.
 
 ```svelte
 <script>
@@ -37,27 +35,43 @@ Blaze Slider has components for Svelte 5.20 and newer. They're in the same packa
 
 ## Components
 
-| Component         | What it is                                                                  |
-| ----------------- | --------------------------------------------------------------------------- |
-| `BlazeSlider`     | The slider. Everything else goes inside it.                                 |
-| `BlazeTrack`      | Holds the slides. Each child is one slide.                                  |
-| `BlazePrev`       | A navigation button to the previous slides.                                 |
-| `BlazeNext`       | A navigation button to the next slides.                                     |
-| `BlazePagination` | Gets a pagination button for each page. The current one has class `active`. |
-
-Only `BlazeSlider` and `BlazeTrack` are required. The others can go anywhere inside `BlazeSlider`, also in elements of your own.
-
-They all take the attributes of the element they render, like `class` and `style`.
+<Definitions>
+  <Definition name="BlazeSlider">
+    The slider. Everything else goes inside it.
+  </Definition>
+  <Definition name="BlazeTrack">
+    Holds the slides. Each child is one slide.
+  </Definition>
+  <Definition name="BlazePrev">
+    Optional navigation button to the previous slides.
+  </Definition>
+  <Definition name="BlazeNext">
+    Optional navigation button to the next slides.
+  </Definition>
+  <Definition name="BlazePagination">
+    Optional pagination, with a button for each page. The current one has class
+    `active`.
+  </Definition>
+</Definitions>
 
 ## Props
 
 `BlazeSlider` has these:
 
-| Name        | What it does                                                           |
-| ----------- | ---------------------------------------------------------------------- |
-| `config`    | The options, by media query. See [Configuration](/docs#configuration). |
-| `onSlide`   | Called after every slide change.                                       |
-| `bind:this` | Has `next()`, `prev()` and `stopAutoplay()`, and the slider itself.    |
+<Definitions>
+  <Definition name="config" type="BlazeConfig">
+    The options, by media query. See [Configuration](/docs#configuration).
+  </Definition>
+  <Definition
+    name="onSlide"
+    type="(pageIndex, firstSlideIndex, lastSlideIndex) => void"
+  >
+    Called after every slide change.
+  </Definition>
+  <Definition name="bind:this" type="BlazeSlider">
+    Has `next()`, `prev()` and `stopAutoplay()`, and the slider itself.
+  </Definition>
+</Definitions>
 
 ## Server rendering
 
@@ -76,20 +90,6 @@ For the pagination buttons, the server has to know how many slides there are. It
     {/each}
   </BlazeTrack>
   <BlazePagination slides={photos.length} />
-</BlazeSlider>
-```
-
-## Changing slides
-
-Add, remove or reorder slides like any other list, and give each one a key. The slider updates by itself and keeps showing the same slide. The same goes for a new `config`.
-
-```svelte
-<BlazeSlider config={{ all: { slidesToShow: columns } }}>
-  <BlazeTrack>
-    {#each photos as photo (photo.id)}
-      <img src={photo.url} alt={photo.alt} />
-    {/each}
-  </BlazeTrack>
 </BlazeSlider>
 ```
 

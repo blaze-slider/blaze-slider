@@ -1,6 +1,4 @@
-Blaze Slider has components for Solid 2. They're in the same package, so there's nothing else to install.
-
-## Example
+Import the components from `blaze-slider/solid` and put your slides inside `BlazeTrack`.
 
 ```jsx
 import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
@@ -39,27 +37,43 @@ export function Slider() {
 
 ## Components
 
-| Component         | What it is                                                                  |
-| ----------------- | --------------------------------------------------------------------------- |
-| `BlazeSlider`     | The slider. Everything else goes inside it.                                 |
-| `BlazeTrack`      | Holds the slides. Each child is one slide.                                  |
-| `BlazePrev`       | A navigation button to the previous slides.                                 |
-| `BlazeNext`       | A navigation button to the next slides.                                     |
-| `BlazePagination` | Gets a pagination button for each page. The current one has class `active`. |
-
-Only `BlazeSlider` and `BlazeTrack` are required. The others can go anywhere inside `BlazeSlider`, also in elements of your own.
-
-They all take the attributes of the element they render, like `class` and `style`.
+<Definitions>
+  <Definition name="BlazeSlider">
+    The slider. Everything else goes inside it.
+  </Definition>
+  <Definition name="BlazeTrack">
+    Holds the slides. Each child is one slide.
+  </Definition>
+  <Definition name="BlazePrev">
+    Optional navigation button to the previous slides.
+  </Definition>
+  <Definition name="BlazeNext">
+    Optional navigation button to the next slides.
+  </Definition>
+  <Definition name="BlazePagination">
+    Optional pagination, with a button for each page. The current one has class
+    `active`.
+  </Definition>
+</Definitions>
 
 ## Props
 
 `BlazeSlider` has these:
 
-| Prop      | What it does                                                           |
-| --------- | ---------------------------------------------------------------------- |
-| `config`  | The options, by media query. See [Configuration](/docs#configuration). |
-| `onSlide` | Called after every slide change.                                       |
-| `ref`     | The slider itself, for [methods](#methods-and-events) like `next()`.   |
+<Definitions>
+  <Definition name="config" type="BlazeConfig">
+    The options, by media query. See [Configuration](/docs#configuration).
+  </Definition>
+  <Definition
+    name="onSlide"
+    type="(pageIndex, firstSlideIndex, lastSlideIndex) => void"
+  >
+    Called after every slide change.
+  </Definition>
+  <Definition name="ref" type="Ref<Slider>">
+    The slider itself, for [methods](#methods-and-events) like `next()`.
+  </Definition>
+</Definitions>
 
 ## Server rendering
 
@@ -73,20 +87,6 @@ For the pagination buttons, `BlazePagination` has to know how many slides there 
 ```jsx
 <BlazeSlider>
   <BlazePagination slides={photos().length} />
-  <BlazeTrack>
-    <For each={photos()}>
-      {(photo) => <img src={photo.url} alt={photo.alt} />}
-    </For>
-  </BlazeTrack>
-</BlazeSlider>
-```
-
-## Changing slides
-
-Add, remove or reorder slides like any other list, with `<For>`. The slider updates by itself and keeps showing the same slide. The same goes for a new `config`.
-
-```jsx
-<BlazeSlider config={{ all: { slidesToShow: columns() } }}>
   <BlazeTrack>
     <For each={photos()}>
       {(photo) => <img src={photo.url} alt={photo.alt} />}

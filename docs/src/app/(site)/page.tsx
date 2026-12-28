@@ -6,7 +6,7 @@ export default function HomePage() {
   return (
     <>
       <div className="pt-28">
-        <div className="text-foreground relative -ml-[0.07em] flex text-5xl font-medium tracking-[-0.04em]">
+        <div className="text-foreground relative mb-[1.25rem] -ml-[0.07em] flex text-5xl font-medium tracking-[-0.04em]">
           <span
             aria-hidden
             className="absolute right-full mr-1 hidden font-mono opacity-20 sm:block"
@@ -22,16 +22,16 @@ export default function HomePage() {
           </span>
         </div>
 
-        <div className="h-4" />
-
         <p className="text-pretty">{description}</p>
       </div>
 
-      <div className="h-8" />
+      {/*<div className="h-8" />*/}
 
-      <Hero />
+      <div className="mt-[2rem] mb-[4rem]">
+        <Hero />
+      </div>
 
-      <div className="h-6" />
+      {/*<div className="h-6" />*/}
 
       <Content />
     </>

@@ -16,7 +16,8 @@ import { ExampleSlider } from './components/slider';
 import { linkStyle } from './lib/links';
 
 const measure = 'max-w-[33rem] text-pretty';
-const cell = 'border-b-[0.5px] py-2 pr-3 text-left align-top last:pr-0';
+const cell =
+  'border-b-[0.5px] py-2 pr-3 text-left align-top last:pr-0 sm:first:pr-10';
 
 function Anchor({ href = '', children }: ComponentProps<'a'>) {
   return href.startsWith('http') ? (
@@ -96,11 +97,40 @@ function Callout({ type, children }: { type?: 'warn'; children: ReactNode }) {
   );
 }
 
+/** Things like components and props, with a description under each name. */
+function Definitions({ children }: { children: ReactNode }) {
+  return <dl className="my-4 text-sm leading-[1.6]">{children}</dl>;
+}
+
+function Definition({
+  name,
+  type,
+  children,
+}: {
+  name: string;
+  type?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="border-b-[0.5px] py-3 first:pt-0 last:border-b-0 last:pb-0">
+      <dt className="flex flex-wrap gap-x-2 font-mono text-[13px]">
+        <span className="text-foreground">{name}</span>
+        {type && <span className="text-subtle-foreground">{type}</span>}
+      </dt>
+      <dd className={`mt-1 ${measure} [&>p]:my-0`}>{children}</dd>
+    </div>
+  );
+}
+
+/** A line beside the title of a section with `Definitions`, up to the edge. */
+const titleLine =
+  'has-[+dl,+p+dl]:flex has-[+dl,+p+dl]:items-center has-[+dl,+p+dl]:gap-3 has-[+dl,+p+dl]:after:flex-1 has-[+dl,+p+dl]:after:border-t-[0.5px] has-[+dl,+p+dl]:after:border-border';
+
 const components = {
   h2: ({ children, id }) => (
     <h2
       id={id}
-      className="text-foreground mt-10 mb-3 text-base leading-6 font-medium tracking-[-0.01em]"
+      className={`text-foreground mt-16 mb-6 text-base leading-6 font-medium tracking-[-0.01em] ${titleLine}`}
     >
       {children}
     </h2>
@@ -138,13 +168,15 @@ const components = {
     </table>
   ),
   th: ({ children }) => (
-    <th scope="col" className={`${cell} text-foreground font-medium`}>
+    <th scope="col" className={`${cell} text-muted-foreground font-medium`}>
       {children}
     </th>
   ),
   td: ({ children }) => <td className={cell}>{children}</td>,
   Benchmark,
   Callout,
+  Definition,
+  Definitions,
   ExampleSlider,
   LayoutShiftDemo,
   Version,
