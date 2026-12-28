@@ -36,6 +36,12 @@
       "plugins": ["nextjs"]
     },
     {
+      // It's text, so it has quotes and apostrophes.
+      "files": ["docs/src/app/(site)/**"],
+      "plugins": ["react"],
+      "rules": { "react/no-unescaped-entities": "off" }
+    },
+    {
       // Each page has to load to be measured, so it links with `<a>`.
       "files": ["benchmark/**"],
       "plugins": ["nextjs"],

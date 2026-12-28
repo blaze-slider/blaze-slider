@@ -1,9 +1,20 @@
 import './global.css';
 import { description, siteUrl } from '@/lib/links';
 import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import Script from 'next/script';
+
+// Only the Latin characters, the ligatures, cv01 and cv03, without the icons.
+const openMono = localFont({
+  src: [
+    { path: './fonts/OpenMonoNerd-Regular.woff2', weight: '400' },
+    { path: './fonts/OpenMonoNerd-Medium.woff2', weight: '500' },
+  ],
+  variable: '--font-open-mono',
+  fallback: ['ui-monospace', 'monospace'],
+  adjustFontFallback: false,
+});
 
 const title = 'Blaze Slider';
 
@@ -56,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased`}
+      className={`${GeistSans.variable} ${openMono.variable} font-sans antialiased`}
     >
       <head>
         {process.env.NODE_ENV === 'development' && (

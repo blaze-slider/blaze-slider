@@ -1,0 +1,62 @@
+/*
+ * The tags right inside `Prose`. The ones in other components, like a slider,
+ * aren't touched. It's in a layer below the utilities, so classes override it.
+ */
+@layer components {
+  .prose > :is(p, ul) {
+    @apply max-w-[33rem] text-pretty;
+  }
+
+  .prose > p {
+    @apply my-3;
+  }
+
+  .prose > ul {
+    @apply marker:text-subtle-foreground my-4 flex list-disc flex-col gap-1.5 pl-4;
+  }
+
+  .prose > h2 {
+    @apply text-foreground mt-16 mb-3 text-base leading-6 font-medium tracking-[-0.01em];
+  }
+
+  .prose > h3 {
+    @apply text-foreground mt-7 mb-2 text-sm leading-6 font-medium;
+  }
+
+  .prose > table {
+    @apply my-4 w-full text-sm leading-[1.6] tabular-nums;
+
+    :is(th, td) {
+      @apply border-b-[0.5px] py-2 pr-3 text-left align-top last:pr-0 sm:first:w-1/3;
+    }
+
+    th {
+      @apply text-muted-foreground font-medium;
+    }
+
+    td:not(:first-child) {
+      @apply wrap-anywhere;
+    }
+
+    td:first-child code {
+      @apply whitespace-nowrap;
+    }
+  }
+
+  .prose strong {
+    @apply text-foreground font-medium;
+  }
+
+  /* Not the code in a block. */
+  .prose :not(pre) > code {
+    @apply bg-accent text-foreground rounded-md box-decoration-clone px-1.5 py-0.5 font-mono text-[0.875em];
+  }
+
+  .prose td code {
+    @apply text-[13px];
+  }
+
+  .prose :is(p, li, td) a {
+    @apply hover:text-foreground underline decoration-[oklch(0.891_0.006_59.6)] decoration-[0.09em] underline-offset-[0.2em] transition-colors duration-150 hover:decoration-current;
+  }
+}

@@ -27,7 +27,7 @@ export function Tabs<Name extends string>({
       {names.map((name) => (
         <label
           key={name}
-          className="text-muted-foreground hover:text-foreground has-checked:text-foreground relative cursor-pointer rounded-md px-2 py-0.5 text-[13px] leading-5 font-[450] whitespace-nowrap tabular-nums outline-offset-2 transition-colors duration-150 select-none has-focus-visible:outline-2"
+          className="text-muted-foreground/80 hover:text-foreground has-checked:text-foreground relative cursor-pointer rounded-md px-2 py-0.5 text-[13px] leading-5 font-[450] whitespace-nowrap tabular-nums outline-offset-2 transition-colors duration-150 select-none has-focus-visible:outline-2"
         >
           <input
             type="radio"
@@ -44,10 +44,11 @@ export function Tabs<Name extends string>({
               // Only a new tab moves it, not the page around it.
               layoutDependency={value}
               transition={reduced ? { duration: 0 } : slide}
-              // Set here, so motion can keep them in shape as the width changes.
+              // Set here, so motion can keep the corners round as the width changes.
               style={{
                 borderRadius: 6,
-                boxShadow: '0 1px 2px rgb(0 0 0 / 0.08)',
+                boxShadow:
+                  '0 0 0 1px oklch(0 0 0 / 0.04), 0 1px 2px oklch(0 0 0 / 0.08)',
               }}
               className="bg-background absolute inset-0 -z-10"
             />

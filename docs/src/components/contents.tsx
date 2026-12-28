@@ -1,9 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useSyncExternalStore } from 'react';
+import { type ReactNode, useSyncExternalStore } from 'react';
 import { navLinkStyle } from '@/lib/links';
-import type { Heading } from '@/lib/markdown';
+
+interface Heading {
+  id: string;
+  title: ReactNode;
+}
 
 function subscribe(onChange: () => void) {
   window.addEventListener('scroll', onChange, { passive: true });

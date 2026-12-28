@@ -2,6 +2,12 @@
 
 Measures how long each library takes to start a slider with 10 slides, and one with 100. The latest results are in [results.json](./results.json).
 
+The numbers on [the website](https://blaze-slider.dev) are from these results, last tested on December 28, 2026 with:
+
+- **Device:** MacBook Pro with an Apple M4 Max (16 cores) and 64 GB of memory
+- **System:** macOS 26.6.2
+- **Browser:** Chrome 159.0.8154.113, with the CPU slowed down 6 times
+
 ## Run it
 
 You need Google Chrome. Close other apps first, because they make the times less steady.

@@ -1,13 +1,3 @@
-import createMDX from '@next/mdx';
-
-const withMDX = createMDX({
-  options: {
-    // Named, not imported, because Turbopack can't take functions.
-    remarkPlugins: ['remark-gfm'],
-    rehypePlugins: ['rehype-slug'],
-  },
-});
-
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
@@ -36,16 +26,6 @@ const config = {
       },
       {
         source: '/docs/tutorial/layout-shift.mdx',
-        destination: '/docs/javascript.mdx',
-        permanent: true,
-      },
-      {
-        source: '/docs/api/methods',
-        destination: '/docs/javascript#methods',
-        permanent: true,
-      },
-      {
-        source: '/docs/api/methods.mdx',
         destination: '/docs/javascript.mdx',
         permanent: true,
       },
@@ -98,4 +78,4 @@ const config = {
   },
 };
 
-export default withMDX(config);
+export default config;

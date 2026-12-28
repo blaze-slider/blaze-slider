@@ -1,5 +1,5 @@
 export interface DocsPage {
-  /** The path after `/docs`, also the name of the file in `content/docs`. */
+  /** The path after `/docs`, also the folder of its `page.tsx`. */
   slug: string;
   title: string;
   description: string;
@@ -24,6 +24,12 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         description: 'Every option, with examples',
         contents: true,
       },
+      {
+        slug: 'api/methods',
+        title: 'Methods',
+        description: 'Control the slider programmatically, in every framework',
+        contents: true,
+      },
     ],
   },
   {
@@ -33,27 +39,32 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         slug: 'react',
         title: 'React',
         description: 'The React components, their props, and server rendering',
+        contents: true,
       },
       {
         slug: 'vue',
         title: 'Vue',
         description: 'The Vue components, their props, and server rendering',
+        contents: true,
       },
       {
         slug: 'svelte',
         title: 'Svelte',
         description: 'The Svelte components, their props, and server rendering',
+        contents: true,
       },
       {
         slug: 'solid',
         title: 'Solid',
         description: 'The Solid components, their props, and server rendering',
+        contents: true,
       },
       {
         slug: 'javascript',
         title: 'JavaScript',
         description:
           'Use Blaze Slider without a framework, from npm or with a script tag',
+        contents: true,
       },
     ],
   },
@@ -64,7 +75,5 @@ export const pages = groups.flatMap(({ pages }) => pages);
 export const pageUrl = ({ slug }: DocsPage) =>
   slug ? `/docs/${slug}` : '/docs';
 
-export const pageFile = ({ slug }: DocsPage) => `${slug || 'index'}.mdx`;
-
-export const findPage = (segments: string[] = []) =>
-  pages.find(({ slug }) => slug === segments.join('/'));
+export const findPage = (slug: string) =>
+  pages.find((page) => page.slug === slug);

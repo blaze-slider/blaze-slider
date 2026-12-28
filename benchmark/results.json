@@ -7,130 +7,130 @@
     "10": [
       {
         "library": "Blaze",
-        "version": "2.0.0-alpha.0",
-        "ms": 4.5,
+        "version": "2.1.0",
+        "ms": 3.3,
         "range": [
-          3.6,
-          5.3
+          2.7,
+          3.8
         ]
       },
       {
         "library": "Keen",
         "version": "6.8.6",
-        "ms": 6.2,
+        "ms": 6.3,
         "range": [
-          4.9,
-          6.7
+          5.7,
+          7.3
         ]
       },
       {
         "library": "Flickity",
         "version": "3.0.0",
-        "ms": 9.3,
+        "ms": 9.6,
         "range": [
-          8.4,
-          10.8
+          8.5,
+          11.4
         ]
       },
       {
         "library": "Embla",
         "version": "8.6.0",
-        "ms": 9.7,
+        "ms": 9.8,
         "range": [
-          8.1,
-          10.9
+          8.5,
+          11
         ]
       },
       {
         "library": "Glide",
         "version": "3.7.1",
-        "ms": 11.3,
+        "ms": 11.5,
         "range": [
-          9.6,
-          12.6
+          9.9,
+          13
         ]
       },
       {
         "library": "Swiper",
         "version": "14.5.0",
-        "ms": 15.8,
+        "ms": 15.6,
         "range": [
-          14.2,
-          17.5
+          14.7,
+          18.3
         ]
       },
       {
         "library": "Slick",
         "version": "2.0.0",
-        "ms": 40.7,
+        "ms": 41.8,
         "range": [
-          39.4,
-          43.9
+          39.1,
+          44.7
         ]
       }
     ],
     "100": [
       {
         "library": "Blaze",
-        "version": "2.0.0-alpha.0",
-        "ms": 4.7,
+        "version": "2.1.0",
+        "ms": 3.5,
         "range": [
-          3.8,
-          5.1
+          2.5,
+          4.1
         ]
       },
       {
         "library": "Keen",
         "version": "6.8.6",
-        "ms": 7,
+        "ms": 7.1,
         "range": [
-          5.9,
-          7.5
+          6.1,
+          8.2
         ]
       },
       {
         "library": "Embla",
         "version": "8.6.0",
-        "ms": 11.4,
+        "ms": 12.3,
         "range": [
-          10.3,
-          12.6
+          11.6,
+          13.5
         ]
       },
       {
         "library": "Glide",
         "version": "3.7.1",
-        "ms": 14.1,
+        "ms": 15.3,
         "range": [
-          11.4,
-          15.8
+          14.4,
+          16.2
         ]
       },
       {
         "library": "Flickity",
         "version": "3.0.0",
-        "ms": 20.4,
+        "ms": 21.3,
         "range": [
-          18.2,
-          23.2
+          20.3,
+          22.8
         ]
       },
       {
         "library": "Swiper",
         "version": "14.5.0",
-        "ms": 21.8,
+        "ms": 23.2,
         "range": [
-          19.5,
-          26.5
+          21.4,
+          25.3
         ]
       },
       {
         "library": "Slick",
         "version": "2.0.0",
-        "ms": 75.3,
+        "ms": 80.1,
         "range": [
-          71.1,
-          83.1
+          74.4,
+          83.9
         ]
       }
     ]

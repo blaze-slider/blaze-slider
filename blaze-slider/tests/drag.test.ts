@@ -98,7 +98,9 @@ function expectRest(page: number) {
   expect(slider.dragged).toBeCloseTo(0)
   expect(activeDots()).toEqual([page])
   expect(slider.isTransitioning).toBe(false)
-  expect(slider.track.style.transitionDuration).toBe('300ms')
+  // it has no transition until it moves for the first time
+  const { transform, transitionDuration } = slider.track.style
+  expect(transitionDuration).toBe(transform && '300ms')
   if (!slider.config.loop) expect(slider.offset).toBe(-page || 0)
   else expect(slider.shown[0]).toBe(slider.slides[page])
 }

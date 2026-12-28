@@ -15,17 +15,40 @@ the repo builds both, like Vercel does with [vercel.json](./vercel.json).
 
 ## Where things are
 
-| Path                     | What it is                                        |
-| ------------------------ | ------------------------------------------------- |
-| `content/docs`           | The docs, one MDX file per page                   |
-| `content/home.mdx`       | The text on the landing page                      |
-| `src/lib/pages.ts`       | Title, description and order of every docs page   |
-| `src/mdx-components.tsx` | How Markdown looks, and components for MDX files  |
-| `src/app/(site)`         | The landing page, the docs page and their layout  |
-| `src/components`         | Code blocks, tabs, the sidebar and the live demos |
+| Path                       | What it is                                                    |
+| -------------------------- | ------------------------------------------------------------- |
+| `src/components/prose.css` | How the plain tags in `Prose` look, on every page             |
+| `src/lib/pages.ts`         | Title, description and order of every docs page               |
+| `src/lib/markdown.ts`      | The pages as Markdown, for `/docs/*.mdx` and `llms-full.txt`  |
+| `src/app/(site)`           | The landing page and docs, one `page.tsx` each, in plain tags |
+| `src/components`           | Code blocks, callouts, the sidebar and the live demos         |
 
 ## Adding a page
 
-1. Create `content/docs/<slug>.mdx`. Start with a paragraph, not a title.
-2. Add it to `src/lib/pages.ts`. The sidebar, metadata and share image follow
-   from that. `contents: true` lists its sections beside it.
+1. Create `src/app/(site)/docs/<slug>/page.tsx`. Start with a paragraph, not a
+   title:
+
+   ```tsx
+   import { CodeBlock } from '@/components/code-block';
+   import { DocsArticle, docsMetadata } from '@/components/docs-article';
+
+   export const generateMetadata = docsMetadata('<slug>');
+
+   export default function ExamplePage() {
+     return (
+       <DocsArticle slug="<slug>">
+         <p>What the page is about.</p>
+
+         <h2 id="usage">Usage</h2>
+
+         <CodeBlock lang="js">{`
+   slider.next();
+   `}</CodeBlock>
+       </DocsArticle>
+     );
+   }
+   ```
+
+2. Add it to `src/lib/pages.ts`. The sidebar, title and metadata come from
+   there. `contents: true` lists its sections beside it, by the `id` of each
+   `<h2>`.

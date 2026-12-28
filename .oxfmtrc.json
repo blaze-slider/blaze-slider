@@ -9,7 +9,11 @@
   "overrides": [
     {
       "files": ["docs/**"],
-      "options": { "semi": true, "sortTailwindcss": {} }
+      "options": {
+        "semi": true,
+        "sortTailwindcss": {},
+        "vueIndentScriptAndStyle": true
+      }
     }
   ]
 }
