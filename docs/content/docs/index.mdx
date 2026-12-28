@@ -66,7 +66,7 @@ export function Slider() {
 
 ```vue
 <script setup>
-import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
+  import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
 </script>
 
 <template>
@@ -192,8 +192,8 @@ The `config` is one object, and it's the same in every framework. Its keys are m
 
 It doesn't have to be about width. Any [media query](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries) works:
 
-```js
-const config = {
+```ts
+const config: BlazeConfig = {
   all: { slidesToShow: 3, enableAutoplay: true },
   '(orientation: portrait)': { slidesToShow: 1 },
   '(prefers-reduced-motion)': { enableAutoplay: false },

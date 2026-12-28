@@ -106,8 +106,8 @@ export function Code({
     code.current!.scrollLeft = 0;
   }, [children]);
   return (
-    <div className="bg-muted overflow-clip rounded-xl has-[pre:focus-visible]:outline-2">
-      {tabs && <div className="border-b p-2">{tabs}</div>}
+    <div className="bg-muted/70 overflow-clip rounded-xl has-[pre:focus-visible]:outline-2">
+      {tabs && <div className="border-border/50 border-b p-2">{tabs}</div>}
       <div ref={box} className="relative overflow-clip">
         <pre
           ref={code}
@@ -118,7 +118,7 @@ export function Code({
           <code className="block w-max pr-14 pl-4">{children}</code>
         </pre>
         {/* As high as the first line, which fades out before the button. */}
-        <div className="pointer-events-none absolute top-0 right-0 h-8 bg-[linear-gradient(to_left,var(--color-muted)_2.375rem,transparent)] pt-1.5 pr-1.5 pl-4.5">
+        <div className="pointer-events-none absolute top-0 right-0 h-8 bg-[linear-gradient(to_left,color-mix(in_srgb,var(--color-muted)_70%,var(--color-background))_2.375rem,transparent)] pt-1.5 pr-1.5 pl-4.5">
           <button
             type="button"
             aria-label="Copy code"

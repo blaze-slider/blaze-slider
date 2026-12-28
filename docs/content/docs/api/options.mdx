@@ -3,8 +3,10 @@ Each media query can be given a configuration object containing various options.
 <Versions legend="Framework">
 <Version name="React">
 
-```jsx
-const config = {
+```tsx
+import { type BlazeConfig, BlazeSlider } from 'blaze-slider/react';
+
+const config: BlazeConfig = {
   all: { slidesToShow: 3 },
   '(max-width: 500px)': { slidesToShow: 1 },
 };
@@ -18,11 +20,13 @@ export function Slider() {
 <Version name="Vue">
 
 ```vue
-<script setup>
-const config = {
-  all: { slidesToShow: 3 },
-  '(max-width: 500px)': { slidesToShow: 1 },
-};
+<script setup lang="ts">
+  import { type BlazeConfig, BlazeSlider } from 'blaze-slider/vue';
+
+  const config: BlazeConfig = {
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  };
 </script>
 
 <template>
@@ -36,8 +40,10 @@ const config = {
 <Version name="Svelte">
 
 ```svelte
-<script>
-  const config = {
+<script lang="ts">
+  import { type BlazeConfig, BlazeSlider } from 'blaze-slider/svelte';
+
+  const config: BlazeConfig = {
     all: { slidesToShow: 3 },
     '(max-width: 500px)': { slidesToShow: 1 },
   };
@@ -51,8 +57,10 @@ const config = {
 </Version>
 <Version name="Solid">
 
-```jsx
-const config = {
+```tsx
+import { type BlazeConfig, BlazeSlider } from 'blaze-slider/solid';
+
+const config: BlazeConfig = {
   all: { slidesToShow: 3 },
   '(max-width: 500px)': { slidesToShow: 1 },
 };
@@ -66,6 +74,8 @@ export function Slider() {
 <Version name="JavaScript">
 
 ```js
+import BlazeSlider from 'blaze-slider';
+
 const config = {
   all: { slidesToShow: 3 },
   '(max-width: 500px)': { slidesToShow: 1 },
@@ -83,8 +93,8 @@ new BlazeSlider(el, config);
 
 Number of slides visible in the slider at a time. The default is `1`.
 
-```js
-const config = {
+```ts
+const config: BlazeConfig = {
   all: {
     slidesToShow: 3,
   },
@@ -110,8 +120,8 @@ const config = {
 
 Number of slides to scroll at a time. Buttons, dots and autoplay move by this many, and a drag or scroll always stops at a multiple of it. The default is `1`.
 
-```js
-const config = {
+```ts
+const config: BlazeConfig = {
   all: {
     slidesToScroll: 3,
     slidesToShow: 3,
@@ -138,8 +148,8 @@ const config = {
 
 Gap between slides using any CSS [length unit](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units#lengths). The default is `'20px'`.
 
-```js
-const config = {
+```ts
+const config: BlazeConfig = {
   all: {
     slideGap: '10px',
     slidesToShow: 3,
@@ -168,8 +178,8 @@ Whether the slider loops infinitely. The default is `true`.
 
 Without it, navigation stops at the first and last slides:
 
-```js
-const config = {
+```ts
+const config: BlazeConfig = {
   all: {
     loop: false,
     slidesToShow: 3,
@@ -198,8 +208,8 @@ Whether the slider can be dragged, swiped, or scrolled sideways with a trackpad 
 
 This slider can't be dragged or scrolled, but the dots still change slides:
 
-```js
-const config = {
+```ts
+const config: BlazeConfig = {
   all: {
     draggable: false,
     slidesToShow: 3,
@@ -226,8 +236,8 @@ const config = {
 
 Whether the slider automatically advances slides. It stops for good once someone uses the slider, like with a drag, a scroll, a tap or a button. The default is `false`.
 
-```js
-const config = {
+```ts
+const config: BlazeConfig = {
   all: {
     enableAutoplay: true,
     autoplayInterval: 1500,
@@ -263,8 +273,8 @@ const config = {
 
 Time in milliseconds between automatic slide transitions. The default is `3000`.
 
-```js
-const config = {
+```ts
+const config: BlazeConfig = {
   all: {
     autoplayInterval: 1000,
     enableAutoplay: true,
@@ -300,8 +310,8 @@ const config = {
 
 Direction the slider moves during autoplay: `'to left'` or `'to right'`. The default is `'to left'`.
 
-```js
-const config = {
+```ts
+const config: BlazeConfig = {
   all: {
     autoplayDirection: 'to right',
     enableAutoplay: true,
@@ -337,8 +347,8 @@ const config = {
 
 Duration in milliseconds for the slide transition animation. It's for buttons, dots and autoplay. After a drag or scroll, it depends on the speed. The default is `300`.
 
-```js
-const config = {
+```ts
+const config: BlazeConfig = {
   all: {
     transitionDuration: 800,
     enableAutoplay: true,

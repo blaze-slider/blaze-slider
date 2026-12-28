@@ -2,22 +2,35 @@ import benchmark from '../../benchmark/results.json';
 
 ## Features
 
-- **High Performance:** initializes 9x faster than Slick and 3.5x faster than Swiper.
-- **Zero layout shifts:** slides and pagination are in place before any script runs, so nothing moves when the slider starts.
-- **Looping without cloning:** the loop works without copies, which rules out a whole class of bugs.
-- **Works in any framework or without it:** Use it in React, Vue, Svelte, Solid or with no framework in JavaScript
-- **Works with SSR** slides and pagination buttons are rendered in the HTML in all frameworks
-- **Everything built in:** momentum scrolling, pagination, autoplay - all with media query based responsive configuration
+- **High performance:** Optimized for minimal main thread blocking during page load. It initializes 9x faster than Slick and 3.5x faster than Swiper.
+- **Zero layout shifts:** slides and pagination are correctly placed even before any javascript runs using CSS variables generated from configuration
+- **Looping without cloning:** the loop works without creating copies, which rules out a whole class of bugs a lot of carouse library adds
+- **Works in any framework or without it:** First class support for React, Vue, Svelte, Solid and APIs to use directly in JavaScript with no build setup
+- **Full SSR support** slides and pagination buttons are rendered directly in the HTML with final styles even before client side javascript is executed
+- **Everything needed for great UX:** momentum scrolling/dragging, pagination, autoplay - all with media query based configuration
 - **Tiny:** about 4 KB gzipped all-in, zero dependencies
 
-<div className="h-2" />
+<div className="h-6" />
 
 ## Benchmark
 
-Blaze Slider initializes faster than any other carousel library with same setup - 9x faster than Slick and 3.5x faster than Swiper. [See Benchmark](https://github.com/blaze-slider/blaze-slider/tree/main/benchmark)
+Blaze Slider's initialization blocks the main thread for less time than any other carousel library with the same setup [See the benchmark](https://github.com/blaze-slider/blaze-slider/tree/main/benchmark)
 
 <div className="h-2" />
 
 <Benchmark
   results={benchmark.results[10].filter(({ library }) => library !== 'Keen')}
 />
+
+<div className="h-10" />
+
+## You might not need a carousel library
+
+If you only need a row of slides to swipe through, use [CSS scroll snap](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap). It works in every modern browser without any JavaScript.
+
+Use a library when you also need any of these features:
+
+- Infinite looping
+- Autoplay
+- Dragging with a mouse
+- Synced Pagination buttons

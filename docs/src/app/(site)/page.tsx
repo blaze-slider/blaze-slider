@@ -9,14 +9,14 @@ export default function HomePage() {
         <div className="text-foreground relative -ml-[0.07em] flex text-5xl font-medium tracking-[-0.04em]">
           <span
             aria-hidden
-            className="text-foreground/20 absolute right-full mr-1 hidden font-mono sm:block"
+            className="absolute right-full mr-1 hidden font-mono opacity-20 sm:block"
           >
             {`<`}
           </span>
           <h1>BlazeSlider</h1>
           <span
             aria-hidden
-            className="text-foreground/20 ml-1 hidden font-mono tracking-[-0.15em] sm:block"
+            className="ml-1 hidden font-mono opacity-20 [font-feature-settings:'calt'_0] sm:block"
           >
             {`/>`}
           </span>
@@ -30,6 +30,8 @@ export default function HomePage() {
       <div className="h-8" />
 
       <Hero />
+
+      <div className="h-6" />
 
       <Content />
     </>

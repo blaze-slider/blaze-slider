@@ -4,7 +4,7 @@ Blaze Slider has components for Vue 3.5 and newer. They're in the same package, 
 
 ```vue
 <script setup>
-import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
+  import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
 </script>
 
 <template>
@@ -100,11 +100,11 @@ Add, remove or reorder slides like any other list, and give each one a `key`. Th
 
 ```vue
 <script setup>
-import { ref, useTemplateRef } from 'vue';
-import { BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
+  import { ref, useTemplateRef } from 'vue';
+  import { BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
 
-const slider = useTemplateRef('slider');
-const page = ref(0);
+  const slider = useTemplateRef('slider');
+  const page = ref(0);
 </script>
 
 <template>
