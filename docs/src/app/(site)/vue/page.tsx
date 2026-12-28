@@ -158,23 +158,6 @@ export default function VuePage() {
           </tr>
         </tbody>
       </table>
-
-      <h2 id="scoped-styles">Scoped styles</h2>
-
-      <p>
-        The slider makes the pagination buttons, so scoped styles don't reach
-        them by themselves. Use <code>:deep()</code>:
-      </p>
-
-      <CodeBlock lang="css">{`
-.blaze-slider :deep(.blaze-pagination button) {
-  border-radius: 50%;
-}
-`}</CodeBlock>
-
-      <p>
-        The same goes for a class that you put on <code>BlazeTrack</code>.
-      </p>
     </DocsArticle>
   );
 }

@@ -156,26 +156,6 @@ export default function SveltePage() {
           </tr>
         </tbody>
       </table>
-
-      <h2 id="scoped-styles">Scoped styles</h2>
-
-      <p>
-        Styles in a Svelte component don't reach the elements that these
-        components render. Use <code>:global()</code>:
-      </p>
-
-      <CodeBlock lang="svelte">{`
-<style>
-  :global(.blaze-pagination button) {
-    border-radius: 50%;
-  }
-</style>
-`}</CodeBlock>
-
-      <p>
-        The same goes for a class that you put on one of them, like{' '}
-        <code>{'<BlazeTrack class="photos">'}</code>.
-      </p>
     </DocsArticle>
   );
 }
