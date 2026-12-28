@@ -1,13 +1,15 @@
 import { Callout } from '@/components/callout';
 import { CodeBlock, Version, Versions } from '@/components/code-block';
+import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { LayoutShiftDemo } from '@/components/layout-shift-demo';
 import { Link } from '@/components/link';
-import { Prose } from '@/components/prose';
 import { ExampleSlider } from '@/components/slider';
+
+export const generateMetadata = docsMetadata('javascript');
 
 export default function JavaScriptPage() {
   return (
-    <Prose>
+    <DocsArticle slug="javascript">
       <p>
         You don't need a framework. Write the markup, then start the slider on
         it.
@@ -438,6 +440,6 @@ https://unpkg.com/blaze-slider@1.0.0/dist/blaze-slider.min.js
         For production, consider self-hosting these files instead of loading
         them from unpkg.
       </Callout>
-    </Prose>
+    </DocsArticle>
   );
 }

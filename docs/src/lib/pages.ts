@@ -1,5 +1,5 @@
 export interface DocsPage {
-  /** The path after `/docs`, also the name of the file in `content/docs`. */
+  /** The path after `/docs`, also the folder of its `page.tsx`. */
   slug: string;
   title: string;
   description: string;
@@ -69,5 +69,5 @@ export const pages = groups.flatMap(({ pages }) => pages);
 export const pageUrl = ({ slug }: DocsPage) =>
   slug ? `/docs/${slug}` : '/docs';
 
-export const findPage = (segments: string[] = []) =>
-  pages.find(({ slug }) => slug === segments.join('/'));
+export const findPage = (slug: string) =>
+  pages.find((page) => page.slug === slug);

@@ -1,6 +1,5 @@
 import 'server-only';
 import {
-  Children,
   type ComponentProps,
   createElement,
   isValidElement,
@@ -8,9 +7,8 @@ import {
 } from 'react';
 import { Definition } from '@/components/definitions';
 import { CodeBlock, Version, Versions } from '@/components/code-block';
-import { HomeContent } from '@/content/home';
-import { getContent } from './content';
-import type { DocsPage } from './pages';
+import HomePage from '@/app/(site)/page';
+import { type DocsPage, pageUrl } from './pages';
 
 type Component = (props: object) => ReactNode;
 
@@ -18,9 +16,17 @@ type Component = (props: object) => ReactNode;
 function toMarkdown(node: ReactNode): string {
   if (Array.isArray(node)) return node.map(toMarkdown).join('');
   if (typeof node === 'string' || typeof node === 'number') return `${node}`;
-  if (!isValidElement<{ href?: string; children?: ReactNode }>(node)) return '';
+  if (
+    !isValidElement<{
+      href?: string;
+      'aria-hidden'?: boolean;
+      children?: ReactNode;
+    }>(node)
+  )
+    return '';
 
   const { type, props } = node;
+  if (props['aria-hidden']) return '';
   switch (type) {
     case CodeBlock: {
       const { lang = '', children } = props as ComponentProps<typeof CodeBlock>;
@@ -48,6 +54,8 @@ function toMarkdown(node: ReactNode): string {
   const text = toMarkdown(props.children);
   if (props.href) return `[${text}](${props.href})`;
   switch (type) {
+    case 'h1':
+      return `# ${text}`;
     case 'h2':
       return `\n\n## ${text}`;
     case 'h3':
@@ -76,27 +84,11 @@ function toMarkdown(node: ReactNode): string {
 }
 
 /** What Blaze Slider is, from the home page. */
-export const getOverview = () => `# Blaze Slider${toMarkdown(HomeContent())}`;
+export const getOverview = () => toMarkdown(createElement(HomePage));
 
-/** A page, for reading outside the site. */
+/** A page of the docs, for reading outside the site. */
 export async function getMarkdown(page: DocsPage) {
-  const content = toMarkdown(createElement(await getContent(page)));
-  return `# ${page.title}${content}\n`;
-}
-
-export interface Heading {
-  id: string;
-  title: string;
-}
-
-/** The sections of a page. */
-export async function getHeadings(page: DocsPage): Promise<Heading[]> {
-  const Content = (await getContent(page)) as Component;
-  const prose = Content({});
-  if (!isValidElement<{ children: ReactNode }>(prose)) return [];
-  return Children.toArray(prose.props.children).flatMap((node) =>
-    isValidElement<ComponentProps<'h2'>>(node) && node.type === 'h2'
-      ? { id: node.props.id!, title: toMarkdown(node.props.children) }
-      : []
-  );
+  const folder = pageUrl(page).slice(1);
+  const { default: Page } = await import(`@/app/(site)/${folder}/page.tsx`);
+  return `${toMarkdown(createElement(Page))}\n`;
 }

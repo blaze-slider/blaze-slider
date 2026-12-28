@@ -1,38 +1,38 @@
 import { CodeBlock } from '@/components/code-block';
 import { Definition, Definitions } from '@/components/definitions';
+import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Link } from '@/components/link';
-import { Prose } from '@/components/prose';
 import { ExampleSlider } from '@/components/slider';
 
-export default function VuePage() {
+export const generateMetadata = docsMetadata('svelte');
+
+export default function SveltePage() {
   return (
-    <Prose>
+    <DocsArticle slug="svelte">
       <p>
-        Import the components from <code>blaze-slider/vue</code> and put your
+        Import the components from <code>blaze-slider/svelte</code> and put your
         slides inside <code>BlazeTrack</code>.
       </p>
 
-      <CodeBlock lang="vue">{`
-<script setup>
-  import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
+      <CodeBlock lang="svelte">{`
+<script>
+  import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
 </script>
 
-<template>
-  <BlazeSlider
-    :config="{
-      all: { slidesToShow: 3 },
-      '(max-width: 500px)': { slidesToShow: 1 },
-    }"
-  >
-    <BlazeTrack>
-      <div>1</div>
-      <div>2</div>
-      <div>3</div>
-      <div>4</div>
-    </BlazeTrack>
-    <BlazePagination />
-  </BlazeSlider>
-</template>
+<BlazeSlider
+  config={{
+    all: { slidesToShow: 3 },
+    '(max-width: 500px)': { slidesToShow: 1 },
+  }}
+>
+  <BlazeTrack>
+    <div>1</div>
+    <div>2</div>
+    <div>3</div>
+    <div>4</div>
+  </BlazeTrack>
+  <BlazePagination />
+</BlazeSlider>
 `}</CodeBlock>
 
       <ExampleSlider
@@ -68,24 +68,24 @@ export default function VuePage() {
         </Definition>
       </Definitions>
 
-      <h2 id="props-and-events">Props and events</h2>
+      <h2 id="props">Props</h2>
 
       <p>
         <code>BlazeSlider</code> has these:
       </p>
 
       <Definitions>
-        <Definition name=":config" type="BlazeConfig">
+        <Definition name="config" type="BlazeConfig">
           The options, by media query. See{' '}
           <Link href="/docs#configuration">Configuration</Link>.
         </Definition>
         <Definition
-          name="@slide"
+          name="onSlide"
           type="(pageIndex, firstSlideIndex, lastSlideIndex) => void"
         >
-          Emitted after every slide change.
+          Called after every slide change.
         </Definition>
-        <Definition name="ref" type="BlazeSliderExposed">
+        <Definition name="bind:this" type="BlazeSlider">
           Has <code>next()</code>, <code>prev()</code> and{' '}
           <code>stopAutoplay()</code>, and the slider itself.
         </Definition>
@@ -95,8 +95,8 @@ export default function VuePage() {
 
       <p>
         The HTML from the server already looks like the slider that's about to
-        start, on every screen size. There's nothing to set up for it, in Nuxt
-        or anywhere else.
+        start, on every screen size. There's nothing to set up for it, in
+        SvelteKit or anywhere else.
       </p>
 
       <ul>
@@ -112,57 +112,45 @@ export default function VuePage() {
       </ul>
 
       <p>
-        For the pagination buttons, <code>BlazePagination</code> has to know how
-        many slides there are. It counts them by itself, except in two cases:
+        For the pagination buttons, the server has to know how many slides there
+        are. It renders what's in <code>BlazeSlider</code> twice, the first time
+        only to count them. That doesn't work when something in it uses{' '}
+        <code>await</code>. Then tell <code>BlazePagination</code> with{' '}
+        <code>slides</code>, or the pagination buttons show up when the slider
+        starts.
       </p>
 
-      <ul>
-        <li>
-          It comes before <code>BlazeTrack</code>.
-        </li>
-        <li>
-          All the slides are in a single component, like{' '}
-          <code>{'<BlazeTrack><Slides /></BlazeTrack>'}</code>.
-        </li>
-      </ul>
-
-      <p>
-        Then tell it with <code>slides</code>. Without it, the pagination
-        buttons show up when the slider starts.
-      </p>
-
-      <CodeBlock lang="vue-html">{`
+      <CodeBlock lang="svelte">{`
 <BlazeSlider>
-  <BlazePagination :slides="photos.length" />
   <BlazeTrack>
-    <img v-for="photo in photos" :key="photo.id" :src="photo.url" :alt="photo.alt" />
+    {#each photos as photo (photo.id)}
+      <img src={await getUrl(photo)} alt={photo.alt} />
+    {/each}
   </BlazeTrack>
+  <BlazePagination slides={photos.length} />
 </BlazeSlider>
 `}</CodeBlock>
 
       <h2 id="methods-and-events">Methods and events</h2>
 
-      <CodeBlock lang="vue">{`
-<script setup>
-  import { ref, useTemplateRef } from 'vue';
-  import { BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
+      <CodeBlock lang="svelte">{`
+<script>
+  import { BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
 
-  const slider = useTemplateRef('slider');
-  const page = ref(0);
+  let { children } = $props();
+  let slider;
+  let page = $state(0);
 </script>
 
-<template>
-  <BlazeSlider ref="slider" @slide="(newPage) => (page = newPage)">
-    <BlazeTrack><slot /></BlazeTrack>
-  </BlazeSlider>
-  <button @click="slider.next()">Next</button>
-  <p>Page {{ page + 1 }}</p>
-</template>
+<BlazeSlider bind:this={slider} onSlide={(newPage) => (page = newPage)}>
+  <BlazeTrack>{@render children()}</BlazeTrack>
+</BlazeSlider>
+<button onclick={() => slider.next()}>Next</button>
+<p>Page {page + 1}</p>
 `}</CodeBlock>
 
       <p>
-        The <code>ref</code> has these methods. In a script, call them on{' '}
-        <code>slider.value</code>.
+        <code>bind:this</code> gives you these methods:
       </p>
 
       <table>
@@ -195,15 +183,17 @@ export default function VuePage() {
             </td>
             <td>Stops the slider from moving by itself.</td>
           </tr>
+          <tr>
+            <td>
+              <code>getSlider()</code>
+            </td>
+            <td>Returns the slider itself.</td>
+          </tr>
         </tbody>
       </table>
 
       <p>
-        The slider itself is in <code>slider.value.slider</code>.
-      </p>
-
-      <p>
-        <code>@slide</code> is called with these, in this order:
+        <code>onSlide</code> is called with these, in this order:
       </p>
 
       <table>
@@ -238,19 +228,22 @@ export default function VuePage() {
       <h2 id="scoped-styles">Scoped styles</h2>
 
       <p>
-        The slider makes the pagination buttons, so scoped styles don't reach
-        them by themselves. Use <code>:deep()</code>:
+        Styles in a Svelte component don't reach the elements that these
+        components render. Use <code>:global()</code>:
       </p>
 
-      <CodeBlock lang="css">{`
-.blaze-slider :deep(.blaze-pagination button) {
-  border-radius: 50%;
-}
+      <CodeBlock lang="svelte">{`
+<style>
+  :global(.blaze-pagination button) {
+    border-radius: 50%;
+  }
+</style>
 `}</CodeBlock>
 
       <p>
-        The same goes for a class that you put on <code>BlazeTrack</code>.
+        The same goes for a class that you put on one of them, like{' '}
+        <code>{'<BlazeTrack class="photos">'}</code>.
       </p>
-    </Prose>
+    </DocsArticle>
   );
 }

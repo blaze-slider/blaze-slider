@@ -37,7 +37,7 @@
     },
     {
       // It's text, so it has quotes and apostrophes.
-      "files": ["docs/content/**"],
+      "files": ["docs/src/app/(site)/**"],
       "plugins": ["react"],
       "rules": { "react/no-unescaped-entities": "off" }
     },

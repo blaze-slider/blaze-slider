@@ -1,33 +1,32 @@
 import { CodeBlock } from '@/components/code-block';
 import { Definition, Definitions } from '@/components/definitions';
+import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Link } from '@/components/link';
-import { Prose } from '@/components/prose';
 import { ExampleSlider } from '@/components/slider';
 
-export default function SolidPage() {
+export const generateMetadata = docsMetadata('react');
+
+export default function ReactPage() {
   return (
-    <Prose>
+    <DocsArticle slug="react">
       <p>
-        Import the components from <code>blaze-slider/solid</code> and put your
+        Import the components from <code>blaze-slider/react</code> and put your
         slides inside <code>BlazeTrack</code>.
       </p>
 
       <CodeBlock lang="jsx">{`
-import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
+import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/react';
 
-export function Slider() {
+export function Example() {
   return (
-    <BlazeSlider
-      config={{
-        all: { slidesToShow: 3 },
-        '(max-width: 500px)': { slidesToShow: 1 },
-      }}
-    >
+    <BlazeSlider config={{ all: { slidesToShow: 3 } }}>
       <BlazeTrack>
         <div>1</div>
         <div>2</div>
         <div>3</div>
         <div>4</div>
+        <div>5</div>
+        <div>6</div>
       </BlazeTrack>
       <BlazePagination />
     </BlazeSlider>
@@ -35,16 +34,13 @@ export function Slider() {
 }
 `}</CodeBlock>
 
-      <ExampleSlider
-        config={{
-          all: { slidesToShow: 3 },
-          '(max-width: 500px)': { slidesToShow: 1 },
-        }}
-      >
+      <ExampleSlider config={{ all: { slidesToShow: 3 } }}>
         <div>1</div>
         <div>2</div>
         <div>3</div>
         <div>4</div>
+        <div>5</div>
+        <div>6</div>
       </ExampleSlider>
 
       <h2 id="components">Components</h2>
@@ -71,7 +67,8 @@ export function Slider() {
       <h2 id="props">Props</h2>
 
       <p>
-        <code>BlazeSlider</code> has these:
+        <code>BlazeSlider</code> takes these on top of the props of a{' '}
+        <code>{'<div>'}</code>:
       </p>
 
       <Definitions>
@@ -86,8 +83,8 @@ export function Slider() {
           Called after every slide change.
         </Definition>
         <Definition name="ref" type="Ref<Slider>">
-          The slider itself, for <Link href="#methods-and-events">methods</Link>{' '}
-          like <code>next()</code>.
+          The slider, to call <Link href="#methods-and-events">methods</Link>{' '}
+          on.
         </Definition>
       </Definitions>
 
@@ -95,7 +92,8 @@ export function Slider() {
 
       <p>
         The HTML from the server already looks like the slider that's about to
-        start, on every screen size. There's nothing to set up for it.
+        start, on every screen size. There's nothing to set up for it, in
+        Next.js or anywhere else.
       </p>
 
       <ul>
@@ -112,48 +110,66 @@ export function Slider() {
 
       <p>
         For the pagination buttons, <code>BlazePagination</code> has to know how
-        many slides there are. It counts them by itself, unless it comes before{' '}
-        <code>BlazeTrack</code>. Then tell it with <code>slides</code>. Without
-        it, the pagination buttons show up when the slider starts.
+        many slides there are. It counts them by itself, except in two cases:
+      </p>
+
+      <ul>
+        <li>
+          It comes before <code>BlazeTrack</code>.
+        </li>
+        <li>
+          All the slides are in a single client component, like{' '}
+          <code>{'<BlazeTrack><Slides /></BlazeTrack>'}</code>.
+        </li>
+      </ul>
+
+      <p>
+        Then tell it with <code>slides</code>. Without it, the pagination
+        buttons show up when the slider starts.
       </p>
 
       <CodeBlock lang="jsx">{`
 <BlazeSlider>
-  <BlazePagination slides={photos().length} />
+  <BlazePagination slides={photos.length} />
   <BlazeTrack>
-    <For each={photos()}>
-      {(photo) => <img src={photo.url} alt={photo.alt} />}
-    </For>
+    {photos.map((photo) => (
+      <img key={photo.id} src={photo.url} alt={photo.alt} />
+    ))}
   </BlazeTrack>
 </BlazeSlider>
 `}</CodeBlock>
 
       <h2 id="methods-and-events">Methods and events</h2>
 
-      <CodeBlock lang="jsx">{`
-import { createSignal } from 'solid-js';
-import { BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
+      <p>
+        The <code>ref</code> is the slider itself, and not its element. That one
+        is in <code>slider.current.el</code>.
+      </p>
 
-export function Gallery(props) {
-  let slider;
-  const [page, setPage] = createSignal(0);
+      <CodeBlock lang="jsx">{`
+'use client';
+
+import { useRef, useState } from 'react';
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/react';
+
+export function Example({ children }) {
+  const slider = useRef(null);
+  const [page, setPage] = useState(0);
+  const next = () => slider.current?.next();
 
   return (
     <>
       <BlazeSlider ref={slider} onSlide={(page) => setPage(page)}>
-        <BlazeTrack>{props.children}</BlazeTrack>
+        <BlazeTrack>{children}</BlazeTrack>
       </BlazeSlider>
-      <button onClick={() => slider.next()}>Next</button>
-      <p>Page {page() + 1}</p>
+      <button onClick={next}>Next</button>
+      <p>Page {page + 1}</p>
     </>
   );
 }
 `}</CodeBlock>
 
-      <p>
-        The slider is there from <code>onSettled</code> on. It has these
-        methods:
-      </p>
+      <p>The slider has these methods:</p>
 
       <table>
         <thead>
@@ -220,6 +236,17 @@ export function Gallery(props) {
           </tr>
         </tbody>
       </table>
-    </Prose>
+
+      <p>
+        In TypeScript, the type for the ref is the default export of{' '}
+        <code>blaze-slider</code>:
+      </p>
+
+      <CodeBlock lang="tsx">{`
+import type Slider from 'blaze-slider';
+
+const slider = useRef<Slider>(null);
+`}</CodeBlock>
+    </DocsArticle>
   );
 }

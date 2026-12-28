@@ -1,11 +1,13 @@
 import { CodeBlock, Version, Versions } from '@/components/code-block';
+import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Link } from '@/components/link';
-import { Prose } from '@/components/prose';
 import { ExampleSlider } from '@/components/slider';
+
+export const generateMetadata = docsMetadata('');
 
 export default function GetStarted() {
   return (
-    <Prose>
+    <DocsArticle slug="">
       <p>
         Blaze Slider works in React, Vue, Svelte, Solid, or{' '}
         <Link href="/docs/javascript">without a framework</Link>.
@@ -214,6 +216,6 @@ const config: BlazeConfig = {
   '(prefers-reduced-motion)': { enableAutoplay: false },
 };
 `}</CodeBlock>
-    </Prose>
+    </DocsArticle>
   );
 }

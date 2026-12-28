@@ -1,36 +1,40 @@
 import { CodeBlock } from '@/components/code-block';
 import { Definition, Definitions } from '@/components/definitions';
+import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Link } from '@/components/link';
-import { Prose } from '@/components/prose';
 import { ExampleSlider } from '@/components/slider';
 
-export default function SveltePage() {
+export const generateMetadata = docsMetadata('solid');
+
+export default function SolidPage() {
   return (
-    <Prose>
+    <DocsArticle slug="solid">
       <p>
-        Import the components from <code>blaze-slider/svelte</code> and put your
+        Import the components from <code>blaze-slider/solid</code> and put your
         slides inside <code>BlazeTrack</code>.
       </p>
 
-      <CodeBlock lang="svelte">{`
-<script>
-  import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
-</script>
+      <CodeBlock lang="jsx">{`
+import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
 
-<BlazeSlider
-  config={{
-    all: { slidesToShow: 3 },
-    '(max-width: 500px)': { slidesToShow: 1 },
-  }}
->
-  <BlazeTrack>
-    <div>1</div>
-    <div>2</div>
-    <div>3</div>
-    <div>4</div>
-  </BlazeTrack>
-  <BlazePagination />
-</BlazeSlider>
+export function Slider() {
+  return (
+    <BlazeSlider
+      config={{
+        all: { slidesToShow: 3 },
+        '(max-width: 500px)': { slidesToShow: 1 },
+      }}
+    >
+      <BlazeTrack>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </BlazeTrack>
+      <BlazePagination />
+    </BlazeSlider>
+  );
+}
 `}</CodeBlock>
 
       <ExampleSlider
@@ -83,9 +87,9 @@ export default function SveltePage() {
         >
           Called after every slide change.
         </Definition>
-        <Definition name="bind:this" type="BlazeSlider">
-          Has <code>next()</code>, <code>prev()</code> and{' '}
-          <code>stopAutoplay()</code>, and the slider itself.
+        <Definition name="ref" type="Ref<Slider>">
+          The slider itself, for <Link href="#methods-and-events">methods</Link>{' '}
+          like <code>next()</code>.
         </Definition>
       </Definitions>
 
@@ -93,8 +97,7 @@ export default function SveltePage() {
 
       <p>
         The HTML from the server already looks like the slider that's about to
-        start, on every screen size. There's nothing to set up for it, in
-        SvelteKit or anywhere else.
+        start, on every screen size. There's nothing to set up for it.
       </p>
 
       <ul>
@@ -110,45 +113,48 @@ export default function SveltePage() {
       </ul>
 
       <p>
-        For the pagination buttons, the server has to know how many slides there
-        are. It renders what's in <code>BlazeSlider</code> twice, the first time
-        only to count them. That doesn't work when something in it uses{' '}
-        <code>await</code>. Then tell <code>BlazePagination</code> with{' '}
-        <code>slides</code>, or the pagination buttons show up when the slider
-        starts.
+        For the pagination buttons, <code>BlazePagination</code> has to know how
+        many slides there are. It counts them by itself, unless it comes before{' '}
+        <code>BlazeTrack</code>. Then tell it with <code>slides</code>. Without
+        it, the pagination buttons show up when the slider starts.
       </p>
 
-      <CodeBlock lang="svelte">{`
+      <CodeBlock lang="jsx">{`
 <BlazeSlider>
+  <BlazePagination slides={photos().length} />
   <BlazeTrack>
-    {#each photos as photo (photo.id)}
-      <img src={await getUrl(photo)} alt={photo.alt} />
-    {/each}
+    <For each={photos()}>
+      {(photo) => <img src={photo.url} alt={photo.alt} />}
+    </For>
   </BlazeTrack>
-  <BlazePagination slides={photos.length} />
 </BlazeSlider>
 `}</CodeBlock>
 
       <h2 id="methods-and-events">Methods and events</h2>
 
-      <CodeBlock lang="svelte">{`
-<script>
-  import { BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
+      <CodeBlock lang="jsx">{`
+import { createSignal } from 'solid-js';
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
 
-  let { children } = $props();
+export function Gallery(props) {
   let slider;
-  let page = $state(0);
-</script>
+  const [page, setPage] = createSignal(0);
 
-<BlazeSlider bind:this={slider} onSlide={(newPage) => (page = newPage)}>
-  <BlazeTrack>{@render children()}</BlazeTrack>
-</BlazeSlider>
-<button onclick={() => slider.next()}>Next</button>
-<p>Page {page + 1}</p>
+  return (
+    <>
+      <BlazeSlider ref={slider} onSlide={(page) => setPage(page)}>
+        <BlazeTrack>{props.children}</BlazeTrack>
+      </BlazeSlider>
+      <button onClick={() => slider.next()}>Next</button>
+      <p>Page {page() + 1}</p>
+    </>
+  );
+}
 `}</CodeBlock>
 
       <p>
-        <code>bind:this</code> gives you these methods:
+        The slider is there from <code>onSettled</code> on. It has these
+        methods:
       </p>
 
       <table>
@@ -180,12 +186,6 @@ export default function SveltePage() {
               <code>stopAutoplay()</code>
             </td>
             <td>Stops the slider from moving by itself.</td>
-          </tr>
-          <tr>
-            <td>
-              <code>getSlider()</code>
-            </td>
-            <td>Returns the slider itself.</td>
           </tr>
         </tbody>
       </table>
@@ -222,26 +222,6 @@ export default function SveltePage() {
           </tr>
         </tbody>
       </table>
-
-      <h2 id="scoped-styles">Scoped styles</h2>
-
-      <p>
-        Styles in a Svelte component don't reach the elements that these
-        components render. Use <code>:global()</code>:
-      </p>
-
-      <CodeBlock lang="svelte">{`
-<style>
-  :global(.blaze-pagination button) {
-    border-radius: 50%;
-  }
-</style>
-`}</CodeBlock>
-
-      <p>
-        The same goes for a class that you put on one of them, like{' '}
-        <code>{'<BlazeTrack class="photos">'}</code>.
-      </p>
-    </Prose>
+    </DocsArticle>
   );
 }

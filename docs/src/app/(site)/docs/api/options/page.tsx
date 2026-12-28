@@ -1,11 +1,13 @@
 import { CodeBlock, Version, Versions } from '@/components/code-block';
+import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Link } from '@/components/link';
-import { Prose } from '@/components/prose';
 import { ExampleSlider } from '@/components/slider';
+
+export const generateMetadata = docsMetadata('api/options');
 
 export default function Options() {
   return (
-    <Prose>
+    <DocsArticle slug="api/options">
       <p>
         The <code>config</code> is one object, and it's shape is same in every
         framework. Its keys are media queries, and you can customize the options
@@ -379,6 +381,6 @@ const config: BlazeConfig = {
         <div>5</div>
         <div>6</div>
       </ExampleSlider>
-    </Prose>
+    </DocsArticle>
   );
 }

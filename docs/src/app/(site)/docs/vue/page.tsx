@@ -1,44 +1,52 @@
 import { CodeBlock } from '@/components/code-block';
 import { Definition, Definitions } from '@/components/definitions';
+import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Link } from '@/components/link';
-import { Prose } from '@/components/prose';
 import { ExampleSlider } from '@/components/slider';
 
-export default function ReactPage() {
+export const generateMetadata = docsMetadata('vue');
+
+export default function VuePage() {
   return (
-    <Prose>
+    <DocsArticle slug="vue">
       <p>
-        Import the components from <code>blaze-slider/react</code> and put your
+        Import the components from <code>blaze-slider/vue</code> and put your
         slides inside <code>BlazeTrack</code>.
       </p>
 
-      <CodeBlock lang="jsx">{`
-import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/react';
+      <CodeBlock lang="vue">{`
+<script setup>
+  import { BlazePagination, BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
+</script>
 
-export function Example() {
-  return (
-    <BlazeSlider config={{ all: { slidesToShow: 3 } }}>
-      <BlazeTrack>
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-        <div>5</div>
-        <div>6</div>
-      </BlazeTrack>
-      <BlazePagination />
-    </BlazeSlider>
-  );
-}
+<template>
+  <BlazeSlider
+    :config="{
+      all: { slidesToShow: 3 },
+      '(max-width: 500px)': { slidesToShow: 1 },
+    }"
+  >
+    <BlazeTrack>
+      <div>1</div>
+      <div>2</div>
+      <div>3</div>
+      <div>4</div>
+    </BlazeTrack>
+    <BlazePagination />
+  </BlazeSlider>
+</template>
 `}</CodeBlock>
 
-      <ExampleSlider config={{ all: { slidesToShow: 3 } }}>
+      <ExampleSlider
+        config={{
+          all: { slidesToShow: 3 },
+          '(max-width: 500px)': { slidesToShow: 1 },
+        }}
+      >
         <div>1</div>
         <div>2</div>
         <div>3</div>
         <div>4</div>
-        <div>5</div>
-        <div>6</div>
       </ExampleSlider>
 
       <h2 id="components">Components</h2>
@@ -62,27 +70,26 @@ export function Example() {
         </Definition>
       </Definitions>
 
-      <h2 id="props">Props</h2>
+      <h2 id="props-and-events">Props and events</h2>
 
       <p>
-        <code>BlazeSlider</code> takes these on top of the props of a{' '}
-        <code>{'<div>'}</code>:
+        <code>BlazeSlider</code> has these:
       </p>
 
       <Definitions>
-        <Definition name="config" type="BlazeConfig">
+        <Definition name=":config" type="BlazeConfig">
           The options, by media query. See{' '}
           <Link href="/docs#configuration">Configuration</Link>.
         </Definition>
         <Definition
-          name="onSlide"
+          name="@slide"
           type="(pageIndex, firstSlideIndex, lastSlideIndex) => void"
         >
-          Called after every slide change.
+          Emitted after every slide change.
         </Definition>
-        <Definition name="ref" type="Ref<Slider>">
-          The slider, to call <Link href="#methods-and-events">methods</Link>{' '}
-          on.
+        <Definition name="ref" type="BlazeSliderExposed">
+          Has <code>next()</code>, <code>prev()</code> and{' '}
+          <code>stopAutoplay()</code>, and the slider itself.
         </Definition>
       </Definitions>
 
@@ -90,8 +97,8 @@ export function Example() {
 
       <p>
         The HTML from the server already looks like the slider that's about to
-        start, on every screen size. There's nothing to set up for it, in
-        Next.js or anywhere else.
+        start, on every screen size. There's nothing to set up for it, in Nuxt
+        or anywhere else.
       </p>
 
       <ul>
@@ -116,7 +123,7 @@ export function Example() {
           It comes before <code>BlazeTrack</code>.
         </li>
         <li>
-          All the slides are in a single client component, like{' '}
+          All the slides are in a single component, like{' '}
           <code>{'<BlazeTrack><Slides /></BlazeTrack>'}</code>.
         </li>
       </ul>
@@ -126,48 +133,39 @@ export function Example() {
         buttons show up when the slider starts.
       </p>
 
-      <CodeBlock lang="jsx">{`
+      <CodeBlock lang="vue-html">{`
 <BlazeSlider>
-  <BlazePagination slides={photos.length} />
+  <BlazePagination :slides="photos.length" />
   <BlazeTrack>
-    {photos.map((photo) => (
-      <img key={photo.id} src={photo.url} alt={photo.alt} />
-    ))}
+    <img v-for="photo in photos" :key="photo.id" :src="photo.url" :alt="photo.alt" />
   </BlazeTrack>
 </BlazeSlider>
 `}</CodeBlock>
 
       <h2 id="methods-and-events">Methods and events</h2>
 
-      <p>
-        The <code>ref</code> is the slider itself, and not its element. That one
-        is in <code>slider.current.el</code>.
-      </p>
+      <CodeBlock lang="vue">{`
+<script setup>
+  import { ref, useTemplateRef } from 'vue';
+  import { BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
 
-      <CodeBlock lang="jsx">{`
-'use client';
+  const slider = useTemplateRef('slider');
+  const page = ref(0);
+</script>
 
-import { useRef, useState } from 'react';
-import { BlazeSlider, BlazeTrack } from 'blaze-slider/react';
-
-export function Example({ children }) {
-  const slider = useRef(null);
-  const [page, setPage] = useState(0);
-  const next = () => slider.current?.next();
-
-  return (
-    <>
-      <BlazeSlider ref={slider} onSlide={(page) => setPage(page)}>
-        <BlazeTrack>{children}</BlazeTrack>
-      </BlazeSlider>
-      <button onClick={next}>Next</button>
-      <p>Page {page + 1}</p>
-    </>
-  );
-}
+<template>
+  <BlazeSlider ref="slider" @slide="(newPage) => (page = newPage)">
+    <BlazeTrack><slot /></BlazeTrack>
+  </BlazeSlider>
+  <button @click="slider.next()">Next</button>
+  <p>Page {{ page + 1 }}</p>
+</template>
 `}</CodeBlock>
 
-      <p>The slider has these methods:</p>
+      <p>
+        The <code>ref</code> has these methods. In a script, call them on{' '}
+        <code>slider.value</code>.
+      </p>
 
       <table>
         <thead>
@@ -203,7 +201,11 @@ export function Example({ children }) {
       </table>
 
       <p>
-        <code>onSlide</code> is called with these, in this order:
+        The slider itself is in <code>slider.value.slider</code>.
+      </p>
+
+      <p>
+        <code>@slide</code> is called with these, in this order:
       </p>
 
       <table>
@@ -235,16 +237,22 @@ export function Example({ children }) {
         </tbody>
       </table>
 
+      <h2 id="scoped-styles">Scoped styles</h2>
+
       <p>
-        In TypeScript, the type for the ref is the default export of{' '}
-        <code>blaze-slider</code>:
+        The slider makes the pagination buttons, so scoped styles don't reach
+        them by themselves. Use <code>:deep()</code>:
       </p>
 
-      <CodeBlock lang="tsx">{`
-import type Slider from 'blaze-slider';
-
-const slider = useRef<Slider>(null);
+      <CodeBlock lang="css">{`
+.blaze-slider :deep(.blaze-pagination button) {
+  border-radius: 50%;
+}
 `}</CodeBlock>
-    </Prose>
+
+      <p>
+        The same goes for a class that you put on <code>BlazeTrack</code>.
+      </p>
+    </DocsArticle>
   );
 }
