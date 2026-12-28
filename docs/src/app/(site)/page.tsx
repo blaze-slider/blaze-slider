@@ -4,18 +4,18 @@ import Content from '@/content/home.mdx';
 export default function HomePage() {
   return (
     <>
-      <div className="pt-14 min-[1120px]:pt-28">
-        <div className="text-foreground relative flex text-5xl font-medium tracking-[-0.04em] sm:-ml-[0.07em]">
+      <div className="pt-28">
+        <div className="text-foreground relative -ml-[0.07em] flex text-5xl font-medium tracking-[-0.04em]">
           <span
             aria-hidden
-            className="text-foreground/20 absolute right-full font-mono sm:mr-1"
+            className="text-foreground/20 absolute right-full mr-1 font-mono"
           >
             {`<`}
           </span>
           <h1>BlazeSlider</h1>
           <span
             aria-hidden
-            className="text-foreground/20 font-mono tracking-[-0.15em] sm:ml-1"
+            className="text-foreground/20 ml-1 font-mono tracking-[-0.15em]"
           >
             {`/>`}
           </span>

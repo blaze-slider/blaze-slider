@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 import { navLinkStyle, repo } from '@/lib/links';
 import { groups, pageUrl } from '@/lib/pages';
 
@@ -118,7 +118,7 @@ export function Sidebar() {
         >
           {/* Below the button, also when it scrolls. */}
           <div className="h-full overflow-y-auto overscroll-contain">
-            <div className="mx-auto max-w-[623px] px-6 pt-13 pb-6">
+            <div className="mx-auto max-w-[623px] px-6 pt-28 pb-6">
               <Links onNavigate={() => setOpen(false)} />
             </div>
           </div>
