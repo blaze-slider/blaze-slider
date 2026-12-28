@@ -5,6 +5,7 @@
   "packageManager": "pnpm@10.19.0",
   "scripts": {
     "benchmark": "pnpm --filter blaze-slider build && pnpm --filter benchmark bench",
+    "dev:benchmark": "pnpm --filter blaze-slider build && pnpm --filter benchmark dev",
     "build:website": "pnpm --filter website-new... build",
     "dev:website": "pnpm --filter blaze-slider build && pnpm --filter website-new dev",
     "example:react": "pnpm --filter blaze-slider build && pnpm --filter react-example dev",
