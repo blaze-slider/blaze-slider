@@ -33,7 +33,7 @@ export function App() {
         </BlazeTrack>
         <div className="controls">
           <BlazePrev>Previous</BlazePrev>
-          <BlazePagination />
+          <BlazePagination slides={slides.length} />
           <BlazeNext>Next</BlazeNext>
         </div>
       </BlazeSlider>

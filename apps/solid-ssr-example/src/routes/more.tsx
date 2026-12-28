@@ -54,7 +54,7 @@ export default function More() {
               </BlazeTrack>
               <div class="controls">
                 <BlazePrev>Previous</BlazePrev>
-                <BlazePagination />
+                <BlazePagination slides={6} />
                 <BlazeNext>Next</BlazeNext>
               </div>
             </BlazeSlider>
@@ -68,7 +68,7 @@ export default function More() {
           <For each={photos()}>{(photo) => <div>{photo}</div>}</For>
         </BlazeTrack>
         <div class="controls">
-          <BlazePagination />
+          <BlazePagination slides={photos().length} />
         </div>
       </BlazeSlider>
 

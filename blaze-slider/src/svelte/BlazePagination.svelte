@@ -15,6 +15,7 @@ anywhere inside `BlazeSlider`.
   onAddedLater(context)
   // Only for the first render. After that the slider makes the buttons, and
   // because they came in as HTML, Svelte doesn't mind.
+  // Without types it can be missing, and then the slider counts them.
   const html = untrack(() =>
     paginationHtml(context.id, slides ?? context.count, context.config)
   )

@@ -38,7 +38,7 @@ const { data: photos } = await useFetch('/api/photos')
         </BlazeTrack>
         <div class="controls">
           <BlazePrev>Previous</BlazePrev>
-          <BlazePagination />
+          <BlazePagination :slides="6" />
           <BlazeNext>Next</BlazeNext>
         </div>
       </BlazeSlider>
@@ -49,7 +49,9 @@ const { data: photos } = await useFetch('/api/photos')
       <BlazeTrack>
         <PhotoSlide v-for="photo in photos" :key="photo" :name="photo" />
       </BlazeTrack>
-      <div class="controls"><BlazePagination /></div>
+      <div class="controls">
+        <BlazePagination :slides="photos?.length ?? 0" />
+      </div>
     </BlazeSlider>
 
     <h2>Dots first, slides in one component</h2>

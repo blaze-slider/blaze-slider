@@ -80,11 +80,8 @@ export interface BlazePaginationProps extends Omit<
   JSX.HTMLAttributes<HTMLDivElement>,
   'children'
 > {
-  /**
-   * How many slides there are. Only needed to have the buttons in the HTML from
-   * the server when this comes before `BlazeTrack`.
-   */
-  slides?: number
+  /** How many slides there are. The server makes the buttons from it. */
+  slides: number
 }
 
 /**
@@ -95,6 +92,7 @@ export function BlazePagination(props: BlazePaginationProps): JSX.Element {
   const context = useSliderContext('BlazePagination')
   useAddedLater('BlazePagination')
   // Only for the first render. After that the slider makes the buttons.
+  // Without types it can be missing, and then the count of the track is used.
   let firstHtml: string | undefined
   return element(
     'div',
