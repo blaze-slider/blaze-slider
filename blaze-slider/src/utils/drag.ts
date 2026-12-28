@@ -13,9 +13,9 @@ import { onSlideEnd } from './scroll.ts'
 const reach = 325
 
 /**
- * Dragging that keeps its speed when you let go, and then slows down to stop
- * at a page. That is a spring without a bounce, which is the same as friction
- * when the page is just as far as the flick goes.
+ * Dragging and scrolling that keep their speed when you let go, and then slow
+ * down to stop at a page. That is a spring without a bounce, which is the same
+ * as friction when the page is just as far as the flick goes.
  */
 export function dragSupport(slider: BlazeSlider) {
   const { track, states, listeners } = slider
@@ -25,6 +25,8 @@ export function dragSupport(slider: BlazeSlider) {
 
   /** px between the track and where the current page is at rest */
   let distance = 0
+  /** what `distance` was when it was grabbed */
+  let grabbed = 0
   /** px per ms */
   let velocity = 0
   let stiffness = 0
@@ -40,15 +42,28 @@ export function dragSupport(slider: BlazeSlider) {
   /** the page it was on before it started moving */
   let oldStateIndex = 0
 
+  /** the track is following the wheel */
+  let wheeling = false
+  /** after a flick, while its events still come in */
+  let flicked = false
+  /** the last event looked like the start or the end of a flick */
+  let wasChanged = false
+  /** px per ms, without the noise between events */
+  let wheelSpeed = 0
+  /** the fastest it was while wheeling, or the slowest since a flick */
+  let wheelLimit = 0
+  let wheelTime = 0
+  let wheelTimer: any
+
   /** The page that is closest when the track is this many px from rest */
   function findPage(px: number) {
-    const direction = px < 0 ? 'next' : 'prev'
+    const direction: 'next' | 'prev' = px < 0 ? 'next' : 'prev'
     let slides = Math.abs(px) / slideSize
     let index = slider.stateIndex
     for (let pages = 0; ; pages++) {
       const { moveSlides, stateIndex } = states[index][direction]
       if (!moveSlides || slides <= moveSlides / 2) {
-        return { index, direction, pages } as const
+        return { index, direction, pages }
       }
       slides -= moveSlides
       index = stateIndex
@@ -116,17 +131,23 @@ export function dragSupport(slider: BlazeSlider) {
     return true
   }
 
-  function release({ type, timeStamp }: Event) {
-    if (pointer === undefined) return
-    pointer = undefined
-    slider.isDragging = slider.isTransitioning = false
+  /** Stops the track where it is, to move it by hand */
+  function grab() {
+    slideSize =
+      slider.shown[1].getBoundingClientRect().left -
+      slider.shown[0].getBoundingClientRect().left
+    if (!slideSize) return false
+    if (!frame) oldStateIndex = slider.stateIndex
+    cancelAnimationFrame(frame)
+    frame = velocity = 0
+    grabbed = distance
+    // until it's released, buttons and autoplay do nothing
+    return (slider.isTransitioning = true)
+  }
 
-    trail = trail.filter(([time]) => timeStamp - time < 100)
-    velocity =
-      type === 'pointerup' && trail.length > 1
-        ? (trail[trail.length - 1][1] - trail[0][1]) /
-          (timeStamp - trail[0][0] || 1)
-        : 0
+  function release(speed: number) {
+    slider.isTransitioning = false
+    velocity = speed
     settle()
 
     let end = distance + velocity * reach
@@ -135,14 +156,108 @@ export function dragSupport(slider: BlazeSlider) {
       const limit = Math.ceil(Math.abs(distance) / slideSize) * slideSize
       end = Math.max(-limit, Math.min(limit, end))
     }
-    const closest = findPage(end)
-    const { direction } = closest
-    let { pages } = closest
-    // even a small flick goes to another page
-    if (!pages && Math.abs(velocity) > 0.2 && velocity * distance > 0) pages = 1
+    let { direction, pages } = findPage(end)
+    // even a small flick goes to another page, unless it only undoes the drag
+    if (
+      !pages &&
+      Math.abs(velocity) > 0.2 &&
+      velocity * (distance - grabbed) > 0
+    ) {
+      direction = velocity < 0 ? 'next' : 'prev'
+      pages = 1
+    }
     // one by one, because a flick can go all the way around
     while (pages-- && states[slider.stateIndex][direction].moveSlides) {
       slider[direction]()
+    }
+  }
+
+  function drop({ type, timeStamp }: Event) {
+    if (pointer === undefined) return
+    pointer = undefined
+    slider.isDragging = false
+    trail = trail.filter(([time]) => timeStamp - time < 100)
+    release(
+      type === 'pointerup' && trail.length > 1
+        ? (trail[trail.length - 1][1] - trail[0][1]) /
+            (timeStamp - trail[0][0] || 1)
+        : 0
+    )
+  }
+
+  function onWheel(event: any) {
+    // the mode has to be first. otherwise Firefox turns lines into pixels, and
+    // says that they always were
+    const { deltaMode, deltaX, deltaY, timeStamp } = event
+    // some browsers leave it to the page to turn it sideways with shift
+    const moved = -(deltaX || (event.shiftKey && deltaY))
+    // the page scrolls instead
+    if (!moved || (deltaX && Math.abs(deltaX) <= Math.abs(deltaY))) return
+    // or the browser goes back to the last page
+    event.preventDefault()
+    if (slider.config.enableAutoplay) slider.stopAutoplay()
+
+    // the wheel of a mouse has steps, and a trackpad doesn't. only a mouse
+    // counts in lines or pages. in pixels, a step is 120
+    const steps = (event.wheelDeltaX || event.wheelDeltaY) / 120
+    if (deltaMode || (!wheelTimer && steps && steps % 1 === 0)) {
+      if (slider.isTransitioning) return
+      // a fast wheel waits until it's most of the way there
+      if (frame ? Math.abs(distance) < slideSize / 2 : grab()) {
+        slider.isTransitioning = false
+        settle()
+        slider[moved < 0 ? 'next' : 'prev']()
+      }
+      return
+    }
+
+    clearTimeout(wheelTimer)
+    wheelTimer = setTimeout(() => {
+      // fingers slow down to stop. if they didn't, it's a flick from a system
+      // that sends nothing after it
+      if (wheeling && !signal.aborted) release(wheelSpeed)
+      wheeling = flicked = wasChanged = false
+      wheelTimer = wheelLimit = 0
+    }, 150)
+
+    if (moved * wheelSpeed < 0) {
+      flicked = false
+      wheelSpeed = wheelLimit = 0
+    }
+    // the time between events isn't even, so it's an average of the last 50ms
+    const elapsed = timeStamp - wheelTime || 1
+    const share = Math.exp(-elapsed / 50)
+    wheelSpeed = wheelSpeed * share + (moved / elapsed) * (1 - share)
+    wheelTime = timeStamp
+    const speed = Math.abs(wheelSpeed)
+
+    // after a flick the system keeps sending events, slower and slower. the
+    // spring does that already, so wait until it's faster: that's the next one.
+    // before that, slower means that the fingers are off the trackpad
+    wheelLimit = Math[flicked ? 'min' : 'max'](wheelLimit, speed)
+    const changed = flicked
+      ? speed > wheelLimit * 2 + 0.1
+      : wheelLimit > 0.3 && speed < wheelLimit * 0.75
+    // twice, because one event can be late
+    const sure = changed && wasChanged
+    wasChanged = changed && !sure
+    if (flicked && !sure) return
+    const letGo = !flicked && sure
+    flicked = false
+
+    if (!wheeling && (slider.isTransitioning || !grab())) return
+    wheeling = true
+    distance += moved
+    // fingers on a trackpad move it much further than a drag
+    if (slidesToShow === 1) {
+      distance = Math.max(-slideSize, Math.min(slideSize, distance))
+    }
+    render()
+    if (letGo) {
+      wheeling = false
+      flicked = true
+      wheelLimit = speed
+      release(wheelSpeed)
     }
   }
 
@@ -151,24 +266,16 @@ export function dragSupport(slider: BlazeSlider) {
 
   on('pointerdown', (event: PointerEvent) => {
     if (event.button || !event.isPrimary || slider.isTransitioning) return
-    slideSize =
-      slider.shown[1].getBoundingClientRect().left -
-      slider.shown[0].getBoundingClientRect().left
-    if (!slideSize) return
 
     // not on the track, because then links in it don't get clicks
     const target = event.target as Element
     target.setPointerCapture(event.pointerId)
     // a tap on a slider that moves is to stop it
     ignoreClick = Math.abs(velocity) > 0.1
-    if (!frame) oldStateIndex = slider.stateIndex
-    cancelAnimationFrame(frame)
-    frame = velocity = 0
+    if (!grab()) return
     pointer = event.pointerId
     startX = event.clientX
     trail = [[event.timeStamp, startX]]
-    // until it's released, buttons and autoplay do nothing
-    slider.isTransitioning = true
   })
 
   on('pointermove', ({ pointerId, clientX, timeStamp }: PointerEvent) => {
@@ -179,10 +286,12 @@ export function dragSupport(slider: BlazeSlider) {
     render()
   })
 
-  on('pointerup', release)
+  on('pointerup', drop)
   // the browser scrolls the page instead
-  on('pointercancel', release)
-  on('contextmenu', release)
+  on('pointercancel', drop)
+  on('contextmenu', drop)
+  // not on the track, because that moves away from the cursor
+  track.parentElement!.addEventListener('wheel', onWheel, { signal })
   // links and images in the slides can be dragged too
   on('dragstart', (event: Event) => event.preventDefault())
   on(

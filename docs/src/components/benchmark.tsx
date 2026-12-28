@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 interface Result {
   library: string;
   /** Time to initialize, in milliseconds. */
@@ -8,22 +6,12 @@ interface Result {
 
 /**
  * Libraries by how long they take to start, and how much slower they are than
- * the first one. The children say what was measured.
+ * the first one.
  */
-export function Benchmark({
-  results,
-  children,
-}: {
-  results: Result[];
-  children: ReactNode;
-}) {
+export function Benchmark({ results }: { results: Result[] }) {
   const longest = Math.max(...results.map(({ ms }) => ms));
   return (
     <table className="w-full text-[13px] leading-5 tabular-nums">
-      {/* Starts where the bars do, after the names. */}
-      <caption className="caption-bottom pt-6 pl-14 text-left text-sm [&>p]:my-0 [&>p]:max-w-none [&>p]:text-balance">
-        {children}
-      </caption>
       <thead className="sr-only">
         <tr>
           <th scope="col">Library</th>
@@ -47,7 +35,7 @@ export function Benchmark({
                 <div
                   // Leaves room for the time after the longest bar.
                   style={{ width: `calc((100% - 4.5rem) * ${ms / longest})` }}
-                  className="bg-subtle-foreground group-first:bg-foreground text-background flex h-7 shrink-0 items-center justify-end rounded-md font-medium"
+                  className="bg-foreground/10 group-first:bg-foreground flex h-7 shrink-0 items-center justify-end rounded-md font-medium"
                 >
                   {index > 0 && (
                     <span className="px-1.5 max-[359px]:px-0.5 max-[359px]:text-[11px] sm:px-2">

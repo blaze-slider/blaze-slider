@@ -15,12 +15,8 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       {
         slug: '',
         title: 'Get started',
-        description: 'Install Blaze Slider and make your first slider',
-      },
-      {
-        slug: 'tutorial/config',
-        title: 'Configuration',
-        description: 'How to configure Blaze Slider',
+        description:
+          'Install Blaze Slider, make your first slider, and configure it',
       },
       {
         slug: 'api/options',
@@ -56,7 +52,8 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       {
         slug: 'javascript',
         title: 'JavaScript',
-        description: 'Use Blaze Slider without a framework, from npm or a CDN',
+        description:
+          'Use Blaze Slider without a framework, from npm or with a script tag',
       },
     ],
   },

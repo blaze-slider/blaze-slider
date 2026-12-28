@@ -43,8 +43,8 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   return (
     <>
       {page.contents && <Contents headings={await getHeadings(page)} />}
-      <article className="pt-14 min-[1120px]:pt-28">
-        <h1 className="text-foreground text-xl leading-6 font-medium tracking-[-0.01em]">
+      <article className="pt-28">
+        <h1 className="text-foreground text-2xl font-medium tracking-[-0.02em]">
           {page.title}
         </h1>
         <Content />

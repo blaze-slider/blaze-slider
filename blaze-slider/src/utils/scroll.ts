@@ -1,12 +1,18 @@
 import type { BlazeSlider } from '../slider.ts'
 import {
-  noLoopScroll,
   wrapPrev,
   wrapNext,
   updateTransform,
   disableTransition,
   enableTransition,
 } from './methods.ts'
+
+// when loop is disabled, we must update the offset
+function noLoopScroll(slider: BlazeSlider) {
+  slider.offset = -1 * slider.states[slider.stateIndex].page[0]
+  updateTransform(slider)
+  onSlideEnd(slider)
+}
 
 export function scrollPrev(slider: BlazeSlider, slideCount: number) {
   const { signal } = slider.listeners

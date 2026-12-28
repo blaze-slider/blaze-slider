@@ -17,29 +17,17 @@ pnpm add blaze-slider
 ```
 
 </Version>
-<Version name="Yarn">
+<Version name="yarn">
 
 ```bash
 yarn add blaze-slider
 ```
 
 </Version>
-<Version name="Bun">
+<Version name="bun">
 
 ```bash
 bun add blaze-slider
-```
-
-</Version>
-
-<Version name="CDN">
-
-```html
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/blaze-slider@latest/dist/blaze.css"
-/>
-<script src="https://unpkg.com/blaze-slider@latest/dist/blaze-slider.min.js"></script>
 ```
 
 </Version>
@@ -192,3 +180,22 @@ new BlazeSlider(document.querySelector('.blaze-slider'), {
   <div>3</div>
   <div>4</div>
 </ExampleSlider>
+
+## Configuration
+
+The `config` is one object, and it's the same in every framework. Its keys are media queries, and each value has the [options](/docs/api/options) for that query.
+
+- **`all` is for every screen.** It goes first, with the options that you always want.
+- **Other keys are media queries,** the same as in CSS. They only need the options that are different.
+- **The last one that matches wins.** With `max-width`, put larger screens first. With `min-width`, put smaller screens first.
+- **Everything is optional.** An option that you leave out has its [default](/docs/api/options).
+
+It doesn't have to be about width. Any [media query](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries) works:
+
+```js
+const config = {
+  all: { slidesToShow: 3, enableAutoplay: true },
+  '(orientation: portrait)': { slidesToShow: 1 },
+  '(prefers-reduced-motion)': { enableAutoplay: false },
+};
+```

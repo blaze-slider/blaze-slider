@@ -1,13 +1,11 @@
 import './global.css';
-import { siteUrl } from '@/lib/links';
+import { description, siteUrl } from '@/lib/links';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 
 const title = 'Blaze Slider';
-const description =
-  'A high-performance, lightweight carousel library built for speed with zero layout shifts and minimal bundle size. 9x faster than Slick, under 4 KB gzipped.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

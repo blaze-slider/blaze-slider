@@ -47,6 +47,46 @@ function drag(distance: number, time: number, wait = 0) {
   point('pointerup', distance)
 }
 
+function wheel(init: WheelEventInit, wheelDelta?: number) {
+  const event = new WheelEvent('wheel', {
+    bubbles: true,
+    cancelable: true,
+    ...init,
+  })
+  Object.defineProperty(event, 'timeStamp', { value: performance.now() })
+  // jsdom doesn't have it
+  if (wheelDelta) {
+    const axis = init.deltaX ? 'wheelDeltaX' : 'wheelDeltaY'
+    Object.defineProperty(event, axis, { value: wheelDelta })
+  }
+  slider.slides[0].dispatchEvent(event)
+  return event
+}
+
+/** two fingers on a trackpad. `speed` is in px per ms */
+function swipe(speed: number, time: number) {
+  for (let passed = 0; passed < time; passed += 10) {
+    wheel({ deltaX: speed * 10 })
+    vi.advanceTimersByTime(10)
+  }
+}
+
+/** the fingers slow down, and stay on the trackpad */
+function stop() {
+  for (const px of [1, 0.5, 0.2, 0.1, 0.1, 0.1]) {
+    wheel({ deltaX: px })
+    vi.advanceTimersByTime(20)
+  }
+}
+
+/** what the system still sends after the fingers are gone */
+function inertia(speed: number) {
+  for (let px = speed * 10; Math.abs(px) > 0.5; px *= Math.exp(-10 / 325)) {
+    wheel({ deltaX: px })
+    vi.advanceTimersByTime(10)
+  }
+}
+
 function activeDots() {
   return slider.paginationButtons!.flatMap((button, index) =>
     button.className === 'active' ? [index] : []
@@ -175,4 +215,205 @@ test('the active dot follows the track', () => {
     vi.advanceTimersByTime(16)
   }
   expect(seen).toEqual([1, 2, 3, 4])
+})
+
+describe.each([true, false])('wheel, loop: %s', (loop) => {
+  test('follows the fingers, and stops at the closest page', () => {
+    start({ loop })
+    swipe(0.2, 690)
+    stop()
+    // with a loop, the first slide is already at the other end
+    expect(slider.shown[0]).toBe(slider.slides[loop ? 1 : 0])
+    const position = slider.offset * 100 + slider.dragged
+    expect(position).toBeCloseTo(loop ? -40 : -140)
+    vi.advanceTimersByTime(5000)
+    expectRest(1)
+    expect(onSlide).toHaveBeenCalledTimes(1)
+  })
+
+  test('goes back after a small move', () => {
+    start({ loop })
+    swipe(0.2, 150)
+    stop()
+    vi.advanceTimersByTime(5000)
+    expectRest(0)
+    expect(onSlide).not.toHaveBeenCalled()
+  })
+
+  test('a flick works when the system sends nothing after it', () => {
+    start({ loop })
+    swipe(0.8, 100)
+    vi.advanceTimersByTime(5000)
+    expect(slider.stateIndex).toBeGreaterThanOrEqual(2)
+    expectRest(slider.stateIndex)
+    expect(onSlide).toHaveBeenCalledTimes(1)
+  })
+
+  test('keeps the speed of a flick, and stops once', () => {
+    start({ loop })
+    swipe(0.8, 100)
+    inertia(0.8)
+    vi.advanceTimersByTime(5000)
+    // 80px, and then 0.8px per ms for 325ms, is 340px
+    expect(slider.stateIndex).toBeGreaterThanOrEqual(3)
+    expect(slider.stateIndex).toBeLessThanOrEqual(4)
+    expectRest(slider.stateIndex)
+    expect(onSlide).toHaveBeenCalledTimes(1)
+  })
+})
+
+test('a flick of the wheel goes one page at a time when it shows one slide', () => {
+  start({ slidesToShow: 1 })
+  swipe(0.9, 60)
+  inertia(0.9)
+  vi.advanceTimersByTime(5000)
+  expectRest(1)
+})
+
+test('a second flick works while the events of the first still come in', () => {
+  start({ slidesToShow: 1 })
+  swipe(0.9, 60)
+  for (let px = 9; px > 3; px *= 0.97) {
+    wheel({ deltaX: px })
+    vi.advanceTimersByTime(10)
+  }
+  expect(slider.stateIndex).toBe(1)
+  swipe(0.9, 60)
+  inertia(0.9)
+  vi.advanceTimersByTime(5000)
+  expectRest(2)
+})
+
+test('uneven time between events does not look like a second flick', () => {
+  start({ slidesToShow: 1 })
+  swipe(0.9, 60)
+  let last = 0
+  for (const time of [10, 20, 30, 90, 100, 110, 210, 220, 300, 310, 400]) {
+    vi.advanceTimersByTime(time - last)
+    // px since the last event
+    const px = (t: number) => 0.9 * 325 * (1 - Math.exp(-t / 325))
+    wheel({ deltaX: px(time) - px(last) })
+    last = time
+  }
+  vi.advanceTimersByTime(5000)
+  expectRest(1)
+})
+
+test('every flick counts, also before it is at the page', () => {
+  start({ slidesToShow: 1 })
+  for (let flick = 0; flick < 3; flick++) {
+    drag(-20, 30)
+    vi.advanceTimersByTime(150)
+  }
+  vi.advanceTimersByTime(5000)
+  expectRest(3)
+})
+
+test('the wheel can turn around', () => {
+  start()
+  swipe(0.8, 100)
+  swipe(-0.8, 100)
+  inertia(-0.8)
+  vi.advanceTimersByTime(5000)
+  expect(slider.stateIndex).toBeGreaterThanOrEqual(4)
+  expectRest(slider.stateIndex)
+})
+
+test('the wheel stops at the ends when it does not loop', () => {
+  start({ loop: false })
+  swipe(-3, 100)
+  inertia(-3)
+  vi.advanceTimersByTime(5000)
+  expectRest(0)
+
+  swipe(5, 100)
+  inertia(5)
+  vi.advanceTimersByTime(5000)
+  expectRest(5)
+})
+
+test('every step of a mouse wheel goes to the next page', () => {
+  start()
+  wheel({ deltaX: 100 }, -120)
+  vi.advanceTimersByTime(5000)
+  expectRest(1)
+
+  // turned sideways with shift
+  wheel({ deltaY: 100, shiftKey: true }, -120)
+  vi.advanceTimersByTime(5000)
+  expectRest(2)
+
+  wheel({ deltaX: -100 }, 120)
+  vi.advanceTimersByTime(5000)
+  expectRest(1)
+
+  // when they come faster than it moves, about one in 200ms
+  for (let step = 0; step < 10; step++) {
+    wheel({ deltaX: 100 }, -120)
+    vi.advanceTimersByTime(50)
+  }
+  vi.advanceTimersByTime(5000)
+  expect([3, 4]).toContain(slider.stateIndex)
+  expectRest(slider.stateIndex)
+})
+
+test('a mouse wheel can count in lines or pages, and not in pixels', () => {
+  start()
+  wheel({ deltaX: 3, deltaMode: WheelEvent.DOM_DELTA_LINE })
+  vi.advanceTimersByTime(5000)
+  expectRest(1)
+
+  wheel({ deltaX: 1, deltaMode: WheelEvent.DOM_DELTA_PAGE })
+  vi.advanceTimersByTime(5000)
+  expectRest(2)
+
+  const init = { deltaY: -3, deltaMode: WheelEvent.DOM_DELTA_LINE }
+  wheel({ ...init, shiftKey: true })
+  vi.advanceTimersByTime(5000)
+  expectRest(1)
+  expect(wheel(init).defaultPrevented).toBe(false)
+})
+
+test('reads the unit of the wheel first, or Firefox says it is pixels', () => {
+  start()
+  const event = new WheelEvent('wheel', { bubbles: true, cancelable: true })
+  let unit: 'line' | 'pixel' | undefined
+  Object.defineProperties(event, {
+    deltaMode: { get: () => ((unit ??= 'line') === 'line' ? 1 : 0) },
+    deltaX: { get: () => ((unit ??= 'pixel') === 'line' ? 3 : 48) },
+  })
+  slider.slides[0].dispatchEvent(event)
+  vi.advanceTimersByTime(5000)
+  expectRest(1)
+})
+
+test('leaves vertical scrolling to the page', () => {
+  start({ enableAutoplay: true })
+  expect(wheel({ deltaX: 5, deltaY: 50 }).defaultPrevented).toBe(false)
+  expect(slider.autoplayStopped).toBeFalsy()
+  expect(slider.dragged).toBe(0)
+
+  expect(wheel({ deltaX: 50, deltaY: 5 }).defaultPrevented).toBe(true)
+  expect(slider.autoplayStopped).toBe(true)
+})
+
+test('the wheel does nothing when it is not draggable', () => {
+  start({ draggable: false })
+  expect(wheel({ deltaX: 50 }).defaultPrevented).toBe(false)
+  vi.advanceTimersByTime(5000)
+  expectRest(0)
+})
+
+test('a refresh or destroy() stops the wheel', () => {
+  start()
+  swipe(0.2, 200)
+  slider.refresh()
+  vi.advanceTimersByTime(5000)
+  expectRest(0)
+
+  swipe(0.2, 200)
+  slider.destroy()
+  expect(wheel({ deltaX: 50 }).defaultPrevented).toBe(false)
+  vi.advanceTimersByTime(5000)
+  expect(slider.track.style.transform).toBe('')
 })

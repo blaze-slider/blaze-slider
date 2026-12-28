@@ -46,7 +46,8 @@ export interface MediaConfig extends AutomataConfig {
   transitionDuration: number
 
   /**
-   * Allow dragging the slider via mouse or touch.
+   * Allow dragging the slider via mouse or touch, and scrolling it sideways
+   * with a trackpad or mouse wheel.
    * It keeps its speed when you let go, and slows down to stop at a page
    *
    * default: `true`

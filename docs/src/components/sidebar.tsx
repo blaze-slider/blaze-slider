@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 import { navLinkStyle, repo } from '@/lib/links';
 import { groups, pageUrl } from '@/lib/pages';
 
@@ -48,6 +48,7 @@ function Links({ onNavigate }: { onNavigate?: () => void }) {
 export function Sidebar() {
   const [open, setOpen] = useState(false);
   const beside = useRef<HTMLElement>(null);
+  const folded = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
   // The list can be taller than the window.
@@ -60,6 +61,16 @@ export function Sidebar() {
     if (hidden > 0) nav.scrollTop += hidden;
   }, [pathname]);
 
+  // The open list covers the page, so it closes when the focus goes there.
+  useEffect(() => {
+    if (!open) return;
+    const close = ({ target }: FocusEvent) => {
+      if (!folded.current!.contains(target as Node)) setOpen(false);
+    };
+    document.addEventListener('focusin', close);
+    return () => document.removeEventListener('focusin', close);
+  }, [open]);
+
   return (
     <>
       <nav
@@ -70,36 +81,44 @@ export function Sidebar() {
         <Links />
       </nav>
       <nav
+        ref={folded}
         aria-label="Pages"
         className="relative z-10 mx-auto w-full max-w-[623px] px-6 pt-3 min-[1120px]:hidden"
       >
         <button
           type="button"
+          aria-label="Menu"
           aria-expanded={open}
           aria-controls="folded-pages"
           onClick={() => setOpen(!open)}
-          className="group text-foreground flex w-full items-center justify-between border-b-[0.5px] py-3 font-medium outline-offset-2 focus-visible:outline-2"
+          className="group relative z-10 flex h-12 w-full items-center outline-offset-2 focus-visible:outline-2"
         >
-          Menu
+          {/* Two lines that turn into a cross. */}
           <svg
             aria-hidden="true"
-            viewBox="0 0 20 20"
-            className="stroke-subtle-foreground size-5 fill-none stroke-[1.5] duration-200 ease-out group-aria-expanded:rotate-180 motion-safe:transition-transform"
+            viewBox="0 0 16 16"
+            className="stroke-subtle-foreground size-4 stroke-[1.5] *:origin-center *:[transform-box:fill-box] motion-safe:*:transition-transform motion-safe:*:duration-200 motion-safe:*:ease-out"
             strokeLinecap="round"
-            strokeLinejoin="round"
           >
-            <path d="m5 8 5 5 5-5" />
+            <path
+              d="M.75 3.75h14.5"
+              className="group-aria-expanded:translate-y-[4.25px] group-aria-expanded:rotate-45"
+            />
+            <path
+              d="M.75 12.25h14.5"
+              className="group-aria-expanded:-translate-y-[4.25px] group-aria-expanded:-rotate-45"
+            />
           </svg>
         </button>
         <div
           id="folded-pages"
           inert={!open}
-          // Over the page, so closing it doesn't move what you jump to.
-          className="bg-background absolute inset-x-6 top-full grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out data-open:grid-rows-[1fr] motion-reduce:transition-none"
+          className="bg-background fixed inset-0 pt-15 [clip-path:inset(0_0_100%)] data-open:[clip-path:inset(0)] motion-safe:transition-[clip-path] motion-safe:duration-200 motion-safe:ease-out"
           data-open={open || undefined}
         >
-          <div className="overflow-hidden">
-            <div className="border-b-[0.5px] py-3">
+          {/* Below the button, also when it scrolls. */}
+          <div className="h-full overflow-y-auto overscroll-contain">
+            <div className="mx-auto max-w-[623px] px-6 pt-28 pb-6">
               <Links onNavigate={() => setOpen(false)} />
             </div>
           </div>

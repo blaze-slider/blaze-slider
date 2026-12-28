@@ -1,7 +1,7 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
+import { useSyncExternalStore } from 'react';
 import { navLinkStyle } from '@/lib/links';
 import type { Heading } from '@/lib/markdown';
 
