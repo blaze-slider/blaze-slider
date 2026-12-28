@@ -108,7 +108,7 @@ const config = {
 
 ## slidesToScroll
 
-Number of slides to scroll at a time. Buttons, dots and autoplay move by this many, and a drag always stops at a multiple of it. The default is `1`.
+Number of slides to scroll at a time. Buttons, dots and autoplay move by this many, and a drag or scroll always stops at a multiple of it. The default is `1`.
 
 ```js
 const config = {
@@ -194,9 +194,9 @@ const config = {
 
 ## draggable
 
-Whether the slider can be dragged or swiped. It keeps moving when you let go, then slows down and stops. A faster drag goes further, but never skips a slide when only one shows at a time. The default is `true`.
+Whether the slider can be dragged, swiped, or scrolled sideways with a trackpad or mouse wheel. It keeps moving when you let go, then slows down and stops. A faster drag goes further, but never skips a slide when only one shows at a time. The default is `true`.
 
-This slider can't be dragged, but the dots still change slides:
+This slider can't be dragged or scrolled, but the dots still change slides:
 
 ```js
 const config = {
@@ -224,7 +224,7 @@ const config = {
 
 ## enableAutoplay
 
-Whether the slider automatically advances slides. It stops for good once someone uses the slider, like with a drag, a tap or a button. The default is `false`.
+Whether the slider automatically advances slides. It stops for good once someone uses the slider, like with a drag, a scroll, a tap or a button. The default is `false`.
 
 ```js
 const config = {
@@ -335,7 +335,7 @@ const config = {
 
 ## transitionDuration
 
-Duration in milliseconds for the slide transition animation. It's for buttons, dots and autoplay. After a drag, it depends on the speed of the drag. The default is `300`.
+Duration in milliseconds for the slide transition animation. It's for buttons, dots and autoplay. After a drag or scroll, it depends on the speed. The default is `300`.
 
 ```js
 const config = {
