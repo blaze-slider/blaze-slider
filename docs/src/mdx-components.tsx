@@ -45,7 +45,7 @@ function highlightBlock(code: ReactNode) {
 
 function CodeBlock({ children }: { children?: ReactNode }) {
   return (
-    <div className="my-4">
+    <div className="mt-8 mb-4">
       <Code>{highlightBlock(children)}</Code>
     </div>
   );
@@ -80,7 +80,7 @@ function Versions({
     )),
   ]);
   return (
-    <div className="my-4">
+    <div className="mt-8 mb-4">
       <CodeTabs legend={legend} versions={Object.fromEntries(versions)} />
     </div>
   );
@@ -122,15 +122,15 @@ function Definition({
   );
 }
 
-/** A line beside the title of a section with `Definitions`, up to the edge. */
+/** A line beside the title of a section with `Definitions`, and more space below. */
 const titleLine =
-  'has-[+dl,+p+dl]:flex has-[+dl,+p+dl]:items-center has-[+dl,+p+dl]:gap-3 has-[+dl,+p+dl]:after:flex-1 has-[+dl,+p+dl]:after:border-t-[0.5px] has-[+dl,+p+dl]:after:border-border';
+  'has-[+dl,+p+dl]:mb-6 has-[+dl,+p+dl]:flex has-[+dl,+p+dl]:items-center has-[+dl,+p+dl]:gap-3 has-[+dl,+p+dl]:after:flex-1 has-[+dl,+p+dl]:after:border-t-[0.5px] has-[+dl,+p+dl]:after:border-border';
 
 const components = {
   h2: ({ children, id }) => (
     <h2
       id={id}
-      className={`text-foreground mt-16 mb-6 text-base leading-6 font-medium tracking-[-0.01em] ${titleLine}`}
+      className={`text-foreground mt-16 mb-3 text-base leading-6 font-medium tracking-[-0.01em] ${titleLine}`}
     >
       {children}
     </h2>
@@ -144,7 +144,7 @@ const components = {
     </h3>
   ),
   hr: () => <hr className="mt-10 border-t-[0.5px]" />,
-  p: ({ children }) => <p className={`my-4 ${measure}`}>{children}</p>,
+  p: ({ children }) => <p className={`my-3 ${measure}`}>{children}</p>,
   a: Anchor,
   ul: ({ children }) => (
     <ul

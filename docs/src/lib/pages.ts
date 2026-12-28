@@ -33,27 +33,32 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         slug: 'react',
         title: 'React',
         description: 'The React components, their props, and server rendering',
+        contents: true,
       },
       {
         slug: 'vue',
         title: 'Vue',
         description: 'The Vue components, their props, and server rendering',
+        contents: true,
       },
       {
         slug: 'svelte',
         title: 'Svelte',
         description: 'The Svelte components, their props, and server rendering',
+        contents: true,
       },
       {
         slug: 'solid',
         title: 'Solid',
         description: 'The Solid components, their props, and server rendering',
+        contents: true,
       },
       {
         slug: 'javascript',
         title: 'JavaScript',
         description:
           'Use Blaze Slider without a framework, from npm or with a script tag',
+        contents: true,
       },
     ],
   },
