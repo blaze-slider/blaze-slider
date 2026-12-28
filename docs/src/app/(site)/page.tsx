@@ -1,5 +1,6 @@
 import { Hero } from '@/components/hero';
 import Content from '@/content/home.mdx';
+import { description } from '@/lib/links';
 
 export default function HomePage() {
   return (
@@ -23,11 +24,7 @@ export default function HomePage() {
 
         <div className="h-4" />
 
-        <p className="text-pretty">
-          An unstyled, lightweight carousel library built for speed. It loops
-          infinitely, scrolls with momentum, renders on the server, and starts
-          with zero layout shifts.
-        </p>
+        <p className="text-pretty">{description}</p>
       </div>
 
       <div className="h-8" />
