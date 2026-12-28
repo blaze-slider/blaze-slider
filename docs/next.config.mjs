@@ -49,16 +49,18 @@ const config = {
         destination: '/docs/javascript.mdx',
         permanent: true,
       },
-      {
-        source: '/docs/api/config',
-        destination: '/docs/tutorial/config',
-        permanent: true,
-      },
-      {
-        source: '/docs/api/config.mdx',
-        destination: '/docs/tutorial/config.mdx',
-        permanent: true,
-      },
+      ...['tutorial/config', 'api/config'].flatMap((page) => [
+        {
+          source: `/docs/${page}`,
+          destination: '/docs#configuration',
+          permanent: true,
+        },
+        {
+          source: `/docs/${page}.mdx`,
+          destination: '/docs.mdx',
+          permanent: true,
+        },
+      ]),
       // Each option used to have a page of its own.
       ...[
         'slides-to-show',
