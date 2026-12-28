@@ -6,6 +6,7 @@
   "scripts": {
     "benchmark": "pnpm --filter blaze-slider build && pnpm --filter benchmark bench",
     "build:website": "pnpm --filter website-new... build",
+    "dev:website": "pnpm --filter blaze-slider build && pnpm --filter website-new dev",
     "example:react": "pnpm --filter blaze-slider build && pnpm --filter react-example dev",
     "example:vue": "pnpm --filter blaze-slider build && pnpm --filter vue-example dev",
     "example:nuxt": "pnpm --filter blaze-slider build && pnpm --filter nuxt-example dev",
