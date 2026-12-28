@@ -7,8 +7,14 @@ import {
   enableTransition,
 } from './methods.ts'
 
+/** It has no transition until it moves for the first time */
+function prepareTransition(slider: BlazeSlider) {
+  if (!slider.track.style.transitionDuration) enableTransition(slider)
+}
+
 // when loop is disabled, we must update the offset
 function noLoopScroll(slider: BlazeSlider) {
+  prepareTransition(slider)
   slider.offset = -1 * slider.states[slider.stateIndex].page[0]
   updateTransform(slider)
   onSlideEnd(slider)
@@ -61,6 +67,7 @@ export function scrollNext(slider: BlazeSlider, slideCount: number) {
     noLoopScroll(slider)
   } else {
     // apply offset and let the slider scroll from  <- (right to left)
+    prepareTransition(slider)
     slider.offset = -1 * slideCount
     updateTransform(slider)
 

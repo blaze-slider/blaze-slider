@@ -31,7 +31,8 @@ export function updateTransform(slider: BlazeSlider) {
 }
 
 export function enableTransition(slider: BlazeSlider) {
-  slider.track.style.transitionDuration = `${slider.config.transitionDuration}ms`
+  // slows down the way it does after a drag
+  slider.track.style.transition = `transform ${slider.config.transitionDuration}ms cubic-bezier(.2,.2,.2,1)`
 }
 
 export function disableTransition(slider: BlazeSlider) {

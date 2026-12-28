@@ -8,7 +8,7 @@ import type {
 } from './types.ts'
 import { handleAutoplay } from './utils/autoplay.ts'
 import { createConfig, defaultConfig } from './utils/config.ts'
-import { dragSupport } from './utils/drag.ts'
+import { type Drag, dragSupport } from './utils/drag.ts'
 import {
   disableTransition,
   enableTransition,
@@ -51,8 +51,8 @@ export class BlazeSlider extends Automata {
   autoplayTimer?: any
   /** it doesn't start again on refresh */
   autoplayStopped?: boolean
-  /** changes where it stops, if it's still moving after a drag */
-  glide?: (slides: number) => boolean
+  /** undefined until it's dragged or scrolled for the first time */
+  drag?: Drag
   onSlideCbs?: Set<SlideChangeCallback>
   /** stops everything that has to start over on refresh */
   listeners: AbortController
@@ -126,7 +126,8 @@ export class BlazeSlider extends Automata {
     }
     const [, slideCount] = transition
     handleStateChange(this)
-    if (this.glide?.(slideCount)) return
+    // changes where it stops, if it's still moving after a drag
+    if (this.drag?.glide(slideCount)) return
     isTransitioning(this)
     scrollNext(this, slideCount)
   }
@@ -140,7 +141,7 @@ export class BlazeSlider extends Automata {
     }
     const [, slideCount] = transition
     handleStateChange(this)
-    if (this.glide?.(-slideCount)) return
+    if (this.drag?.glide(-slideCount)) return
     isTransitioning(this)
     scrollPrev(this, slideCount)
   }
@@ -287,7 +288,7 @@ function construct(config: MediaConfig, slider: BlazeSlider) {
   slider.dragged = 0
   slider.isDragging = false
   slider.isTransitioning = false
-  slider.glide = undefined
+  slider.drag = undefined
   slider.config = config
 
   constructAutomata(slider, slider.totalSlides, config)
@@ -305,11 +306,6 @@ function construct(config: MediaConfig, slider: BlazeSlider) {
     config.enableAutoplay = false
   }
 
-  track.style.transitionProperty = 'transform'
-  // slows down the way it does after a drag
-  track.style.transitionTimingFunction = 'cubic-bezier(.2,.2,.2,1)'
-  track.style.transitionDuration = `${slider.config.transitionDuration}ms`
-
   const { slidesToShow, slideGap } = slider.config
 
   slider.el.style.setProperty('--slides-to-show', slidesToShow + '')
@@ -326,5 +322,11 @@ function construct(config: MediaConfig, slider: BlazeSlider) {
   handlePagination(slider)
   handleAutoplay(slider)
   handleNavigation(slider)
-  updateTransform(slider)
+
+  // a new slider is already there. setting it again would make the browser
+  // calculate styles during the page load
+  if (track.style.transform) {
+    enableTransition(slider)
+    updateTransform(slider)
+  }
 }

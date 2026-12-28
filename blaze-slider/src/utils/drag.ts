@@ -12,12 +12,45 @@ import { onSlideEnd } from './scroll.ts'
 /** A flick goes as far as its speed would take it in this many ms */
 const reach = 325
 
+export type Drag = ReturnType<typeof createDrag>
+
+/**
+ * The code for dragging is most of the slider, and the page load shouldn't wait
+ * for the browser to compile it. So it only runs once there's something to drag.
+ *
+ * This is called from more than one place, so minifiers leave it on its own.
+ * Inlined in `dragSupport`, it would be compiled when the slider starts.
+ */
+function getDrag(slider: BlazeSlider) {
+  return (slider.drag ??= createDrag(slider))
+}
+
+export function dragSupport(slider: BlazeSlider) {
+  const { track } = slider
+  const { signal } = slider.listeners
+  track.addEventListener(
+    'pointerdown',
+    (event) => getDrag(slider).onPointerDown(event),
+    { signal }
+  )
+  track.addEventListener('click', (event) => getDrag(slider).onClick(event), {
+    signal,
+    capture: true,
+  })
+  // not on the track, because that moves away from the cursor
+  track.parentElement!.addEventListener(
+    'wheel',
+    (event) => getDrag(slider).onWheel(event),
+    { signal }
+  )
+}
+
 /**
  * Dragging and scrolling that keep their speed when you let go, and then slow
  * down to stop at a page. That is a spring without a bounce, which is the same
  * as friction when the page is just as far as the flick goes.
  */
-export function dragSupport(slider: BlazeSlider) {
+function createDrag(slider: BlazeSlider) {
   const { track, states, listeners } = slider
   const { signal } = listeners
   const { loop, slidesToShow } = slider.config
@@ -122,7 +155,7 @@ export function dragSupport(slider: BlazeSlider) {
   }
 
   // the current page has changed, so the distance to it has too
-  slider.glide = (slides) => {
+  function glide(slides: number) {
     if (!frame) return false
     slider.offset -= slides
     distance += slides * slideSize
@@ -261,10 +294,7 @@ export function dragSupport(slider: BlazeSlider) {
     }
   }
 
-  const on = (type: string, listener: (event: any) => void, capture = false) =>
-    track.addEventListener(type, listener, { signal, capture })
-
-  on('pointerdown', (event: PointerEvent) => {
+  function onPointerDown(event: PointerEvent) {
     if (event.button || !event.isPrimary || slider.isTransitioning) return
 
     // not on the track, because then links in it don't get clicks
@@ -276,7 +306,18 @@ export function dragSupport(slider: BlazeSlider) {
     pointer = event.pointerId
     startX = event.clientX
     trail = [[event.timeStamp, startX]]
-  })
+  }
+
+  function onClick(event: MouseEvent) {
+    // `detail` is 0 when it's from the keyboard
+    if (slider.isTransitioning || (ignoreClick && event.detail)) {
+      event.preventDefault()
+      event.stopImmediatePropagation()
+    }
+  }
+
+  const on = (type: string, listener: (event: any) => void) =>
+    track.addEventListener(type, listener, { signal })
 
   on('pointermove', ({ pointerId, clientX, timeStamp }: PointerEvent) => {
     if (pointerId !== pointer) return
@@ -290,19 +331,8 @@ export function dragSupport(slider: BlazeSlider) {
   // the browser scrolls the page instead
   on('pointercancel', drop)
   on('contextmenu', drop)
-  // not on the track, because that moves away from the cursor
-  track.parentElement!.addEventListener('wheel', onWheel, { signal })
   // links and images in the slides can be dragged too
   on('dragstart', (event: Event) => event.preventDefault())
-  on(
-    'click',
-    (event: MouseEvent) => {
-      // `detail` is 0 when it's from the keyboard
-      if (slider.isTransitioning || (ignoreClick && event.detail)) {
-        event.preventDefault()
-        event.stopImmediatePropagation()
-      }
-    },
-    true
-  )
+
+  return { onPointerDown, onClick, onWheel, glide }
 }
