@@ -1,4 +1,4 @@
-import benchmark from '../../benchmark/results.json';
+import benchmark from "../../benchmark/results.json";
 
 ## Features
 
@@ -10,13 +10,14 @@ import benchmark from '../../benchmark/results.json';
 - **Everything built in:** momentum scrolling, pagination, autoplay - all with media query based responsive configuration
 - **Tiny:** under 4 KB gzipped all-in, zero dependencies
 
----
+<div className="h-2" />
 
-<div className="h-10" />
+## Benchmark
+
+Blaze Slider initializes faster than any other carousel library with same setup - 9x faster than Slick and 3.5x faster than Swiper. [See Benchmark](https://github.com/blaze-slider/blaze-slider/tree/main/benchmark)
+
+<div className="h-2" />
 
 <Benchmark
-  results={benchmark.results[10].filter(({ library }) => library !== 'Keen')}
->
-  Time to initialize a slider with 10 slides.
-  [Benchmark](https://github.com/blaze-slider/blaze-slider/tree/main/benchmark)
-</Benchmark>
+  results={benchmark.results[10].filter(({ library }) => library !== "Keen")}
+/>
