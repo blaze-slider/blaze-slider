@@ -1,4 +1,4 @@
-import { createComponent, For } from 'solid-js'
+import { type Component, createComponent, For } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import {
   BlazeNext,
@@ -51,7 +51,11 @@ export const Example = (
           props.more === false
             ? null
             : [
-                createComponent(BlazePagination, {}),
+                createComponent(BlazePagination, {
+                  get slides() {
+                    return props.slides.length
+                  },
+                }),
                 createComponent(BlazeNext, { class: 'next', children: 'Next' }),
               ],
       ] as JSX.Element
@@ -69,6 +73,9 @@ export const cases: Record<string, [() => JSX.Element, number]> = {
   'the pagination first': [() => createComponent(Several, {}), 3],
 }
 
+/** Without types, the number of slides can be missing. */
+const Uncounted = BlazePagination as Component<{ slides?: number }>
+
 export const Case = (props: { name: string }): JSX.Element =>
   createComponent(BlazeSlider, {
     get children() {
@@ -80,7 +87,7 @@ export const Case = (props: { name: string }): JSX.Element =>
             return cases[props.name][0]()
           },
         }),
-        !isFirst && createComponent(BlazePagination, {}),
+        !isFirst && createComponent(Uncounted, {}),
       ]
     },
   })

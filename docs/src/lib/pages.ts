@@ -1,5 +1,5 @@
 export interface DocsPage {
-  /** The path after `/docs`, also the folder of its `page.tsx`. */
+  /** The path of the page, also the folder of its `page.tsx`. */
   slug: string;
   title: string;
   description: string;
@@ -13,19 +13,14 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
     label: 'Basics',
     pages: [
       {
-        slug: '',
-        title: 'Get started',
+        slug: 'configuration',
+        title: 'Configuration',
         description:
-          'Install Blaze Slider, make your first slider, and configure it',
-      },
-      {
-        slug: 'api/options',
-        title: 'Options',
-        description: 'Every option, with examples',
+          'Set options for each media query, and see every option with examples',
         contents: true,
       },
       {
-        slug: 'api/methods',
+        slug: 'methods',
         title: 'Methods',
         description: 'Control the slider programmatically, in every framework',
         contents: true,
@@ -38,25 +33,25 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
       {
         slug: 'react',
         title: 'React',
-        description: 'The React components, their props, and server rendering',
+        description: 'The React components and their props',
         contents: true,
       },
       {
         slug: 'vue',
         title: 'Vue',
-        description: 'The Vue components, their props, and server rendering',
+        description: 'The Vue components and their props',
         contents: true,
       },
       {
         slug: 'svelte',
         title: 'Svelte',
-        description: 'The Svelte components, their props, and server rendering',
+        description: 'The Svelte components and their props',
         contents: true,
       },
       {
         slug: 'solid',
         title: 'Solid',
-        description: 'The Solid components, their props, and server rendering',
+        description: 'The Solid components and their props',
         contents: true,
       },
       {
@@ -72,8 +67,7 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
 
 export const pages = groups.flatMap(({ pages }) => pages);
 
-export const pageUrl = ({ slug }: DocsPage) =>
-  slug ? `/docs/${slug}` : '/docs';
+export const pageUrl = ({ slug }: DocsPage) => `/${slug}`;
 
 export const findPage = (slug: string) =>
   pages.find((page) => page.slug === slug);

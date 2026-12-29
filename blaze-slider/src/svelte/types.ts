@@ -16,9 +16,6 @@ export interface BlazePaginationProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'children'
 > {
-  /**
-   * How many slides there are. Only needed to have the buttons in the HTML from
-   * the server when a slide uses `await`.
-   */
-  slides?: number
+  /** How many slides there are. The server makes the buttons from it. */
+  slides: number
 }

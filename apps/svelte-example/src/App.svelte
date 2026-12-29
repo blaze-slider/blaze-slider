@@ -31,7 +31,7 @@
     </BlazeTrack>
     <div class="controls">
       <BlazePrev>Previous</BlazePrev>
-      <BlazePagination />
+      <BlazePagination {slides} />
       <BlazeNext>Next</BlazeNext>
     </div>
   </BlazeSlider>

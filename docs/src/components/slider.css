@@ -88,3 +88,51 @@
 .demo .blaze-pagination button.active::before {
   opacity: 1;
 }
+
+/* On the first and last slide in view, above the fades. */
+.demo .blaze-slider {
+  position: relative;
+}
+
+.demo :is(.blaze-prev, .blaze-next) {
+  position: absolute;
+  /* In the middle of the slides, not of the pagination below them too. */
+  top: calc((160px - 28px) / 2);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-background);
+  box-shadow:
+    0 0 0 1px oklch(0.211 0.004 48.5 / 8%),
+    0 1px 3px oklch(0.211 0.004 48.5 / 8%);
+  color: var(--color-muted-foreground);
+  transition: color 150ms;
+}
+
+/* Easier to hit than they look. */
+.demo :is(.blaze-prev, .blaze-next)::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.demo .blaze-prev {
+  left: 12px;
+}
+
+.demo .blaze-next {
+  right: 12px;
+}
+
+@media (hover: hover) {
+  .demo :is(.blaze-prev, .blaze-next):hover {
+    color: var(--color-foreground);
+  }
+}
+
+.demo :is(.blaze-prev, .blaze-next):focus-visible {
+  outline-width: 2px;
+}

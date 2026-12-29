@@ -1,4 +1,11 @@
-import { act, createRef, StrictMode, useState, type ReactNode } from 'react'
+import {
+  act,
+  type ComponentType,
+  createRef,
+  StrictMode,
+  useState,
+  type ReactNode,
+} from 'react'
 import { createRoot, hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import type Slider from '../src/index'
@@ -49,7 +56,7 @@ function Example({
         ))}
       </BlazeTrack>
       <BlazePrev />
-      <BlazePagination />
+      <BlazePagination slides={slides.length} />
       <BlazeNext />
     </BlazeSlider>
   )
@@ -146,7 +153,7 @@ test('sees slides that change without the slider rendering', async () => {
       <BlazeTrack>
         <Slides />
       </BlazeTrack>
-      <BlazePagination />
+      <BlazePagination slides={4} />
     </BlazeSlider>
   )
   expect(dots()).toHaveLength(4)
@@ -369,6 +376,8 @@ test.each([
 })
 
 test('counts slides in fragments, and takes the number of them', () => {
+  // without types, it can be missing
+  const Uncounted = BlazePagination as ComponentType<{ slides?: number }>
   const Slides = () => (
     <>
       <div />
@@ -388,7 +397,7 @@ test('counts slides in fragments, and takes the number of them', () => {
           {false}
           <div />
         </BlazeTrack>
-        <BlazePagination />
+        <Uncounted />
       </BlazeSlider>
     )
   ).toBe(3)
@@ -399,7 +408,7 @@ test('counts slides in fragments, and takes the number of them', () => {
         <BlazeTrack>
           <Slides />
         </BlazeTrack>
-        <BlazePagination />
+        <Uncounted />
       </BlazeSlider>
     )
   ).toBe(0)
@@ -431,7 +440,7 @@ test('buttons and pagination can be added later', async () => {
         ))}
       </BlazeTrack>
       {isShown && <BlazeNext />}
-      {isShown && <BlazePagination />}
+      {isShown && <BlazePagination slides={4} />}
     </BlazeSlider>
   )
   await render(<Later isShown={false} />)

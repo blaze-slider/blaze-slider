@@ -1,6 +1,7 @@
 import { Callout } from '@/components/callout';
 import { CodeBlock, Version, Versions } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
+import { Install } from '@/components/install';
 import { LayoutShiftDemo } from '@/components/layout-shift-demo';
 import { Link } from '@/components/link';
 import { ExampleSlider } from '@/components/slider';
@@ -17,22 +18,7 @@ export default function JavaScriptPage() {
 
       <h2 id="install">Install</h2>
 
-      <Versions legend="Install from">
-        <Version name="npm">
-          <CodeBlock lang="bash">{`
-npm i blaze-slider
-`}</CodeBlock>
-        </Version>
-        <Version name="script">
-          <CodeBlock lang="html">{`
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/blaze-slider@latest/dist/blaze.css"
-/>
-<script src="https://unpkg.com/blaze-slider@latest/dist/blaze-slider.min.js"></script>
-`}</CodeBlock>
-        </Version>
-      </Versions>
+      <Install withScript />
 
       <h2 id="markup">Markup</h2>
 
@@ -155,7 +141,7 @@ const slider = new BlazeSlider(el, {
 
       <p>
         What you get back is the slider, to call{' '}
-        <Link href="/docs/api/methods">methods</Link> on.
+        <Link href="/methods">methods</Link> on.
       </p>
 
       <h2 id="layout-shifts">Layout shifts</h2>
@@ -221,7 +207,7 @@ const slider = new BlazeSlider(el, {
               <code>--slides-to-show</code>
             </td>
             <td>
-              <Link href="/docs/api/options#slidestoshow">
+              <Link href="/configuration#slidestoshow">
                 <code>slidesToShow</code>
               </Link>
             </td>
@@ -231,7 +217,7 @@ const slider = new BlazeSlider(el, {
               <code>--slide-gap</code>
             </td>
             <td>
-              <Link href="/docs/api/options#slidegap">
+              <Link href="/configuration#slidegap">
                 <code>slideGap</code>
               </Link>
             </td>

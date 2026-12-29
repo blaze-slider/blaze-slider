@@ -31,7 +31,7 @@ const page = ref(0)
       </BlazeTrack>
       <div class="controls">
         <BlazePrev>Previous</BlazePrev>
-        <BlazePagination />
+        <BlazePagination :slides="slides" />
         <BlazeNext>Next</BlazeNext>
       </div>
     </BlazeSlider>

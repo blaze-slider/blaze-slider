@@ -53,7 +53,7 @@
   </BlazeTrack>
   <BlazePrev />
   {#if state.more}
-    <BlazePagination />
+    <BlazePagination slides={state.slides.length} />
     <BlazeNext class="next">Next</BlazeNext>
   {/if}
 </BlazeSlider>

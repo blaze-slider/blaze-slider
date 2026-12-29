@@ -1,11 +1,11 @@
 import { CodeBlock, Version, Versions } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 
-export const generateMetadata = docsMetadata('api/methods');
+export const generateMetadata = docsMetadata('methods');
 
 export default function MethodsPage() {
   return (
-    <DocsArticle slug="api/methods">
+    <DocsArticle slug="methods">
       <p>
         Programmatically control the slider with these methods. They're the same
         in every framework, but each one has its own way to access them:
@@ -17,7 +17,10 @@ export default function MethodsPage() {
 'use client';
 
 import { useRef } from 'react';
-import { BlazeSlider, BlazeTrack } from 'blaze-slider/react';
+import {
+  BlazeSlider,
+  BlazeTrack,
+} from 'blaze-slider/react';
 
 export function Example({ children }) {
   const slider = useRef(null);
@@ -42,7 +45,10 @@ export function Example({ children }) {
           <CodeBlock lang="vue">{`
 <script setup>
   import { useTemplateRef } from 'vue';
-  import { BlazeSlider, BlazeTrack } from 'blaze-slider/vue';
+  import {
+    BlazeSlider,
+    BlazeTrack,
+  } from 'blaze-slider/vue';
 
   const slider = useTemplateRef('slider');
 </script>
@@ -62,7 +68,10 @@ export function Example({ children }) {
         <Version name="Svelte">
           <CodeBlock lang="svelte">{`
 <script>
-  import { BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
+  import {
+    BlazeSlider,
+    BlazeTrack,
+  } from 'blaze-slider/svelte';
 
   let { children } = $props();
   let slider;
@@ -80,7 +89,10 @@ export function Example({ children }) {
         </Version>
         <Version name="Solid">
           <CodeBlock lang="jsx">{`
-import { BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
+import {
+  BlazeSlider,
+  BlazeTrack,
+} from 'blaze-slider/solid';
 
 export function Example(props) {
   let slider;

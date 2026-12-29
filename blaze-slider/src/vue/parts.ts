@@ -53,12 +53,8 @@ export const BlazePrev = button('BlazePrev', 'blaze-prev', 'Previous slide')
 export const BlazeNext = button('BlazeNext', 'blaze-next', 'Next slide')
 
 export interface BlazePaginationProps extends HTMLAttributes {
-  /**
-   * How many slides there are. Only needed to have the buttons in the HTML from
-   * the server when this comes before `BlazeTrack`, or when the slides are all
-   * in one component of your own.
-   */
-  slides?: number
+  /** How many slides there are. The server makes the buttons from it. */
+  slides: number
 }
 
 /**
@@ -68,12 +64,13 @@ export interface BlazePaginationProps extends HTMLAttributes {
 export const BlazePagination: DefineComponent<BlazePaginationProps> =
   defineComponent({
     name: 'BlazePagination',
-    props: { slides: Number },
+    props: { slides: { type: Number, required: true } },
     setup(props) {
       const context = useSliderContext('BlazePagination')
       useAddedLater('BlazePagination')
       // Only for the first render. After that the slider makes the buttons, and
       // because they came in as HTML, Vue doesn't mind.
+      // Without types it can be missing, and then the count of the track is used.
       const innerHTML = paginationHtml(
         context.id,
         props.slides ?? context.slides.count,

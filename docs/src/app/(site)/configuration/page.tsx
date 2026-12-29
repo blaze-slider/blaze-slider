@@ -3,21 +3,23 @@ import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Link } from '@/components/link';
 import { ExampleSlider } from '@/components/slider';
 
-export const generateMetadata = docsMetadata('api/options');
+export const generateMetadata = docsMetadata('configuration');
 
-export default function Options() {
+export default function Configuration() {
   return (
-    <DocsArticle slug="api/options">
+    <DocsArticle slug="configuration">
       <p>
-        The <code>config</code> is one object, and it's shape is same in every
-        framework. Its keys are media queries, and you can customize the options
-        for that query.
+        The <code>config</code> object holds all of the slider's options,
+        grouped by media query. Each group applies when its media query matches.
       </p>
 
       <Versions legend="Framework">
         <Version name="React">
           <CodeBlock lang="tsx">{`
-import { type BlazeConfig, BlazeSlider } from 'blaze-slider/react';
+import {
+  type BlazeConfig,
+  BlazeSlider,
+} from 'blaze-slider/react';
 
 const config: BlazeConfig = {
   all: { slidesToShow: 3 },
@@ -32,7 +34,10 @@ export function Slider() {
         <Version name="Vue">
           <CodeBlock lang="vue">{`
 <script setup lang="ts">
-  import { type BlazeConfig, BlazeSlider } from 'blaze-slider/vue';
+  import {
+    type BlazeConfig,
+    BlazeSlider,
+  } from 'blaze-slider/vue';
 
   const config: BlazeConfig = {
     all: { slidesToShow: 3 },
@@ -50,7 +55,10 @@ export function Slider() {
         <Version name="Svelte">
           <CodeBlock lang="svelte">{`
 <script lang="ts">
-  import { type BlazeConfig, BlazeSlider } from 'blaze-slider/svelte';
+  import {
+    type BlazeConfig,
+    BlazeSlider,
+  } from 'blaze-slider/svelte';
 
   const config: BlazeConfig = {
     all: { slidesToShow: 3 },
@@ -65,7 +73,10 @@ export function Slider() {
         </Version>
         <Version name="Solid">
           <CodeBlock lang="tsx">{`
-import { type BlazeConfig, BlazeSlider } from 'blaze-slider/solid';
+import {
+  type BlazeConfig,
+  BlazeSlider,
+} from 'blaze-slider/solid';
 
 const config: BlazeConfig = {
   all: { slidesToShow: 3 },
@@ -90,6 +101,42 @@ new BlazeSlider(el, config);
 `}</CodeBlock>
         </Version>
       </Versions>
+
+      <ul>
+        <li>
+          <strong>
+            <code>all</code> is for every screen.
+          </strong>{' '}
+          It goes first, with the options that you always want.
+        </li>
+        <li>
+          <strong>
+            When multiple media queries match, their options are combined.
+          </strong>{' '}
+          If they set the same option, the last one wins, just like in a CSS
+          stylesheet.
+        </li>
+        <li>
+          <strong>All options have defaults.</strong> An option that you leave
+          out uses its default.
+        </li>
+      </ul>
+
+      <p>
+        Media queries don't have to be about width. Any{' '}
+        <Link href="https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries">
+          media query
+        </Link>{' '}
+        works:
+      </p>
+
+      <CodeBlock lang="ts">{`
+const config: BlazeConfig = {
+  all: { slidesToShow: 3, enableAutoplay: true },
+  '(orientation: portrait)': { slidesToShow: 1 },
+  '(prefers-reduced-motion)': { enableAutoplay: false },
+};
+`}</CodeBlock>
 
       <h2 id="slidestoshow">slidesToShow</h2>
 

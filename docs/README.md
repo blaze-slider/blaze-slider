@@ -19,13 +19,13 @@ the repo builds both, like Vercel does with [vercel.json](./vercel.json).
 | -------------------------- | ------------------------------------------------------------- |
 | `src/components/prose.css` | How the plain tags in `Prose` look, on every page             |
 | `src/lib/pages.ts`         | Title, description and order of every docs page               |
-| `src/lib/markdown.ts`      | The pages as Markdown, for `/docs/*.mdx` and `llms-full.txt`  |
+| `src/lib/markdown.ts`      | The pages as Markdown, for `/*.mdx` and `llms-full.txt`       |
 | `src/app/(site)`           | The landing page and docs, one `page.tsx` each, in plain tags |
 | `src/components`           | Code blocks, callouts, the sidebar and the live demos         |
 
 ## Adding a page
 
-1. Create `src/app/(site)/docs/<slug>/page.tsx`. Start with a paragraph, not a
+1. Create `src/app/(site)/<slug>/page.tsx`. Start with a paragraph, not a
    title:
 
    ```tsx

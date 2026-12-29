@@ -85,7 +85,7 @@ function example(config: BlazeConfig = three, slides = 'abcdef') {
         <div v-for="slide in state.slides" :key="slide">{{ slide }}</div>
       </BlazeTrack>
       <BlazePrev />
-      <BlazePagination v-if="state.more" />
+      <BlazePagination v-if="state.more" :slides="state.slides.length" />
       <BlazeNext v-if="state.more" class="next">Next</BlazeNext>
     </BlazeSlider>`,
     () => ({ state, slider, onSlide })
@@ -268,6 +268,8 @@ test.each([
   ['one component', '<List />', 0],
   ['static slides', '<div id="a">a</div>'.repeat(30), 30],
 ])('counts %s', async (_, slides, expected) => {
+  // Vue warns that the number of slides is missing
+  warn.mockImplementation(() => {})
   const root = defineComponent({
     components: { ...components, Card, List },
     render: compile(

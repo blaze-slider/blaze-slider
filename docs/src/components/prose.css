@@ -23,15 +23,20 @@
     @apply text-foreground mt-7 mb-2 text-sm leading-6 font-medium;
   }
 
+  /* On the same background as code. The borders are separate for its corners. */
   .prose > table {
-    @apply my-4 w-full text-sm leading-[1.6] tabular-nums;
+    @apply bg-muted/70 mt-6 mb-4 w-full border-separate border-spacing-0 rounded-xl text-sm leading-[1.6] tabular-nums;
 
     :is(th, td) {
-      @apply border-b-[0.5px] py-2 pr-3 text-left align-top last:pr-0 sm:first:w-1/3;
+      @apply border-b-[0.5px] py-2.5 pr-3 text-left align-top first:pl-4 last:pr-4 sm:first:w-1/4;
+    }
+
+    tr:last-child td {
+      @apply border-b-0;
     }
 
     th {
-      @apply text-muted-foreground font-medium;
+      @apply text-muted-foreground/80 text-sm font-normal;
     }
 
     td:not(:first-child) {

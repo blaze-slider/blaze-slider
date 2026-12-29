@@ -44,7 +44,7 @@
         </BlazeTrack>
         <div class="controls">
           <BlazePrev>Previous</BlazePrev>
-          <BlazePagination />
+          <BlazePagination slides={6} />
           <BlazeNext>Next</BlazeNext>
         </div>
       </BlazeSlider>
@@ -58,12 +58,12 @@
         <PhotoSlide name={photo} />
       {/each}
     </BlazeTrack>
-    <div class="controls"><BlazePagination /></div>
+    <div class="controls"><BlazePagination slides={data.photos.length} /></div>
   </BlazeSlider>
 
   <h2>Dots first, slides in one component</h2>
   <BlazeSlider config={{ all: { slidesToShow: 3 } }}>
-    <div class="controls"><BlazePagination /></div>
+    <div class="controls"><BlazePagination slides={5} /></div>
     <BlazeTrack><AllSlides /></BlazeTrack>
   </BlazeSlider>
 </main>
