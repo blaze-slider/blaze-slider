@@ -47,7 +47,7 @@ export default function HomePage() {
   return (
     <>
       <div className="pt-28">
-        <div className="text-muted-foreground/50 relative mb-6 -ml-[0.07em] flex text-9xl font-light tracking-[-0.03em]">
+        <div className="text-muted-foreground/50 relative mb-6 -ml-[0.07em] flex text-9xl leading-[0.9] font-light tracking-[-0.03em]">
           <h1>
             <span className="block"> Blaze </span>
             <span className="block"> Slider </span>
@@ -57,16 +57,14 @@ export default function HomePage() {
         <p className="text-pretty">{description}</p>
       </div>
 
-      <div className="my-12">
+      <div className="mt-12 mb-24">
         <Hero />
       </div>
-
-      {/*<div className="h-6" />*/}
 
       <Prose>
         <Features features={features} />
 
-        <div className="h-6" />
+        <hr className="my-16" />
 
         <h2 id="benchmark">Benchmark</h2>
 
@@ -78,11 +76,9 @@ export default function HomePage() {
           </Link>
         </p>
 
-        <div className="h-2" />
-
         <Benchmark results={benchmark.results[10]} />
 
-        <div className="h-6" />
+        <hr className="my-16" />
 
         <h2 id="you-might-not-need-a-carousel-library">
           You might not need a carousel library
