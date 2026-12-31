@@ -1,10 +1,5 @@
-export {
-  BlazeNext,
-  BlazePagination,
-  type BlazePaginationProps,
-  BlazePrev,
-  BlazeTrack,
-} from './parts.ts'
+export { useBlazeSlider } from './context.ts'
+export { BlazeTrack } from './parts.ts'
 export { BlazeSlider, type BlazeSliderProps } from './slider.ts'
 export type {
   BlazeConfig,
@@ -12,3 +7,4 @@ export type {
   MediaConfig,
   SlideChangeCallback,
 } from '../types.ts'
+export type { SliderState } from '../store.ts'

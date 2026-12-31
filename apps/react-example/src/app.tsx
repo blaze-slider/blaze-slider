@@ -1,12 +1,6 @@
 import { useRef, useState } from 'react'
 import type Slider from 'blaze-slider'
-import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
-  BlazeSlider,
-  BlazeTrack,
-} from 'blaze-slider/react'
+import { useBlazeSlider, BlazeSlider, BlazeTrack } from 'blaze-slider/react'
 
 export function App() {
   const slider = useRef<Slider>(null)
@@ -19,6 +13,7 @@ export function App() {
     <main>
       <h1>React</h1>
       <BlazeSlider
+        slides={slides.length}
         ref={slider}
         config={{
           all: { slidesToShow: columns, loop },
@@ -31,11 +26,7 @@ export function App() {
             <div key={slide}>{slide}</div>
           ))}
         </BlazeTrack>
-        <div className="controls">
-          <BlazePrev>Previous</BlazePrev>
-          <BlazePagination slides={slides.length} />
-          <BlazeNext>Next</BlazeNext>
-        </div>
+        <Controls />
       </BlazeSlider>
       <p>Last change: page {page + 1}</p>
       <button onClick={() => setSlides([...slides, slides.length + 1])}>
@@ -52,5 +43,31 @@ export function App() {
       </button>{' '}
       <button onClick={() => slider.current?.next(2)}>2 ahead</button>
     </main>
+  )
+}
+
+function Controls() {
+  const { activePage, pageCount, canPrev, canNext, prev, next, goTo } =
+    useBlazeSlider()
+  return (
+    <div className="controls">
+      <button className="blaze-prev" disabled={!canPrev} onClick={() => prev()}>
+        Previous
+      </button>
+      <div className="blaze-pagination">
+        {Array.from({ length: pageCount }, (_, page) => (
+          <button
+            key={page}
+            className={page === activePage ? 'active' : undefined}
+            aria-label={`${page + 1} of ${pageCount}`}
+            aria-current={page === activePage ? 'page' : undefined}
+            onClick={() => goTo(page)}
+          />
+        ))}
+      </div>
+      <button className="blaze-next" disabled={!canNext} onClick={() => next()}>
+        Next
+      </button>
+    </div>
   )
 }

@@ -1,20 +1,20 @@
 <!--
 @component
-A slider. Put a `BlazeTrack` with your slides in it, and `BlazePrev`,
-`BlazeNext` and `BlazePagination` wherever you want them.
+Put slides in `BlazeTrack` and build controls with `useBlazeSlider`.
 
 `bind:this` has methods like `next()`. The config and the slides can change at
 any time, and it keeps showing the same slide.
 -->
 <script lang="ts">
-  import { countSlides } from '#count-slides'
-  import { getAllContexts, onMount, untrack } from 'svelte'
+  import { createSliderStore } from '../store.ts'
+  import { onMount, untrack } from 'svelte'
   import { configKey } from '../utils/config-key.ts'
   import Slider from '../index.ts'
   import { setSliderContext } from './context.ts'
   import type { BlazeSliderProps } from './types.ts'
 
   let {
+    slides,
     config,
     onSlide,
     class: className,
@@ -23,18 +23,17 @@ any time, and it keeps showing the same slide.
   }: BlazeSliderProps = $props()
 
   const id = $props.id()
-  const context = setSliderContext({
+  const store = untrack(() => createSliderStore(slides, config))
+  setSliderContext({
     id,
+    store,
+    get slides() {
+      return slides
+    },
     get config() {
       return config
     },
   })
-  context.count = countSlides(
-    context,
-    getAllContexts(),
-    untrack(() => children)
-  )
-
   let element: HTMLElement
   // Configs are often written inline, so a new object isn't always a change.
   // Svelte replaces all classes and styles, also the ones from the slider.
@@ -42,8 +41,7 @@ any time, and it keeps showing the same slide.
   let applied: string | undefined
 
   onMount(() => {
-    const slider = new Slider(element, config)
-    context.slider = slider
+    const slider = new Slider(element, config, store)
     applied = key
     slider.onSlide((...args) => onSlide?.(...args))
     // Slides can come and go without this component knowing.
@@ -53,33 +51,36 @@ any time, and it keeps showing the same slide.
       observer.disconnect()
       // It can still be in view, in a transition, so it has to keep its looks.
       slider.stop()
-      context.slider = undefined
     }
   })
 
   $effect(() => {
     if (applied === key) return
     applied = key
-    context.slider?.update(config)
+    store.getSlider()?.update(config)
   })
 
   /** Goes to the next page, or a number of pages ahead. */
   export function next(count?: number) {
-    context.slider?.next(count)
+    store.getSlider()?.next(count)
   }
 
   /** Goes to the previous page, or a number of pages back. */
   export function prev(count?: number) {
-    context.slider?.prev(count)
+    store.getSlider()?.prev(count)
+  }
+
+  export function goTo(page: number) {
+    store.getSlider()?.goTo(page)
   }
 
   export function stopAutoplay() {
-    context.slider?.stopAutoplay()
+    store.getSlider()?.stopAutoplay()
   }
 
   /** The slider itself, once it's on the page. */
   export function getSlider(): Slider | undefined {
-    return context.slider
+    return store.getSlider() ?? undefined
   }
 </script>
 

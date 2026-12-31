@@ -1,7 +1,9 @@
-import type { HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements'
+import type { HTMLAttributes } from 'svelte/elements'
 import type { BlazeConfig, SlideChangeCallback } from '../types.ts'
 
 export interface BlazeSliderProps extends HTMLAttributes<HTMLDivElement> {
+  /** Total number of slides for the initial layout and controls. */
+  slides: number
   /** Options by media query. `all` is for every screen. */
   config?: BlazeConfig
   /** Called after every slide change. */
@@ -9,13 +11,3 @@ export interface BlazeSliderProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export type BlazeTrackProps = HTMLAttributes<HTMLDivElement>
-
-export type BlazeButtonProps = HTMLButtonAttributes
-
-export interface BlazePaginationProps extends Omit<
-  HTMLAttributes<HTMLDivElement>,
-  'children'
-> {
-  /** How many slides there are. The server makes the buttons from it. */
-  slides: number
-}

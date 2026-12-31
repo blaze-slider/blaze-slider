@@ -7,3 +7,4 @@ export type {
 } from './types.ts'
 
 export default BlazeSlider
+export type { SliderState } from './store.ts'

@@ -101,16 +101,36 @@
   opacity: 1;
 }
 
-/* Keep long demos within the viewport, with three dots on either side. */
-.demo .blaze-pagination:has(> button:nth-of-type(21)) {
-  button:not(
-    .active,
-    .active + button,
-    .active + button + button,
-    .active + button + button + button,
-    :has(+ .active, + button + .active, + button + button + .active)
-  ) {
+/* Show three pages on either side of the active page, wrapping at the ends. */
+.demo .blaze-pagination:has(> button:nth-of-type(7)) {
+  button {
     display: none;
+  }
+
+  button::before {
+    transition: none;
+  }
+
+  .active,
+  .active + button,
+  .active + button + button,
+  .active + button + button + button,
+  button:has(+ .active, + button + .active, + button + button + .active) {
+    display: flex;
+  }
+
+  &:has(.active:first-of-type) button:nth-last-of-type(-n + 3),
+  &:has(.active:nth-of-type(2)) button:nth-last-of-type(-n + 2),
+  &:has(.active:nth-of-type(3)) button:last-of-type {
+    display: flex;
+    order: -1;
+  }
+
+  &:has(.active:last-of-type) button:nth-of-type(-n + 3),
+  &:has(.active:nth-last-of-type(2)) button:nth-of-type(-n + 2),
+  &:has(.active:nth-last-of-type(3)) button:first-of-type {
+    display: flex;
+    order: 1;
   }
 }
 

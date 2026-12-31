@@ -18,13 +18,7 @@
 </script>
 
 <script lang="ts">
-  import {
-    BlazeNext,
-    BlazePagination,
-    BlazePrev,
-    BlazeSlider,
-    BlazeTrack,
-  } from '../../src/svelte'
+  import { BlazeSlider, BlazeTrack } from '../../src/svelte'
 
   const {
     state,
@@ -34,11 +28,13 @@
     onmount?: (slider: BlazeSlider) => void
   } = $props()
 
+  import Controls from './Controls.svelte'
   let slider: BlazeSlider
   $effect(() => onmount?.(slider))
 </script>
 
 <BlazeSlider
+  slides={state.slides.length}
   bind:this={slider}
   config={state.config}
   class={state.class}
@@ -51,9 +47,5 @@
       <div>{slide}</div>
     {/each}
   </BlazeTrack>
-  <BlazePrev />
-  {#if state.more}
-    <BlazePagination slides={state.slides.length} />
-    <BlazeNext class="next">Next</BlazeNext>
-  {/if}
+  {#if state.more}<Controls />{/if}
 </BlazeSlider>

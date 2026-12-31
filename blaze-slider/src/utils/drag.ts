@@ -6,7 +6,6 @@ import {
   wrapNext,
   wrapPrev,
 } from './methods.ts'
-import { setActiveButton } from './pagination.ts'
 import { onSlideEnd } from './scroll.ts'
 
 /** A flick goes as far as its speed would take it in this many ms */
@@ -123,8 +122,8 @@ function createDrag(slider: BlazeSlider) {
     slider.dragged = distance - (past * 2) / 3
     disableTransition(slider)
     updateTransform(slider, false, slideSize)
-    // the dots follow the track, and not where it will stop
-    setActiveButton(slider, findPage(distance).index)
+    // Report the nearest page throughout a drag or glide.
+    slider.store.update(slider, findPage(distance).index)
   }
 
   function settle() {

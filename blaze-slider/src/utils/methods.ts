@@ -43,3 +43,15 @@ export function enableTransition(slider: BlazeSlider) {
 export function disableTransition(slider: BlazeSlider) {
   slider.track.style.transitionDuration = `0ms`
 }
+
+/** Navigate by page, taking the shorter route when the track loops. */
+export function goTo(slider: BlazeSlider, page: number) {
+  const count = slider.states.length
+  if (!Number.isInteger(page) || page < 0 || page >= count) return
+  let delta = page - slider.stateIndex
+  if (slider.config.loop && Math.abs(delta) > count / 2) {
+    delta -= Math.sign(delta) * count
+  }
+  if (delta > 0) slider.next(delta)
+  if (delta < 0) slider.prev(-delta)
+}

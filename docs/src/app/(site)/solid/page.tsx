@@ -1,3 +1,4 @@
+import { SliderStateTable, SliderHydration } from '@/components/slider-state';
 import { CodeBlock } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Install } from '@/components/install';
@@ -10,7 +11,8 @@ export default function SolidPage() {
   return (
     <DocsArticle slug="solid">
       <p>
-        Build carousels in Solid with full SSR support and zero layout shifts.
+        Build carousels in Solid with a server-rendered track and custom
+        controls.
       </p>
 
       <h2 id="install">Install</h2>
@@ -25,10 +27,9 @@ export default function SolidPage() {
       </p>
 
       <CodeBlock lang="jsx">{`
+import { For } from 'solid-js';
 import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
+  useBlazeSlider,
   BlazeSlider,
   BlazeTrack,
 } from 'blaze-slider/solid';
@@ -36,6 +37,7 @@ import {
 export function Slider() {
   return (
     <BlazeSlider
+      slides={4}
       config={{
         all: { slidesToShow: 3 },
         '(max-width: 500px)': { slidesToShow: 1 },
@@ -47,9 +49,7 @@ export function Slider() {
         <div>3</div>
         <div>4</div>
       </BlazeTrack>
-      <BlazePrev />
-      <BlazePagination slides={4} />
-      <BlazeNext />
+      <Controls />
     </BlazeSlider>
   );
 }
@@ -83,6 +83,16 @@ export function Slider() {
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td>
+              <code>slides</code>
+            </td>
+            <td>
+              Required. The total number of slides, such as{' '}
+              <code>photos.length</code>. Blaze uses this for the initial layout
+              and page count.
+            </td>
+          </tr>
           <tr>
             <td>
               <code>config</code>
@@ -124,40 +134,47 @@ export function Slider() {
         anywhere in <code>BlazeSlider</code>.
       </p>
 
-      <h2 id="blazeprev-and-blazenext">BlazePrev and BlazeNext</h2>
-
+      <h2 id="useblazeslider">useBlazeSlider</h2>
       <p>
-        Optional navigation buttons to the previous and next slides. They're
-        empty by default, so put your own icon or text inside.
+        Define <code>Controls</code> in the same file. The hook returns an
+        accessor. Read <code>slider()</code> inside JSX to track changes.
       </p>
+      <CodeBlock lang="jsx">{`
+function Controls() {
+  const slider = useBlazeSlider();
+  const pages = () => Array.from({ length: slider().pageCount }, (_, i) => i);
 
-      <h2 id="blazepagination">BlazePagination</h2>
-
+  return (
+    <div class="controls">
+      <button type="button" disabled={!slider().canPrev} onClick={() => slider().prev()}>
+        Previous
+      </button>
+      <div class="dots">
+        <For each={pages()}>
+          {i => (
+            <button
+              type="button"
+              aria-label={(i + 1) + ' of ' + slider().pageCount}
+              aria-current={slider().activePage === i ? 'page' : undefined}
+              onClick={() => slider().goTo(i)}
+            />
+          )}
+        </For>
+      </div>
+      <button type="button" disabled={!slider().canNext} onClick={() => slider().next()}>
+        Next
+      </button>
+    </div>
+  );
+}
+`}</CodeBlock>
       <p>
-        Optional pagination, with a button for each page. The current one has
-        class <code>active</code>.
+        You control the markup and styling. Use the{' '}
+        <Link href="/react#pagination">dot styles</Link> from the React example
+        with these buttons, or replace them with your own UI.
       </p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Prop</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <code>slides</code>
-            </td>
-            <td>
-              Required. The number of slides, like <code>photos.length</code>.
-              It's used to render the pagination buttons on the server, so they
-              don't pop in when the slider starts.
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <SliderStateTable />
+      <SliderHydration />
     </DocsArticle>
   );
 }

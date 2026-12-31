@@ -27,7 +27,7 @@ const config: BlazeConfig = {
 };
 
 export function Slider() {
-  return <BlazeSlider config={config}>{/* ... */}</BlazeSlider>;
+  return <BlazeSlider slides={6} config={config}>{/* ... */}</BlazeSlider>;
 }
 `}</CodeBlock>
         </Version>
@@ -46,7 +46,7 @@ export function Slider() {
 </script>
 
 <template>
-  <BlazeSlider :config="config">
+  <BlazeSlider :slides="6" :config="config">
     <!-- ... -->
   </BlazeSlider>
 </template>
@@ -66,7 +66,7 @@ export function Slider() {
   };
 </script>
 
-<BlazeSlider {config}>
+<BlazeSlider slides={6} {config}>
   <!-- ... -->
 </BlazeSlider>
 `}</CodeBlock>
@@ -84,7 +84,7 @@ const config: BlazeConfig = {
 };
 
 export function Slider() {
-  return <BlazeSlider config={config}>{/* ... */}</BlazeSlider>;
+  return <BlazeSlider slides={6} config={config}>{/* ... */}</BlazeSlider>;
 }
 `}</CodeBlock>
         </Version>
@@ -285,9 +285,10 @@ const config: BlazeConfig = {
       <h2 id="enableautoplay">enableAutoplay</h2>
 
       <p>
-        Whether the slider automatically advances slides. It stops for good once
-        someone uses the slider, like with a drag, a scroll, a tap, the
-        pagination or a navigation button. The default is <code>false</code>.
+        Whether the slider automatically advances slides. Dragging, scrolling,
+        or clicking inside the slider stops autoplay. For controls outside the
+        slider, call <code>stopAutoplay()</code> when they're used. The default
+        is <code>false</code>.
       </p>
 
       <CodeBlock lang="ts">{`

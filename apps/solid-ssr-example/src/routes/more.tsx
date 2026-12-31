@@ -1,12 +1,6 @@
+import { Controls } from '../Controls'
 import { createMemo, For } from 'solid-js'
-import {
-  type BlazeConfig,
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
-  BlazeSlider,
-  BlazeTrack,
-} from 'blaze-slider/solid'
+import { type BlazeConfig, BlazeSlider, BlazeTrack } from 'blaze-slider/solid'
 
 /** Things that make it harder to know the dots before the script runs. */
 const examples: Record<string, BlazeConfig> = {
@@ -46,37 +40,32 @@ export default function More() {
         {([title, config]) => (
           <section>
             <h2>{title}</h2>
-            <BlazeSlider config={config}>
+            <BlazeSlider slides={6} config={config}>
               <BlazeTrack>
                 <For each={[1, 2, 3, 4, 5, 6]}>
                   {(slide) => <div>{slide}</div>}
                 </For>
               </BlazeTrack>
-              <div class="controls">
-                <BlazePrev>Previous</BlazePrev>
-                <BlazePagination slides={6} />
-                <BlazeNext>Next</BlazeNext>
-              </div>
+              <Controls />
             </BlazeSlider>
           </section>
         )}
       </For>
 
       <h2>Slides from the server</h2>
-      <BlazeSlider config={{ all: { slidesToShow: 3 } }}>
+      <BlazeSlider
+        slides={photos().length}
+        config={{ all: { slidesToShow: 3 } }}
+      >
         <BlazeTrack>
           <For each={photos()}>{(photo) => <div>{photo}</div>}</For>
         </BlazeTrack>
-        <div class="controls">
-          <BlazePagination slides={photos().length} />
-        </div>
+        <Controls />
       </BlazeSlider>
 
       <h2>Dots first, slides in one component</h2>
-      <BlazeSlider config={{ all: { slidesToShow: 3 } }}>
-        <div class="controls">
-          <BlazePagination slides={5} />
-        </div>
+      <BlazeSlider slides={5} config={{ all: { slidesToShow: 3 } }}>
+        <Controls />
         <BlazeTrack>
           <AllSlides />
         </BlazeTrack>

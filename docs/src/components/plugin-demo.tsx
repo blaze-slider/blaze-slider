@@ -221,6 +221,7 @@ export function PluginDemo() {
   return (
     <div className="my-8 [--demo-padding:40px]">
       <ExampleSlider
+        withPagination={false}
         withNavigation={slideCount > config.all.slidesToShow}
         config={config}
       >

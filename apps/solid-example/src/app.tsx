@@ -1,12 +1,7 @@
+import { Controls } from './Controls'
 import { createSignal, For } from 'solid-js'
 import type Slider from 'blaze-slider'
-import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
-  BlazeSlider,
-  BlazeTrack,
-} from 'blaze-slider/solid'
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/solid'
 
 export function App() {
   let slider!: Slider
@@ -19,6 +14,7 @@ export function App() {
     <main>
       <h1>Solid</h1>
       <BlazeSlider
+        slides={slides().length}
         ref={slider}
         config={{
           all: { slidesToShow: columns(), loop: loop() },
@@ -29,11 +25,7 @@ export function App() {
         <BlazeTrack>
           <For each={slides()}>{(slide) => <div>{slide}</div>}</For>
         </BlazeTrack>
-        <div class="controls">
-          <BlazePrev>Previous</BlazePrev>
-          <BlazePagination slides={slides().length} />
-          <BlazeNext>Next</BlazeNext>
-        </div>
+        <Controls />
       </BlazeSlider>
       <p>Last change: page {page() + 1}</p>
       <button onClick={() => setSlides([...slides(), slides().length + 1])}>

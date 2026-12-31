@@ -1,3 +1,4 @@
+import { SliderStateTable } from '@/components/slider-state';
 import { Callout } from '@/components/callout';
 import { CodeBlock, Version, Versions } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
@@ -33,18 +34,18 @@ export default function JavaScriptPage() {
         <div>4</div>
       </div>
     </div>
-    <div class="blaze-pagination"></div>
+    <div class="controls">
+      <button type="button" class="previous">Previous</button>
+      <div class="dots"></div>
+      <button type="button" class="next">Next</button>
+    </div>
   </div>
 </div>
 `}</CodeBlock>
 
       <p>
-        The slider adds a pagination button for each page to{' '}
-        <code>.blaze-pagination</code>. For navigation buttons to the previous
-        and next slides, add a <code>{'<button>'}</code> with the class{' '}
-        <code>blaze-prev</code> and one with <code>blaze-next</code>. All of
-        these are optional, and can go anywhere inside{' '}
-        <code>.blaze-slider</code>, also in elements of your own.
+        Write your own controls and attach their click handlers after starting
+        the slider. The control classes here are yours to choose.
       </p>
 
       <Callout type="warn">
@@ -81,6 +82,7 @@ const slider = new BlazeSlider(el, {
       </Versions>
 
       <ExampleSlider
+        withNavigation
         config={{
           all: { slidesToShow: 3 },
           '(max-width: 500px)': { slidesToShow: 1 },
@@ -143,6 +145,49 @@ const slider = new BlazeSlider(el, {
         What you get back is the slider, to call{' '}
         <Link href="/methods">methods</Link> on.
       </p>
+
+      <h2 id="controls">Custom controls</h2>
+      <p>
+        Call <code>slider.subscribe()</code> to render controls immediately and
+        update them when the state changes. The example keeps the buttons in
+        place while you navigate so keyboard focus stays on the same element.
+      </p>
+      <CodeBlock lang="js">{`
+const previous = el.querySelector('.previous');
+const next = el.querySelector('.next');
+const dots = el.querySelector('.dots');
+
+previous.onclick = () => slider.prev();
+next.onclick = () => slider.next();
+
+const unsubscribe = slider.subscribe(state => {
+  const { activePage, pageCount, canPrev, canNext, goTo } = state;
+  previous.disabled = !canPrev;
+  next.disabled = !canNext;
+
+  if (dots.childElementCount !== pageCount) {
+    dots.replaceChildren();
+    for (let i = 0; i < pageCount; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.ariaLabel = (i + 1) + ' of ' + pageCount;
+      dot.onclick = () => goTo(i);
+      dots.append(dot);
+    }
+  }
+
+  Array.from(dots.children).forEach((dot, i) => {
+    dot.ariaCurrent = i === activePage ? 'page' : null;
+  });
+});
+`}</CodeBlock>
+      <p>
+        Use the <Link href="/react#pagination">dot styles</Link> to match this
+        demo. Call <code>unsubscribe()</code> to stop listening. For a single
+        read, use <code>slider.getSnapshot()</code>. Both give you the same
+        state and actions.
+      </p>
+      <SliderStateTable />
 
       <h2 id="layout-shifts">Layout shifts</h2>
 

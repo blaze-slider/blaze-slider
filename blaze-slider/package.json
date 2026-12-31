@@ -39,14 +39,6 @@
     },
     "./dist/*": "./dist/*"
   },
-  "imports": {
-    "#count-slides": {
-      "types": "./dist/svelte/count-slides.d.ts",
-      "worker": "./dist/svelte/count-slides.js",
-      "browser": "./dist/svelte/count-slides.browser.js",
-      "default": "./dist/svelte/count-slides.js"
-    }
-  },
   "typesVersions": {
     "*": {
       "plugins": [

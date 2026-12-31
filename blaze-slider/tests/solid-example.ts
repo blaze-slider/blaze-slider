@@ -1,9 +1,7 @@
-import { type Component, createComponent, For } from 'solid-js'
+import { createComponent, For } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
+  useBlazeSlider,
   BlazeSlider,
   BlazeTrack,
   type BlazeConfig,
@@ -21,11 +19,48 @@ const Slides = (props: { each: string[] }) =>
     children: slide,
   })
 
+function Controls() {
+  const slider = useBlazeSlider()
+  return [
+    element('button', {
+      class: 'blaze-prev',
+      onClick: () => slider().prev(),
+      children: 'Previous',
+    }),
+    element('div', {
+      class: 'blaze-pagination',
+      get children() {
+        return For({
+          get each() {
+            return Array.from({ length: slider().pageCount }, (_, i) => i)
+          },
+          children: (page) =>
+            element('button', {
+              get class() {
+                return page === slider().activePage ? 'active' : ''
+              },
+              onClick: () => slider().goTo(page),
+              children: page + 1,
+            }),
+        })
+      },
+    }),
+    element('button', {
+      class: 'blaze-next next',
+      onClick: () => slider().next(),
+      children: 'Next',
+    }),
+  ] as JSX.Element
+}
+
 /** A slider the way JSX compiles it, with getters for what can change. */
 export const Example = (
-  props: BlazeSliderProps & { slides: string[]; more?: boolean }
+  props: Omit<BlazeSliderProps, 'slides'> & { slides: string[]; more?: boolean }
 ): JSX.Element =>
   createComponent(BlazeSlider, {
+    get slides() {
+      return props.slides.length
+    },
     get config() {
       return props.config
     },
@@ -46,18 +81,7 @@ export const Example = (
             })
           },
         }),
-        createComponent(BlazePrev, {}),
-        () =>
-          props.more === false
-            ? null
-            : [
-                createComponent(BlazePagination, {
-                  get slides() {
-                    return props.slides.length
-                  },
-                }),
-                createComponent(BlazeNext, { class: 'next', children: 'Next' }),
-              ],
+        () => (props.more === false ? null : createComponent(Controls, {})),
       ] as JSX.Element
     },
   })
@@ -73,21 +97,19 @@ export const cases: Record<string, [() => JSX.Element, number]> = {
   'the pagination first': [() => createComponent(Several, {}), 3],
 }
 
-/** Without types, the number of slides can be missing. */
-const Uncounted = BlazePagination as Component<{ slides?: number }>
-
 export const Case = (props: { name: string }): JSX.Element =>
   createComponent(BlazeSlider, {
+    slides: cases[props.name][1],
     get children() {
       const isFirst = props.name === 'the pagination first'
       return [
-        isFirst && createComponent(BlazePagination, { slides: 3 }),
+        isFirst && createComponent(Controls, {}),
         createComponent(BlazeTrack, {
           get children() {
             return cases[props.name][0]()
           },
         }),
-        !isFirst && createComponent(Uncounted, {}),
+        !isFirst && createComponent(Controls, {}),
       ]
     },
   })

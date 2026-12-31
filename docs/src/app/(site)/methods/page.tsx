@@ -1,3 +1,4 @@
+import { Link } from '@/components/link';
 import { CodeBlock, Version, Versions } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 
@@ -16,7 +17,7 @@ export default function MethodsPage() {
           <CodeBlock lang="jsx">{`
 'use client';
 
-import { useRef } from 'react';
+import { Children, useRef } from 'react';
 import {
   BlazeSlider,
   BlazeTrack,
@@ -27,7 +28,7 @@ export function Example({ children }) {
 
   return (
     <>
-      <BlazeSlider ref={slider}>
+      <BlazeSlider slides={Children.count(children)} ref={slider}>
         <BlazeTrack>{children}</BlazeTrack>
       </BlazeSlider>
       <button onClick={() => slider.current?.next()}>Next</button>
@@ -50,11 +51,12 @@ export function Example({ children }) {
     BlazeTrack,
   } from 'blaze-slider/vue';
 
+  defineProps({ slides: Number });
   const slider = useTemplateRef('slider');
 </script>
 
 <template>
-  <BlazeSlider ref="slider">
+  <BlazeSlider :slides="slides" ref="slider">
     <BlazeTrack><slot /></BlazeTrack>
   </BlazeSlider>
   <button @click="slider.next()">Next</button>
@@ -73,11 +75,11 @@ export function Example({ children }) {
     BlazeTrack,
   } from 'blaze-slider/svelte';
 
-  let { children } = $props();
+  let { children, slides } = $props();
   let slider;
 </script>
 
-<BlazeSlider bind:this={slider}>
+<BlazeSlider {slides} bind:this={slider}>
   <BlazeTrack>{@render children()}</BlazeTrack>
 </BlazeSlider>
 <button onclick={() => slider.next()}>Next</button>
@@ -99,7 +101,7 @@ export function Example(props) {
 
   return (
     <>
-      <BlazeSlider ref={slider}>
+      <BlazeSlider slides={props.slides} ref={slider}>
         <BlazeTrack>{props.children}</BlazeTrack>
       </BlazeSlider>
       <button onClick={() => slider.next()}>Next</button>
@@ -135,6 +137,21 @@ button.addEventListener('click', () => slider.next());
 slider.next();
 slider.prev(2);
 `}</CodeBlock>
+
+      <h2 id="goto">goTo</h2>
+      <p>
+        Jump to a zero-based page index. When looping, Blaze takes the shorter
+        route. For example, the third page is <code>slider.goTo(2)</code>.
+      </p>
+
+      <h2 id="subscribe">subscribe and getSnapshot</h2>
+      <p>
+        Read <code>slider.getSnapshot()</code> on the slider instance or call{' '}
+        <code>slider.subscribe(listener)</code> for the initial state and each
+        change. See <Link href="/javascript#controls">custom controls</Link> for
+        the available state and actions. Inside a framework component, use{' '}
+        <code>useBlazeSlider()</code>.
+      </p>
 
       <h2 id="stopautoplay">stopAutoplay</h2>
 

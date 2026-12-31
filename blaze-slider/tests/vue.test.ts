@@ -11,9 +11,7 @@ import {
 } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
+  useBlazeSlider,
   BlazeSlider,
   BlazeTrack,
   type BlazeConfig,
@@ -24,10 +22,18 @@ import { baseCss } from '../src/css'
 // @ts-expect-error - jsdom has no matchMedia
 window.matchMedia = (media: string) => ({ matches: media === 'all' })
 
+const Controls = defineComponent({
+  setup: () => ({ slider: useBlazeSlider() }),
+  render: compile(`<div>
+    <button class="blaze-prev" :disabled="!slider.canPrev" @click="slider.prev()">Previous</button>
+    <div class="blaze-pagination">
+      <button v-for="n in slider.pageCount" :key="n" :class="{ active: slider.activePage === n - 1 }" @click="slider.goTo(n - 1)">{{n}}</button>
+    </div>
+    <button class="blaze-next next" :disabled="!slider.canNext" @click="slider.next()">Next</button>
+  </div>`),
+})
 const components = {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
+  Controls,
   BlazeSlider,
   BlazeTrack,
 }
@@ -80,13 +86,11 @@ function example(config: BlazeConfig = three, slides = 'abcdef') {
   const slider = ref<BlazeSliderExposed>()
   const onSlide = vi.fn()
   const root = component(
-    `<BlazeSlider ref="slider" :config="state.config" :class="state.className" @slide="onSlide">
+    `<BlazeSlider :slides="state.slides.length" ref="slider" :config="state.config" :class="state.className" @slide="onSlide">
       <BlazeTrack class="track">
         <div v-for="slide in state.slides" :key="slide">{{ slide }}</div>
       </BlazeTrack>
-      <BlazePrev />
-      <BlazePagination v-if="state.more" :slides="state.slides.length" />
-      <BlazeNext v-if="state.more" class="next">Next</BlazeNext>
+      <Controls v-if="state.more" />
     </BlazeSlider>`,
     () => ({ state, slider, onSlide })
   )
@@ -221,8 +225,8 @@ test('has the layout and dots in the html from the server, and hydrates', async 
   page.replaceChildren(await serve(root))
   expect(page.innerHTML).toContain(`<style>${baseCss}`)
   expect(page.innerHTML).toContain('{--slides-to-show:3;--slide-gap:10px;}')
-  const html = () =>
-    dots().map((dot) => dot.outerHTML.replace(' data-blaze-placeholder=""', ''))
+  const html = () => dots().map((dot) => dot.outerHTML)
+  const firstDot = dots()[0]
   const before = html()
   expect(before).toHaveLength(6)
   expect(activeDot()).toBe(0)
@@ -232,7 +236,7 @@ test('has the layout and dots in the html from the server, and hydrates', async 
   app.mount(page.firstElementChild!)
   expect(html()).toEqual(before)
   expect([...track().children]).toEqual(slides)
-  expect(page.querySelector('[data-blaze-placeholder]')).toBe(null)
+  expect(dots()[0]).toBe(firstDot)
   ;(dots()[2] as HTMLElement).click()
   await wait(1000)
   expect(activeDot()).toBe(2)
@@ -265,15 +269,13 @@ test.each([
   ['comments', '<!-- a --><div /><div v-if="false" /><div />', 2],
   ['components', '<Card v-for="n in 4" :key="n" />', 4],
   // one component could be any number of slides
-  ['one component', '<List />', 0],
+  ['one component', '<List />', 3],
   ['static slides', '<div id="a">a</div>'.repeat(30), 30],
 ])('counts %s', async (_, slides, expected) => {
-  // Vue warns that the number of slides is missing
-  warn.mockImplementation(() => {})
   const root = defineComponent({
     components: { ...components, Card, List },
     render: compile(
-      `<BlazeSlider><BlazeTrack>${slides}</BlazeTrack><BlazePagination /></BlazeSlider>`
+      `<BlazeSlider :slides="${expected}"><BlazeTrack>${slides}</BlazeTrack><Controls /></BlazeSlider>`
     ),
   } as never)
   expect(await servedDots(root)).toBe(expected)
@@ -282,8 +284,8 @@ test.each([
 test('takes the number of slides', async () => {
   const root = defineComponent({
     render: () =>
-      h(BlazeSlider, null, () => [
-        h(BlazePagination, { slides: 3 }),
+      h(BlazeSlider, { slides: 3 }, () => [
+        h(Controls),
         h(BlazeTrack, null, () => [h(List)]),
       ]),
   })
@@ -292,5 +294,5 @@ test('takes the number of slides', async () => {
 
 test('parts need a slider', () => {
   warn.mockImplementation(() => {})
-  expect(() => mount(BlazePrev)).toThrow('BlazePrev has to be inside')
+  expect(() => mount(Controls)).toThrow('useBlazeSlider has to be inside')
 })

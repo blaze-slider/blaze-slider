@@ -12,19 +12,16 @@
 </script>
 
 <script lang="ts">
-  import type { Component } from 'svelte'
-  import { BlazePagination, BlazeSlider, BlazeTrack } from '../../src/svelte'
+  import Controls from './Controls.svelte'
+  import { BlazeSlider, BlazeTrack } from '../../src/svelte'
   import List from './List.svelte'
 
   const { name }: { name: string } = $props()
-
-  /** Without types, the number of slides can be missing. */
-  const Uncounted = BlazePagination as Component<{ slides?: number }>
 </script>
 
-<BlazeSlider>
+<BlazeSlider slides={cases[name as keyof typeof cases]}>
   {#if name === 'the pagination first'}
-    <Uncounted />
+    <Controls />
   {/if}
   <BlazeTrack title="a > b">
     {#if name === 'one component' || name === 'the pagination first'}
@@ -51,7 +48,7 @@
       </ul>
     {:else if name === 'a slider in a slide'}
       <div>
-        <BlazeSlider>
+        <BlazeSlider slides={3}>
           <BlazeTrack><List /></BlazeTrack>
         </BlazeSlider>
       </div>
@@ -59,6 +56,6 @@
     {/if}
   </BlazeTrack>
   {#if name !== 'the pagination first'}
-    <Uncounted />
+    <Controls />
   {/if}
 </BlazeSlider>

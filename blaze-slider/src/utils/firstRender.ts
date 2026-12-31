@@ -1,54 +1,32 @@
 // What a slider looks like before its script runs. The server doesn't know the
 // size of the screen, so everything that depends on it is in CSS.
-import { countPages } from '../automata/calculatePages.ts'
-import { PLACEHOLDER } from '../constants.ts'
 import { baseCss } from '../css.ts'
-import type { AutomataConfig, BlazeConfig, MediaConfig } from '../types.ts'
+import type { BlazeConfig, MediaConfig } from '../types.ts'
 import { effectStyle, properties, slideEffects } from './effect-style.ts'
 import { defaultConfig } from './config.ts'
 import { type Condition, inMedia } from './media.ts'
 
 interface Case {
   conditions: Condition[]
-  options: AutomataConfig
+  slidesToShow: number
   plugins?: MediaConfig['plugins']
 }
 
-const merge = (
-  base: AutomataConfig,
-  options: Partial<MediaConfig>
-): AutomataConfig => ({
-  slidesToShow: options.slidesToShow ?? base.slidesToShow,
-  slidesToScroll: options.slidesToScroll ?? base.slidesToScroll,
-  loop: options.loop ?? base.loop,
-})
-
 const isSame = (a: Case, b: Case) =>
-  a.options.loop === b.options.loop &&
-  a.options.slidesToShow === b.options.slidesToShow &&
-  a.options.slidesToScroll === b.options.slidesToScroll &&
-  a.plugins === b.plugins
+  a.slidesToShow === b.slidesToShow && a.plugins === b.plugins
 
 const maxCases = 64
 
-/**
- * The number of slides and pages for every combination of media queries that
- * makes a difference. There's always exactly one that has its conditions met.
- */
-function getCases(
-  config: BlazeConfig = {},
-  mode: 'layout' | 'pagination'
-): Case[] {
-  const includeEffects = mode === 'layout'
-  let cases: Case[] = [{ conditions: [], options: merge(defaultConfig, {}) }]
+// One set of layout rules for each combination of matching media queries.
+function getCases(config: BlazeConfig = {}): Case[] {
+  let cases: Case[] = [
+    { conditions: [], slidesToShow: defaultConfig.slidesToShow },
+  ]
   for (const [query, changes] of Object.entries(config)) {
-    const changed = cases.map(({ conditions, options, plugins }) => ({
+    const changed = cases.map(({ conditions, slidesToShow, plugins }) => ({
       conditions,
-      plugins: includeEffects ? (changes.plugins ?? plugins) : undefined,
-      options: merge(
-        options,
-        includeEffects ? { slidesToShow: changes.slidesToShow } : changes
-      ),
+      plugins: changes.plugins ?? plugins,
+      slidesToShow: changes.slidesToShow ?? slidesToShow,
     }))
     if (query === 'all') {
       cases = changed
@@ -90,8 +68,7 @@ export function layoutCss(id: string, slides?: number, config?: BlazeConfig) {
     if (rules) css += `@media ${media}{${select(id)}{${rules}}}`
   }
 
-  for (const { conditions, options, plugins } of getCases(config, 'layout')) {
-    const { slidesToShow } = options
+  for (const { conditions, slidesToShow, plugins } of getCases(config)) {
     let rules = ''
     const visible = Math.min(slides ?? slidesToShow, slidesToShow)
     if (visible < slidesToShow && visible > 0) {
@@ -113,40 +90,4 @@ export function layoutCss(id: string, slides?: number, config?: BlazeConfig) {
     if (rules) css += inMedia(conditions, rules)
   }
   return escape(css)
-}
-
-/**
- * A button for each page. It has as many as the media query with the most, and
- * a style element that hides the ones that are too many for the others.
- */
-export function paginationHtml(
-  id: string,
-  slides?: number,
-  config?: BlazeConfig
-) {
-  const cases = slides
-    ? getCases(config, 'pagination').map(({ conditions, options }) => ({
-        conditions,
-        pages: countPages(slides, options),
-      }))
-    : []
-  const most = Math.max(0, ...cases.map(({ pages }) => pages))
-
-  let html = ''
-  for (let page = 1; page <= most; page++) {
-    const active = page === 1 ? ' class="active"' : ''
-    html += `<button type="button" aria-label="${page} of ${most}"${active} ${PLACEHOLDER}>${page}</button>`
-  }
-
-  const button = `${select(id)} [${PLACEHOLDER}]`
-  const css = cases
-    .filter(({ pages }) => pages < most)
-    .map(({ conditions, pages }) =>
-      inMedia(
-        conditions,
-        `${button}:nth-child(n+${pages + 1}){display:none!important}`
-      )
-    )
-    .join('')
-  return css ? `${html}<style ${PLACEHOLDER}>${escape(css)}</style>` : html
 }

@@ -1,11 +1,6 @@
 <script lang="ts">
-  import {
-    BlazeNext,
-    BlazePagination,
-    BlazePrev,
-    BlazeSlider,
-    BlazeTrack,
-  } from 'blaze-slider/svelte'
+  import Controls from '../../Controls.svelte'
+  import { BlazeSlider, BlazeTrack } from 'blaze-slider/svelte'
   import type { PageProps } from './$types'
   import AllSlides from './AllSlides.svelte'
   import PhotoSlide from './PhotoSlide.svelte'
@@ -36,34 +31,33 @@
   {#each Object.entries(examples) as [title, config] (title)}
     <section>
       <h2>{title}</h2>
-      <BlazeSlider {config}>
+      <BlazeSlider slides={6} {config}>
         <BlazeTrack>
           {#each { length: 6 }, i}
             <div>{i + 1}</div>
           {/each}
         </BlazeTrack>
-        <div class="controls">
-          <BlazePrev>Previous</BlazePrev>
-          <BlazePagination slides={6} />
-          <BlazeNext>Next</BlazeNext>
-        </div>
+        <Controls />
       </BlazeSlider>
     </section>
   {/each}
 
   <h2>Slides are components, from the server</h2>
-  <BlazeSlider config={{ all: { slidesToShow: 3 } }}>
+  <BlazeSlider
+    slides={data.photos.length}
+    config={{ all: { slidesToShow: 3 } }}
+  >
     <BlazeTrack>
       {#each data.photos as photo (photo)}
         <PhotoSlide name={photo} />
       {/each}
     </BlazeTrack>
-    <div class="controls"><BlazePagination slides={data.photos.length} /></div>
+    <Controls />
   </BlazeSlider>
 
   <h2>Dots first, slides in one component</h2>
-  <BlazeSlider config={{ all: { slidesToShow: 3 } }}>
-    <div class="controls"><BlazePagination slides={5} /></div>
+  <BlazeSlider slides={5} config={{ all: { slidesToShow: 3 } }}>
+    <Controls />
     <BlazeTrack><AllSlides /></BlazeTrack>
   </BlazeSlider>
 </main>

@@ -3,7 +3,7 @@ import { createComponent, createSignal, flush, onSettled } from 'solid-js'
 import { hydrate, isServer, render, type JSX } from '@solidjs/web'
 import type Slider from '../src/index'
 import { baseCss } from '../src/css'
-import { BlazePrev, type BlazeConfig } from '../src/solid'
+import { BlazeTrack, type BlazeConfig } from '../src/solid'
 import { cases, Example } from './solid-example'
 
 // @ts-expect-error - jsdom has no matchMedia
@@ -192,8 +192,8 @@ test('has the layout and dots in the html from the server, and hydrates', async 
   page.innerHTML = served.responsive
   expect(page.innerHTML).toContain(`>${baseCss}`)
   expect(page.innerHTML).toContain('{--slides-to-show:3;--slide-gap:10px;}')
-  const html = () =>
-    dots().map((dot) => dot.outerHTML.replace(' data-blaze-placeholder=""', ''))
+  const html = () => dots().map((dot) => dot.outerHTML)
+  const firstDot = dots()[0]
   const before = html()
   expect(before).toHaveLength(6)
   expect(activeDot()).toBe(0)
@@ -212,7 +212,7 @@ test('has the layout and dots in the html from the server, and hydrates', async 
     elements
   )
   expect(html()).toEqual(before)
-  expect(page.querySelector('[data-blaze-placeholder]')).toBe(null)
+  expect(dots()[0]).toBe(firstDot)
   dots()[2].click()
   await wait(1000)
   expect(activeDot()).toBe(2)
@@ -243,7 +243,7 @@ test.each(served.cases)('the server counts %s', (name, html) => {
 })
 
 test('parts need a slider', () => {
-  expect(() => mount(() => createComponent(BlazePrev, {}))).toThrow(
-    'BlazePrev has to be inside'
+  expect(() => mount(() => createComponent(BlazeTrack, {}))).toThrow(
+    'BlazeTrack has to be inside'
   )
 })

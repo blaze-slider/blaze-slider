@@ -1,11 +1,6 @@
 <script setup lang="ts">
-import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
-  BlazeSlider,
-  BlazeTrack,
-} from 'blaze-slider/vue'
+import Controls from '../components/Controls.vue'
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/vue'
 
 /** Things that make it harder to know the dots before the script runs. */
 const examples = {
@@ -32,31 +27,28 @@ const { data: photos } = await useFetch('/api/photos')
     <h1>More</h1>
     <section v-for="(config, title) in examples" :key="title">
       <h2>{{ title }}</h2>
-      <BlazeSlider :config="config">
+      <BlazeSlider :slides="6" :config="config">
         <BlazeTrack>
           <div v-for="slide in 6" :key="slide">{{ slide }}</div>
         </BlazeTrack>
-        <div class="controls">
-          <BlazePrev>Previous</BlazePrev>
-          <BlazePagination :slides="6" />
-          <BlazeNext>Next</BlazeNext>
-        </div>
+        <Controls />
       </BlazeSlider>
     </section>
 
     <h2>Slides are components, from the server</h2>
-    <BlazeSlider :config="{ all: { slidesToShow: 3 } }">
+    <BlazeSlider
+      :slides="photos?.length ?? 0"
+      :config="{ all: { slidesToShow: 3 } }"
+    >
       <BlazeTrack>
         <PhotoSlide v-for="photo in photos" :key="photo" :name="photo" />
       </BlazeTrack>
-      <div class="controls">
-        <BlazePagination :slides="photos?.length ?? 0" />
-      </div>
+      <Controls />
     </BlazeSlider>
 
     <h2>Dots first, slides in one component</h2>
-    <BlazeSlider :config="{ all: { slidesToShow: 3 } }">
-      <div class="controls"><BlazePagination :slides="5" /></div>
+    <BlazeSlider :slides="5" :config="{ all: { slidesToShow: 3 } }">
+      <Controls />
       <BlazeTrack><AllSlides /></BlazeTrack>
     </BlazeSlider>
   </main>

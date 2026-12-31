@@ -21,7 +21,6 @@ function start(config: Partial<MediaConfig> = {}) {
   document.body.innerHTML = `
     <div class="blaze-slider">
       <div class="blaze-track">${'<a></a>'.repeat(8)}</div>
-      <div class="blaze-pagination"></div>
     </div>`
   slider = new BlazeSlider(document.querySelector('.blaze-slider')!, {
     all: { slidesToShow: 3, ...config },
@@ -95,16 +94,10 @@ function inertia(speed: number) {
   }
 }
 
-function activeDots() {
-  return slider.paginationButtons!.flatMap((button, index) =>
-    button.className === 'active' ? [index] : []
-  )
-}
-
 function expectRest(page: number) {
   expect(slider.stateIndex).toBe(page)
   expect(slider.dragged).toBeCloseTo(0)
-  expect(activeDots()).toEqual([page])
+  expect(slider.getSnapshot().activePage).toBe(page)
   expect(slider.isTransitioning).toBe(false)
   // it has no transition until it moves for the first time
   const { transform, transitionDuration } = slider.track.style
@@ -506,18 +499,17 @@ test('does nothing when it is not draggable', () => {
   expectRest(0)
 })
 
-test('the active dot follows the track', () => {
+test('the active page follows the track', () => {
   start()
   drag(-100, 100)
   expect(slider.stateIndex).toBe(4)
 
   const seen: number[] = []
-  for (let frame = 0; frame < 200; frame++) {
-    const [dot, ...others] = activeDots()
-    expect(others).toEqual([])
-    if (dot !== seen[seen.length - 1]) seen.push(dot)
-    vi.advanceTimersByTime(16)
-  }
+  const unsubscribe = slider.subscribe(({ activePage }) =>
+    seen.push(activePage)
+  )
+  vi.advanceTimersByTime(3200)
+  unsubscribe()
   expect(seen).toEqual([1, 2, 3, 4])
 })
 

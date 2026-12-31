@@ -1,17 +1,14 @@
 <script lang="ts">
-  import type { Component } from 'svelte'
-  import { BlazePagination, BlazeSlider, BlazeTrack } from '../../src/svelte'
+  import Controls from './Controls.svelte'
+  import { BlazeSlider, BlazeTrack } from '../../src/svelte'
 
-  const { slides }: { slides?: number } = $props()
-
-  /** Without types, the number of slides can be missing. */
-  const Uncounted = BlazePagination as Component<{ slides?: number }>
+  const { slides }: { slides: number } = $props()
 </script>
 
-<BlazeSlider>
+<BlazeSlider {slides}>
   <BlazeTrack>
     <div>{await Promise.resolve('a')}</div>
     <div>b</div>
   </BlazeTrack>
-  <Uncounted {slides} />
+  <Controls />
 </BlazeSlider>

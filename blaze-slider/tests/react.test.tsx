@@ -1,11 +1,4 @@
-import {
-  act,
-  type ComponentType,
-  createRef,
-  StrictMode,
-  useState,
-  type ReactNode,
-} from 'react'
+import { act, createRef, StrictMode, useState, type ReactNode } from 'react'
 import { createRoot, hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import type Slider from '../src/index'
@@ -13,9 +6,7 @@ import { blur, effect, fade, scale, stack, tilt } from '../src/plugins'
 import { layoutCss } from '../src/utils/firstRender'
 import { baseCss } from '../src/css'
 import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
+  useBlazeSlider,
   BlazeSlider,
   BlazeTrack,
   type BlazeSliderProps,
@@ -46,20 +37,61 @@ const render = (node: ReactNode) => act(async () => root.render(node))
 const wait = (time: number) =>
   act(async () => vi.advanceTimersByTimeAsync(time))
 
+function Controls() {
+  const {
+    activePage,
+    pageCount,
+    canPrev,
+    canNext,
+    prev,
+    next,
+    goTo,
+    activeConfig,
+    slides,
+  } = useBlazeSlider()
+  return (
+    <>
+      <button
+        className="blaze-prev"
+        disabled={!canPrev}
+        onClick={() => prev()}
+      />
+      <div
+        className="blaze-pagination"
+        data-slides={slides}
+        data-visible={activeConfig.slidesToShow}
+      >
+        {Array.from({ length: pageCount }, (_, i) => (
+          <button
+            key={i}
+            className={i === activePage ? 'active' : undefined}
+            onClick={() => goTo(i)}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
+      <button
+        className="blaze-next"
+        disabled={!canNext}
+        onClick={() => next()}
+      />
+    </>
+  )
+}
+
 function Example({
   slides = 'abcdef',
   ...props
 }: { slides?: string } & Omit<BlazeSliderProps, 'slides'>) {
   return (
-    <BlazeSlider ref={slider} {...props}>
+    <BlazeSlider ref={slider} slides={slides.length} {...props}>
       <BlazeTrack>
         {[...slides].map((slide) => (
           <div key={slide}>{slide}</div>
         ))}
       </BlazeTrack>
-      <BlazePrev />
-      <BlazePagination slides={slides.length} />
-      <BlazeNext />
+      <Controls />
     </BlazeSlider>
   )
 }
@@ -151,16 +183,19 @@ test('sees slides that change without the slider rendering', async () => {
     return Array.from({ length: count }, (_, i) => <div key={i}>{i}</div>)
   }
   await render(
-    <BlazeSlider config={three}>
+    <BlazeSlider slides={4} config={three}>
       <BlazeTrack>
         <Slides />
       </BlazeTrack>
-      <BlazePagination slides={4} />
+      <Controls />
     </BlazeSlider>
   )
   expect(dots()).toHaveLength(4)
   await act(async () => add())
   expect(dots()).toHaveLength(5)
+  expect(
+    page.querySelector('.blaze-pagination')!.getAttribute('data-slides')
+  ).toBe('5')
 })
 
 test('follows its config, and ignores equal ones', async () => {
@@ -232,6 +267,9 @@ test('follows media queries from the first resize', async () => {
   window.dispatchEvent(new Event('resize'))
   await wait(300)
   expect(slider.current!.config.slidesToShow).toBe(1)
+  expect(
+    page.querySelector('.blaze-pagination')!.getAttribute('data-visible')
+  ).toBe('1')
   matchMedia.mockRestore()
 })
 
@@ -295,9 +333,8 @@ test('has the dots in the html from the server', async () => {
 
   const hydrated = await act(async () => hydrateRoot(main, node))
   // the same buttons, but now they work
-  expect(htmlOf()).toEqual(
-    before.map((html) => html.replace(' data-blaze-placeholder=""', ''))
-  )
+  expect(htmlOf()).toEqual(before)
+  expect(dots()[0]).toBe(served[0])
   await act(async () => (dots()[2] as HTMLElement).click())
   await wait(1000)
   expect(activeDot()).toBe(2)
@@ -325,42 +362,6 @@ test('the server makes as many dots as the slider', async () => {
   warn.mockRestore()
 })
 
-test('the server makes dots for the media query with the most', () => {
-  const main = serve(
-    <Example
-      config={{
-        all: { slidesToShow: 3, slidesToScroll: 3 },
-        '(max-width: 900px)': { slidesToShow: 2, slidesToScroll: 2 },
-        '(max-width: 500px)': { slidesToShow: 1, slidesToScroll: 1 },
-        print: { slideGap: '0px' },
-      }}
-    />
-  )
-  const pagination = main.querySelector('.blaze-pagination')!
-  expect(pagination.querySelectorAll('button')).toHaveLength(6)
-  const css = pagination.querySelector('style')!.textContent!
-  expect(css).toContain(':nth-child(n+3){display:none')
-  expect(css).not.toContain('print')
-  // the last query that matches is the one that counts
-  expect(css).toMatch(
-    /@media \(max-width: 900px\)\{@media not all and \(max-width: 500px\)\{[^@]+:nth-child\(n\+4\)/
-  )
-})
-
-test('media queries that change different options are combined', () => {
-  const main = serve(
-    <Example
-      config={{
-        '(max-width: 900px)': { slidesToScroll: 2, slidesToShow: 2 },
-        '(max-width: 500px)': { slidesToShow: 3 },
-      }}
-    />
-  )
-  expect(main.querySelector('.blaze-pagination style')!.textContent).toMatch(
-    /@media \(max-width: 900px\)\{@media \(max-width: 500px\)\{[^@]+:nth-child\(n\+4\)/
-  )
-})
-
 test.each([
   ['(width < 500px)', ['not all and (width < 500px)']],
   ['(a) and (b)', ['not all and (a) and (b)']],
@@ -377,9 +378,7 @@ test.each([
   expect(opposites(query)).toEqual(expected)
 })
 
-test('counts slides in fragments, and takes the number of them', () => {
-  // without types, it can be missing
-  const Uncounted = BlazePagination as ComponentType<{ slides?: number }>
+test('controls before the track know the count before the slides render', () => {
   const Slides = () => (
     <>
       <div />
@@ -389,35 +388,8 @@ test('counts slides in fragments, and takes the number of them', () => {
   )
   expect(
     servedDots(
-      <BlazeSlider>
-        <BlazeTrack>
-          <>
-            <div />
-            {null}
-            <div />
-          </>
-          {false}
-          <div />
-        </BlazeTrack>
-        <Uncounted />
-      </BlazeSlider>
-    )
-  ).toBe(3)
-  // one component could be any number of slides
-  expect(
-    servedDots(
-      <BlazeSlider>
-        <BlazeTrack>
-          <Slides />
-        </BlazeTrack>
-        <Uncounted />
-      </BlazeSlider>
-    )
-  ).toBe(0)
-  expect(
-    servedDots(
-      <BlazeSlider>
-        <BlazePagination slides={3} />
+      <BlazeSlider slides={3}>
+        <Controls />
         <BlazeTrack>
           <Slides />
         </BlazeTrack>
@@ -435,14 +407,13 @@ test('starts at the first page in the html from the server', () => {
 
 test('buttons and pagination can be added later', async () => {
   const Later = ({ isShown }: { isShown: boolean }) => (
-    <BlazeSlider ref={slider} config={three}>
+    <BlazeSlider slides={4} ref={slider} config={three}>
       <BlazeTrack>
         {[...'abcd'].map((slide) => (
           <div key={slide}>{slide}</div>
         ))}
       </BlazeTrack>
-      {isShown && <BlazeNext />}
-      {isShown && <BlazePagination slides={4} />}
+      {isShown && <Controls />}
     </BlazeSlider>
   )
   await render(<Later isShown={false} />)
@@ -508,7 +479,7 @@ test('slide effects match before and after hydration and release control to JS',
   const hydrated = await act(async () => hydrateRoot(main, node))
   try {
     expect(styles()).toEqual(before)
-    slider.current!.update(three)
+    await act(async () => slider.current!.update(three))
     expect(styles()[0].transform).toBe('none')
   } finally {
     await act(async () => hydrated.unmount())
@@ -564,4 +535,180 @@ test('the initial effect uses the actual slide count and never runs setup', () =
   expect(css).toContain(':nth-child(2){transform:rotate(0.5deg);}')
   expect(draw).toHaveBeenCalledTimes(2)
   expect(setup).not.toHaveBeenCalled()
+})
+
+test('non-looping navigation reflects boundaries, uneven pages and static slides', async () => {
+  const config = { all: { slidesToShow: 3, slidesToScroll: 2, loop: false } }
+  const disabled = (direction: string) =>
+    page.querySelector<HTMLButtonElement>('.blaze-' + direction)!.disabled
+  await render(<Example config={config} />)
+  expect(dots()).toHaveLength(3)
+  expect(disabled('prev')).toBe(true)
+  expect(disabled('next')).toBe(false)
+  await act(async () => (dots()[2] as HTMLElement).click())
+  expect(shown()).toBe('def')
+  expect(activeDot()).toBe(2)
+  expect(disabled('prev')).toBe(false)
+  expect(disabled('next')).toBe(true)
+  await render(<Example slides="ab" config={config} />)
+  expect(dots()).toHaveLength(0)
+  expect(disabled('prev')).toBe(true)
+  expect(disabled('next')).toBe(true)
+  expect(
+    page.querySelector('.blaze-pagination')!.getAttribute('data-visible')
+  ).toBe('2')
+})
+
+test('goTo takes the shorter loop path and actions stay bound across refresh', async () => {
+  let state!: ReturnType<typeof useBlazeSlider>
+  function Probe() {
+    state = useBlazeSlider()
+    return null
+  }
+  await render(
+    <BlazeSlider
+      ref={slider}
+      slides={4}
+      config={{ all: { enableAutoplay: true } }}
+    >
+      <Probe />
+      <BlazeTrack>
+        <div />
+        <div />
+        <div />
+        <div />
+      </BlazeTrack>
+    </BlazeSlider>
+  )
+  const prev = vi.spyOn(slider.current!, 'prev')
+  const { goTo, stopAutoplay, activeConfig } = state
+  stopAutoplay()
+  await act(async () => goTo(3))
+  expect(prev).toHaveBeenCalledWith(1)
+  expect(state.activePage).toBe(3)
+  expect(state.canNext && state.canPrev).toBe(true)
+  await act(async () => slider.current!.refresh())
+  expect(state.goTo).toBe(goTo)
+  expect(state.activeConfig).toBe(activeConfig)
+  await wait(5000)
+  expect(state.activePage).toBe(3)
+  await act(async () => {
+    goTo(-1)
+    goTo(4)
+    goTo(0.5)
+  })
+  expect(state.activePage).toBe(3)
+  await act(async () => goTo(0))
+  expect(state.activePage).toBe(0)
+})
+
+test('hydrates base options and then reports the matching media query', async () => {
+  const match = vi
+    .spyOn(window, 'matchMedia')
+    .mockImplementation(() => ({ matches: true }) as MediaQueryList)
+  const node = (
+    <Example
+      config={{
+        all: { slidesToShow: 3, slidesToScroll: 3 },
+        '(max-width: 500px)': { slidesToShow: 1, slidesToScroll: 1 },
+      }}
+    />
+  )
+  const main = serve(node)
+  page.replaceChildren(main)
+  expect(dots()).toHaveLength(2)
+  const errors = vi.fn()
+  const hydrated = await act(async () =>
+    hydrateRoot(main, node, { onRecoverableError: errors })
+  )
+  try {
+    expect(errors).not.toHaveBeenCalled()
+    expect(dots()).toHaveLength(6)
+    expect(
+      page.querySelector('.blaze-pagination')!.getAttribute('data-visible')
+    ).toBe('1')
+  } finally {
+    await act(async () => hydrated.unmount())
+    match.mockRestore()
+  }
+})
+
+test('reports the nearest page during a drag before the slide settles', async () => {
+  const onSlide = vi.fn()
+  await render(<Example config={three} onSlide={onSlide} />)
+  const el = slider.current!.shown[0]
+  el.setPointerCapture = () => {}
+  slider.current!.shown[1].getBoundingClientRect = () =>
+    ({ left: 100 }) as DOMRect
+  for (const [type, x, time] of [
+    ['pointerdown', 0, 0],
+    ['pointermove', -70, 50],
+    ['pointerup', -70, 200],
+  ] as const) {
+    const event = new PointerEvent(type, {
+      bubbles: true,
+      isPrimary: true,
+      pointerId: 1,
+      clientX: x,
+      buttons: 1,
+    })
+    Object.defineProperty(event, 'timeStamp', { value: time })
+    await act(async () => {
+      el.dispatchEvent(event)
+    })
+    if (type === 'pointermove') {
+      expect(activeDot()).toBe(1)
+      expect(onSlide).not.toHaveBeenCalled()
+    }
+  }
+  await wait(2000)
+  expect(activeDot()).toBe(1)
+  expect(onSlide).toHaveBeenCalledTimes(1)
+})
+
+test('rapid goTo calls keep the last destination and discard it after a refresh', async () => {
+  await render(<Example config={three} />)
+  const select = (page: number) =>
+    act(async () => (dots()[page] as HTMLElement).click())
+  await select(1)
+  await select(3)
+  await select(5)
+  await wait(1200)
+  expect(activeDot()).toBe(5)
+  expect(shown()).toBe('fabcde')
+  await select(0)
+  await select(4)
+  await act(async () => slider.current!.refresh())
+  await wait(1200)
+  expect(activeDot()).toBe(0)
+  expect(shown()).toBe('abcdef')
+})
+
+test('activeConfig follows media changes without a resize and releases old listeners', async () => {
+  const media = Object.assign(new EventTarget(), { matches: false })
+  const match = vi
+    .spyOn(window, 'matchMedia')
+    .mockImplementation(
+      (query) => (query === 'all' ? { matches: true } : media) as MediaQueryList
+    )
+  try {
+    const query = '(prefers-reduced-motion: reduce)'
+    await render(
+      <Example config={{ ...three, [query]: { slidesToShow: 1 } }} />
+    )
+    const visible = () =>
+      page.querySelector('.blaze-pagination')!.getAttribute('data-visible')
+    expect(visible()).toBe('3')
+    media.matches = true
+    await act(async () => {
+      media.dispatchEvent(new Event('change'))
+    })
+    expect(visible()).toBe('1')
+    await render(<Example config={three} />)
+    const refresh = vi.spyOn(slider.current!, 'refresh')
+    media.dispatchEvent(new Event('change'))
+    expect(refresh).not.toHaveBeenCalled()
+  } finally {
+    match.mockRestore()
+  }
 })
