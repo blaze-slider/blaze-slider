@@ -1,11 +1,6 @@
 <script lang="ts">
-  import {
-    BlazeNext,
-    BlazePagination,
-    BlazePrev,
-    BlazeSlider,
-    BlazeTrack,
-  } from 'blaze-slider/svelte'
+  import Controls from './Controls.svelte'
+  import { BlazeSlider, BlazeTrack } from 'blaze-slider/svelte'
 
   let slider: BlazeSlider
   let slides = $state(6)
@@ -17,6 +12,7 @@
 <main>
   <h1>Svelte</h1>
   <BlazeSlider
+    {slides}
     bind:this={slider}
     config={{
       all: { slidesToShow: columns, loop },
@@ -29,11 +25,7 @@
         <div>{i + 1}</div>
       {/each}
     </BlazeTrack>
-    <div class="controls">
-      <BlazePrev>Previous</BlazePrev>
-      <BlazePagination {slides} />
-      <BlazeNext>Next</BlazeNext>
-    </div>
+    <Controls />
   </BlazeSlider>
 
   <p>Last change: page {page + 1}</p>

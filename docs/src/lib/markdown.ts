@@ -46,6 +46,8 @@ function toMarkdown(node: ReactNode): string {
   const text = toMarkdown(props.children);
   if (props.href) return `[${text}](${props.href})`;
   switch (type) {
+    case 'summary':
+      return '';
     case 'h1':
       return `# ${text}`;
     case 'h2':

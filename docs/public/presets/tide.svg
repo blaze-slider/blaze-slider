@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#243fc3"/>
+  <g fill="none" stroke="#e7ecff" stroke-width="9" transform="rotate(-32 100 100)">
+    <path id="line" d="M-70 0H30C98 0 102 68 170 68H270"/>
+    <use href="#line" y="-76"/><use href="#line" y="-57"/><use href="#line" y="-38"/>
+    <use href="#line" y="-19"/><use href="#line" y="19"/><use href="#line" y="38"/>
+    <use href="#line" y="57"/><use href="#line" y="76"/><use href="#line" y="95"/>
+    <use href="#line" y="114"/><use href="#line" y="133"/><use href="#line" y="152"/>
+    <use href="#line" y="171"/><use href="#line" y="190"/><use href="#line" y="209"/>
+  </g>
+</svg>

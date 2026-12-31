@@ -1,6 +1,5 @@
 import type { Automata } from './automata.ts'
-import type { AutomataConfig, Page } from '../types.ts'
-import { fixSliderConfig } from '../utils/fixSliderConfig.ts'
+import type { Page } from '../types.ts'
 
 /**
  * calculate pages and return
@@ -57,12 +56,4 @@ export function calculatePages(
   }
 
   return pages
-}
-
-/** The number of pages a slider will have. A static one has nothing to page through */
-export function countPages(totalSlides: number, config: AutomataConfig) {
-  if (totalSlides <= config.slidesToShow) return 0
-  const slider = { totalSlides, config: { ...config }, isStatic: false }
-  fixSliderConfig(slider, false)
-  return calculatePages(slider).length
 }

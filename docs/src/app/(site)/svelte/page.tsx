@@ -1,8 +1,13 @@
+import {
+  SliderControls,
+  SliderStateTable,
+  SliderHydration,
+} from '@/components/slider-state';
 import { CodeBlock } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Install } from '@/components/install';
 import { Link } from '@/components/link';
-import { ExampleSlider } from '@/components/slider';
+import { UsagePreview } from '@/components/slider';
 
 export const generateMetadata = docsMetadata('svelte');
 
@@ -10,7 +15,8 @@ export default function SveltePage() {
   return (
     <DocsArticle slug="svelte">
       <p>
-        Build carousels in Svelte with full SSR support and zero layout shifts.
+        Blaze Slider lays out the slides on the server and handles dragging and
+        transitions in the browser.
       </p>
 
       <h2 id="install">Install</h2>
@@ -18,61 +24,33 @@ export default function SveltePage() {
       <Install />
 
       <h2 id="usage">Usage</h2>
-
       <p>
-        Import the components from <code>blaze-slider/svelte</code> and put your
-        slides inside <code>BlazeTrack</code>.
+        Pass the total slide count to <code>BlazeSlider</code> and put the
+        slides inside <code>BlazeTrack</code>. Drag the slides below to try it.
       </p>
 
       <CodeBlock lang="svelte">{`
 <script>
-  import {
-    BlazeNext,
-    BlazePagination,
-    BlazePrev,
-    BlazeSlider,
-    BlazeTrack,
-  } from 'blaze-slider/svelte';
+  import { BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
+
+  const slides = [1, 2, 3, 4, 5, 6];
 </script>
 
 <BlazeSlider
-  config={{
-    all: { slidesToShow: 3 },
-    '(max-width: 500px)': { slidesToShow: 1 },
-  }}
+  slides={slides.length}
+  config={{ all: { slidesToShow: 3 } }}
 >
   <BlazeTrack>
-    <div>1</div>
-    <div>2</div>
-    <div>3</div>
-    <div>4</div>
+    {#each slides as n (n)}
+      <div>{n}</div>
+    {/each}
   </BlazeTrack>
-  <BlazePrev />
-  <BlazePagination slides={4} />
-  <BlazeNext />
 </BlazeSlider>
 `}</CodeBlock>
 
-      <ExampleSlider
-        config={{
-          all: { slidesToShow: 3 },
-          '(max-width: 500px)': { slidesToShow: 1 },
-        }}
-        withNavigation
-      >
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-      </ExampleSlider>
+      <UsagePreview />
 
       <h2 id="blazeslider">BlazeSlider</h2>
-
-      <p>
-        The root component. It takes the slider's <code>config</code>, and all
-        the other components go inside it.
-      </p>
-
       <table>
         <thead>
           <tr>
@@ -81,6 +59,16 @@ export default function SveltePage() {
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td>
+              <code>slides</code>
+            </td>
+            <td>
+              Required. The total number of slides, such as{' '}
+              <code>photos.length</code>. Blaze uses this for the initial layout
+              and page count.
+            </td>
+          </tr>
           <tr>
             <td>
               <code>config</code>
@@ -114,48 +102,24 @@ export default function SveltePage() {
       </table>
 
       <h2 id="blazetrack">BlazeTrack</h2>
-
       <p>
-        Holds the slides. All of your slides should be children of this
-        component, and each child becomes one slide. Anything that isn't a
-        slide, like the pagination and navigation buttons, goes outside it,
-        anywhere in <code>BlazeSlider</code>.
+        Each direct child of <code>BlazeTrack</code> is one slide.
       </p>
 
-      <h2 id="blazeprev-and-blazenext">BlazePrev and BlazeNext</h2>
-
+      <h2 id="useblazeslider">useBlazeSlider</h2>
       <p>
-        Optional navigation buttons to the previous and next slides. They're
-        empty by default, so put your own icon or text inside.
+        To build pagination dots or navigation buttons, call{' '}
+        <code>useBlazeSlider()</code> in a child of <code>BlazeSlider</code>.
+        Place it before or after <code>BlazeTrack</code>.
       </p>
-
-      <h2 id="blazepagination">BlazePagination</h2>
-
       <p>
-        Optional pagination, with a button for each page. The current one has
-        class <code>active</code>.
+        The hook returns a readable store. If you assign it to{' '}
+        <code>slider</code>, use <code>$slider.activePage</code> to follow the
+        current page.
       </p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Prop</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <code>slides</code>
-            </td>
-            <td>
-              Required. The number of slides, like <code>photos.length</code>.
-              It's used to render the pagination buttons on the server, so they
-              don't pop in when the slider starts.
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <SliderControls />
+      <SliderStateTable />
+      <SliderHydration />
     </DocsArticle>
   );
 }

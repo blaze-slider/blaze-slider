@@ -1,10 +1,10 @@
-import { Callout } from '@/components/callout';
+import { SliderControls, SliderStateTable } from '@/components/slider-state';
 import { CodeBlock, Version, Versions } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Install } from '@/components/install';
 import { LayoutShiftDemo } from '@/components/layout-shift-demo';
 import { Link } from '@/components/link';
-import { ExampleSlider } from '@/components/slider';
+import { UsagePreview } from '@/components/slider';
 
 export const generateMetadata = docsMetadata('javascript');
 
@@ -20,39 +20,31 @@ export default function JavaScriptPage() {
 
       <Install withScript />
 
-      <h2 id="markup">Markup</h2>
+      <h2 id="usage">Usage</h2>
+      <p id="markup">
+        Put each slide directly inside <code>.blaze-track</code>. Blaze counts
+        the slides when you start the slider.
+      </p>
 
       <CodeBlock lang="html">{`
 <div class="blaze-slider">
-  <div class="blaze-container">
-    <div class="blaze-track-container">
-      <div class="blaze-track">
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-      </div>
+  <div class="blaze-track-container">
+    <div class="blaze-track">
+      <div>1</div>
+      <div>2</div>
+      <div>3</div>
+      <div>4</div>
+      <div>5</div>
+      <div>6</div>
     </div>
-    <div class="blaze-pagination"></div>
   </div>
 </div>
 `}</CodeBlock>
 
-      <p>
-        The slider adds a pagination button for each page to{' '}
-        <code>.blaze-pagination</code>. For navigation buttons to the previous
-        and next slides, add a <code>{'<button>'}</code> with the class{' '}
-        <code>blaze-prev</code> and one with <code>blaze-next</code>. All of
-        these are optional, and can go anywhere inside{' '}
-        <code>.blaze-slider</code>, also in elements of your own.
+      <p id="start-it">
+        Start the slider after the markup is on the page. Drag the slides below
+        to try it.
       </p>
-
-      <Callout type="warn">
-        The <code>.blaze-track</code> element must only contain slides. Nothing
-        else can go inside it.
-      </Callout>
-
-      <h2 id="start-it">Start it</h2>
 
       <Versions legend="Start from">
         <Version name="npm">
@@ -63,7 +55,6 @@ import 'blaze-slider/dist/blaze.css';
 const el = document.querySelector('.blaze-slider');
 const slider = new BlazeSlider(el, {
   all: { slidesToShow: 3 },
-  '(max-width: 500px)': { slidesToShow: 1 },
 });
 `}</CodeBlock>
         </Version>
@@ -73,41 +64,19 @@ const slider = new BlazeSlider(el, {
   const el = document.querySelector('.blaze-slider');
   const slider = new BlazeSlider(el, {
     all: { slidesToShow: 3 },
-    '(max-width: 500px)': { slidesToShow: 1 },
   });
 </script>
 `}</CodeBlock>
         </Version>
       </Versions>
 
-      <ExampleSlider
-        config={{
-          all: { slidesToShow: 3 },
-          '(max-width: 500px)': { slidesToShow: 1 },
-        }}
-      >
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-      </ExampleSlider>
+      <UsagePreview />
 
-      <p>
-        There's no visual style to begin with, so the slides, pagination and
-        navigation buttons look the way you make them.
-      </p>
-
-      <Callout>
-        The CSS file is required here. The framework components have that CSS in
-        their HTML, so they only need the file when your Content Security Policy
-        doesn't allow inline styles.
-      </Callout>
-
+      <h2 id="blazeslider">BlazeSlider</h2>
       <table>
         <thead>
           <tr>
             <th>Parameter</th>
-            <th>Type</th>
             <th>Description</th>
           </tr>
         </thead>
@@ -117,9 +86,6 @@ const slider = new BlazeSlider(el, {
               <code>el</code>
             </td>
             <td>
-              <code>HTMLElement</code>
-            </td>
-            <td>
               The <code>.blaze-slider</code> element. Don't start more than one
               slider on it.
             </td>
@@ -127,9 +93,6 @@ const slider = new BlazeSlider(el, {
           <tr>
             <td>
               <code>config</code>
-            </td>
-            <td>
-              <code>BlazeConfig</code>
             </td>
             <td>
               Optional. The same object as the <code>config</code> prop in the
@@ -144,11 +107,24 @@ const slider = new BlazeSlider(el, {
         <Link href="/methods">methods</Link> on.
       </p>
 
+      <h2 id="controls">Custom controls</h2>
+      <p>
+        To build pagination dots or navigation buttons, call{' '}
+        <code>slider.subscribe(listener)</code>. The listener receives the
+        current state immediately and again whenever it changes. Call the
+        returned function to unsubscribe.
+      </p>
+      <SliderControls />
+      <p>
+        For a single read, use <code>slider.getSnapshot()</code>.
+      </p>
+      <SliderStateTable />
+
       <h2 id="layout-shifts">Layout shifts</h2>
 
       <p>
-        Until the script runs, the browser doesn't know your configuration. It
-        shows one slide at a time, and the slides jump when the slider starts:
+        By default, the browser shows one slide. If the slider is set to show
+        three, the slides jump when JavaScript runs.
       </p>
 
       <LayoutShiftDemo
@@ -164,22 +140,10 @@ const slider = new BlazeSlider(el, {
       </LayoutShiftDemo>
 
       <p>
-        To prevent that, set the same values in your CSS, for every media query:
+        To prevent the jump, set{' '}
+        <code className="whitespace-nowrap">--slides-to-show</code> to match the
+        slider. Here it’s 3 by default and 1 on screens up to 500px wide.
       </p>
-
-      <CodeBlock lang="css">{`
-.blaze-slider {
-  --slides-to-show: 3;
-}
-
-@media (max-width: 500px) {
-  .blaze-slider {
-    --slides-to-show: 1;
-  }
-}
-`}</CodeBlock>
-
-      <p>Now nothing moves:</p>
 
       <LayoutShiftDemo
         fixCLS
@@ -194,10 +158,10 @@ const slider = new BlazeSlider(el, {
         <div>4</div>
       </LayoutShiftDemo>
 
-      <table>
+      <table className="max-[360px]:[&_code]:text-xs max-[360px]:[&_td]:pr-2">
         <thead>
           <tr>
-            <th>Variable</th>
+            <th className="w-1/2">Variable</th>
             <th>Option</th>
           </tr>
         </thead>
@@ -226,8 +190,8 @@ const slider = new BlazeSlider(el, {
       </table>
 
       <p>
-        They have to be on the <code>.blaze-slider</code> element. With several
-        sliders, give each one a class of its own.
+        Set these variables on <code>.blaze-slider</code>. Give each slider its
+        own class if their layouts differ.
       </p>
 
       <h2 id="onslide">onSlide</h2>
@@ -279,84 +243,43 @@ unsubscribe();
         </tbody>
       </table>
 
-      <h2 id="several-sliders">Several sliders</h2>
+      <h2 id="script">Using a CDN</h2>
 
-      <CodeBlock lang="js">{`
-document.querySelectorAll('.blaze-slider').forEach((el) => {
-  new BlazeSlider(el, config);
-});
+      <p>
+        You can load Blaze Slider directly from UNPKG without installing a
+        package. Add the stylesheet to the <code>&lt;head&gt;</code> of your
+        page.
+      </p>
+
+      <CodeBlock lang="html">{`
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/blaze-slider@2.2.0/dist/blaze.css"
+/>
+`}</CodeBlock>
+
+      <p id="builds">
+        Place these scripts after the <Link href="#markup">slider markup</Link>,
+        just before <code>&lt;/body&gt;</code>. The first script makes{' '}
+        <code>BlazeSlider</code> available globally. The second starts the
+        slider.
+      </p>
+
+      <CodeBlock lang="html">{`
+<script src="https://unpkg.com/blaze-slider@2.2.0/dist/blaze-slider.min.js"></script>
+<script>
+  const el = document.querySelector('.blaze-slider');
+  const slider = new BlazeSlider(el, {
+    all: { slidesToShow: 3 },
+  });
+</script>
 `}</CodeBlock>
 
       <p>
-        Starting one is so fast that you rarely need to wait until it's in view.
+        Keep the CSS and JavaScript URLs pinned to the same version. To see
+        configuration warnings during development, replace{' '}
+        <code>blaze-slider.min.js</code> with <code>blaze-slider.dev.js</code>.
       </p>
-
-      <h2 id="script">Script</h2>
-
-      <p>
-        There are working examples on CodeSandbox,{' '}
-        <Link href="https://codesandbox.io/s/blaze-slider-playground-ps0b9u">
-          with a script tag
-        </Link>{' '}
-        and{' '}
-        <Link href="https://codesandbox.io/s/blaze-slider-npm-playground-hm60ip?file=/src/index.js">
-          with npm
-        </Link>
-        .
-      </p>
-
-      <h3 id="builds">Builds</h3>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Build</th>
-            <th>URL</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Production</td>
-            <td>
-              <code>
-                https://unpkg.com/blaze-slider@latest/dist/blaze-slider.min.js
-              </code>
-            </td>
-          </tr>
-          <tr>
-            <td>Development</td>
-            <td>
-              <code>
-                https://unpkg.com/blaze-slider@latest/dist/blaze-slider.dev.js
-              </code>
-            </td>
-          </tr>
-          <tr>
-            <td>CSS</td>
-            <td>
-              <code>https://unpkg.com/blaze-slider@latest/dist/blaze.css</code>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-      <Callout>
-        The development build logs warnings for invalid configurations. Use it
-        while building, then switch to the minified version for production.
-      </Callout>
-
-      <p>
-        To pin a version, replace <code>latest</code> with it:
-      </p>
-
-      <CodeBlock>{`
-https://unpkg.com/blaze-slider@1.0.0/dist/blaze-slider.min.js
-`}</CodeBlock>
-
-      <Callout type="warn">
-        For production, consider self-hosting these files instead of loading
-        them from unpkg.
-      </Callout>
     </DocsArticle>
   );
 }

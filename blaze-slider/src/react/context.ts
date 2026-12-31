@@ -1,19 +1,14 @@
-import { createContext, type RefObject, useContext } from 'react'
-import type Slider from '../index.ts'
-import type { BlazeConfig } from '../types.ts'
-import { useStartEffect } from './use-start-effect.ts'
+'use client'
 
-/** What the parts of a slider need from it, and from each other. */
+import { createContext, useContext, useSyncExternalStore } from 'react'
+import type { BlazeConfig } from '../types.ts'
+import type { SliderStore } from '../store.ts'
+
 export const SliderContext = createContext<{
   id: string
   config?: BlazeConfig
-  slider: RefObject<Slider | null>
-  /** Set by the track when it renders. Parts after it can use it. */
-  slides: {
-    count?: number
-    /** What the track is waiting for, before it can count its slides. */
-    pending?: PromiseLike<unknown>
-  }
+  slides: number
+  store: SliderStore
 } | null>(null)
 
 export function useSliderContext(name: string) {
@@ -22,10 +17,12 @@ export function useSliderContext(name: string) {
   return context
 }
 
-/** Lets a slider that already runs know about a button that was added later. */
-export function useAddedLater(name: string) {
-  const { slider } = useSliderContext(name)
-  useStartEffect(() => {
-    slider.current?.refresh()
-  }, [])
+/** Read the nearest page and control the enclosing BlazeSlider. Pages start at 0. */
+export function useBlazeSlider() {
+  const { store } = useSliderContext('useBlazeSlider')
+  return useSyncExternalStore(
+    store.listen,
+    store.getSnapshot,
+    store.getServerSnapshot
+  )
 }

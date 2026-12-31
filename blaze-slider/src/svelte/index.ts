@@ -1,7 +1,11 @@
-export { default as BlazeNext } from './BlazeNext.svelte'
-export { default as BlazePagination } from './BlazePagination.svelte'
-export { default as BlazePrev } from './BlazePrev.svelte'
+export { useBlazeSlider } from './context.ts'
 export { default as BlazeSlider } from './BlazeSlider.svelte'
 export { default as BlazeTrack } from './BlazeTrack.svelte'
-export type { BlazePaginationProps, BlazeSliderProps } from './types.ts'
-export type { BlazeConfig, MediaConfig, SlideChangeCallback } from '../types.ts'
+export type { BlazeSliderProps } from './types.ts'
+export type {
+  BlazeConfig,
+  BlazePlugin,
+  MediaConfig,
+  SlideChangeCallback,
+} from '../types.ts'
+export type { SliderState } from '../store.ts'

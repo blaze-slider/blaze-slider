@@ -20,7 +20,11 @@ export function wrapNext(slider: BlazeSlider, count: number) {
   }
 }
 
-export function updateTransform(slider: BlazeSlider) {
+export function updateTransform(
+  slider: BlazeSlider,
+  animate = false,
+  stride = 1
+) {
   const { track, offset, dragged } = slider
 
   if (offset === 0) {
@@ -28,6 +32,7 @@ export function updateTransform(slider: BlazeSlider) {
   } else {
     track.style.transform = `translate3d(  calc( ${dragged}px + ${offset} * (var(--slide-width) + ${slider.config.slideGap})),0px,0px)`
   }
+  slider.renderEffects?.(offset + dragged / stride, animate)
 }
 
 export function enableTransition(slider: BlazeSlider) {
@@ -37,4 +42,16 @@ export function enableTransition(slider: BlazeSlider) {
 
 export function disableTransition(slider: BlazeSlider) {
   slider.track.style.transitionDuration = `0ms`
+}
+
+/** Navigate by page, taking the shorter route when the track loops. */
+export function goTo(slider: BlazeSlider, page: number) {
+  const count = slider.states.length
+  if (!Number.isInteger(page) || page < 0 || page >= count) return
+  let delta = page - slider.stateIndex
+  if (slider.config.loop && Math.abs(delta) > count / 2) {
+    delta -= Math.sign(delta) * count
+  }
+  if (delta > 0) slider.next(delta)
+  if (delta < 0) slider.prev(-delta)
 }

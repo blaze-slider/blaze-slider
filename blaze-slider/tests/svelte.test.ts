@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import type { MockInstance } from 'vitest'
 import { type Component, flushSync, hydrate, mount, unmount } from 'svelte'
-import { type BlazeConfig, BlazePrev, type BlazeSlider } from '../src/svelte'
+import { type BlazeConfig, BlazeTrack, type BlazeSlider } from '../src/svelte'
 import { baseCss } from '../src/css'
 import Case from './svelte/Case.svelte'
 import type { Served } from './svelte/entry-server'
@@ -216,8 +216,8 @@ test('has the layout and dots in the html from the server, and hydrates', async 
   page.innerHTML = served.responsive
   expect(page.innerHTML).toContain(`<style>${baseCss}`)
   expect(page.innerHTML).toContain('{--slides-to-show:3;--slide-gap:10px;}')
-  const html = () =>
-    dots().map((dot) => dot.outerHTML.replace(' data-blaze-placeholder=""', ''))
+  const html = () => dots().map((dot) => dot.outerHTML)
+  const firstDot = dots()[0]
   const before = html()
   expect(before).toHaveLength(6)
   expect(activeDot()).toBe(0)
@@ -233,7 +233,7 @@ test('has the layout and dots in the html from the server, and hydrates', async 
   start(Example, props, hydrate)
   expect(html()).toEqual(before)
   expect(elements()).toEqual(beforeElements)
-  expect(page.querySelector('[data-blaze-placeholder]')).toBe(null)
+  expect(dots()[0]).toBe(firstDot)
   dots()[2].click()
   await wait(1000)
   expect(activeDot()).toBe(2)
@@ -282,20 +282,16 @@ test.each(served.cases)('the server counts $name', ({ name, count, html }) => {
 })
 
 test('takes the number of slides when they have to wait', async () => {
-  expect(servedDots(served.waiting)).toBe(0)
   expect(servedDots(served.waitingWithCount)).toBe(2)
-  for (const slides of [undefined, 2]) {
-    page.innerHTML = slides ? served.waitingWithCount : served.waiting
-    start(Waiting, { slides }, hydrate)
-    await wait(0)
-    expect(track().textContent).toMatch(/a\s*b/)
-    expect(dots()).toHaveLength(2)
-    close()
-  }
+  page.innerHTML = served.waitingWithCount
+  start(Waiting, { slides: 2 }, hydrate)
+  await wait(0)
+  expect(track().textContent).toMatch(/a\s*b/)
+  expect(dots()).toHaveLength(2)
   expect(warn).not.toHaveBeenCalled()
   expect(error).not.toHaveBeenCalled()
 })
 
 test('parts need a slider', () => {
-  expect(() => start(BlazePrev, {})).toThrow('BlazePrev has to be inside')
+  expect(() => start(BlazeTrack, {})).toThrow('BlazeTrack has to be inside')
 })

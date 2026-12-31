@@ -15,12 +15,12 @@ const features = [
   {
     title: 'Zero layout shifts',
     description:
-      'Slides and pagination are correctly placed even before any JavaScript runs, using CSS variables generated from the configuration.',
+      'The framework components use CSS generated from your configuration to position slides before JavaScript runs.',
   },
   {
     title: 'Full SSR support',
     description:
-      'Slides and pagination buttons are rendered directly in the HTML with final styles even before client side JavaScript is executed.',
+      'Render slides and your own navigation controls on the server using the initial page count.',
   },
   {
     title: 'Works with or without a framework',
@@ -35,11 +35,11 @@ const features = [
   {
     title: 'Everything needed for great UX',
     description:
-      'Momentum scrolling/dragging, pagination, autoplay - all with media query based configuration.',
+      'Momentum scrolling, dragging, custom controls and autoplay with responsive configuration.',
   },
   {
     title: 'Light Weight',
-    description: 'About 4 KB gzipped all-in, zero dependencies.',
+    description: 'About 5 KB gzipped all-in, zero dependencies.',
   },
 ];
 
@@ -98,7 +98,7 @@ export default function HomePage() {
           <li>Infinite looping</li>
           <li>Autoplay</li>
           <li>Dragging with a mouse</li>
-          <li>Synced Pagination buttons</li>
+          <li>Custom controls that follow the active page</li>
         </ul>
       </Prose>
     </>

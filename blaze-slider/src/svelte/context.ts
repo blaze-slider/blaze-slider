@@ -1,14 +1,13 @@
-import { getContext, onMount, setContext } from 'svelte'
-import type Slider from '../index.ts'
+import { getContext, setContext } from 'svelte'
+import type { SliderStore } from '../store.ts'
 import type { BlazeConfig } from '../types.ts'
 
 /** What the parts of a slider need from it, and from each other. */
 export interface SliderContext {
   id: string
   readonly config?: BlazeConfig
-  slider?: Slider
-  /** How many slides there were in the HTML from the server, if it's known. */
-  count?: number
+  readonly slides: number
+  store: SliderStore
 }
 
 const key = Symbol('BlazeSlider')
@@ -22,7 +21,8 @@ export function getSliderContext(name: string) {
   return context
 }
 
-/** Lets a slider that already runs know about a button that was added later. */
-export function onAddedLater(context: SliderContext) {
-  onMount(() => context.slider?.refresh())
+/** A readable Svelte store. Use $slider to read it in a component. */
+export function useBlazeSlider() {
+  const { store } = getSliderContext('useBlazeSlider')
+  return { subscribe: store.subscribe }
 }

@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig } from 'vitest/config'
 
@@ -31,12 +30,6 @@ export default defineConfig({
         plugins: [svelte()],
         resolve: {
           conditions: ['browser'],
-          // in package.json, this is the one in dist
-          alias: {
-            '#count-slides': fileURLToPath(
-              new URL('src/svelte/count-slides.browser.ts', import.meta.url)
-            ),
-          },
         },
       },
     ],

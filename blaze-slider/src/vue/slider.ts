@@ -11,11 +11,15 @@ import {
   useId,
   watch,
 } from 'vue'
+import { configKey } from '../utils/config-key.ts'
 import Slider from '../index.ts'
+import { createSliderStore } from '../store.ts'
 import type { BlazeConfig, SlideChangeCallback } from '../types.ts'
 import { sliderKey } from './context.ts'
 
 export interface BlazeSliderProps {
+  /** Total number of slides for the initial layout and controls. */
+  slides: number
   /** Options by media query. `all` is for every screen. */
   config?: BlazeConfig
 }
@@ -26,6 +30,7 @@ export interface BlazeSliderExposed {
   next(count?: number): void
   /** Goes to the previous page, or a number of pages back. */
   prev(count?: number): void
+  goTo(page: number): void
   stopAutoplay(): void
   /** The slider itself, once it's on the page. */
   readonly slider: Slider | undefined
@@ -33,15 +38,17 @@ export interface BlazeSliderExposed {
 
 // The types are spelled out because inferred ones differ between Vue versions.
 /**
- * A slider. Put a `BlazeTrack` with your slides in it, and `BlazePrev`,
- * `BlazeNext` and `BlazePagination` wherever you want them.
+ * Put slides in `BlazeTrack` and build controls with `useBlazeSlider`.
  *
  * Emits `slide` after every slide change. The config and the slides can change
  * at any time, and it keeps showing the same slide.
  */
 export const BlazeSlider = defineComponent({
   name: 'BlazeSlider',
-  props: { config: Object as PropType<BlazeConfig> },
+  props: {
+    slides: { type: Number, required: true },
+    config: Object as PropType<BlazeConfig>,
+  },
   emits: {
     slide: (_page: number, _firstSlide: number, _lastSlide: number) => true,
   },
@@ -51,16 +58,18 @@ export const BlazeSlider = defineComponent({
     const slider = shallowRef<Slider>()
     let observer: MutationObserver | undefined
 
-    provide(sliderKey, { id, props, slider, slides: {} })
+    const store = createSliderStore(props.slides, props.config)
+    provide(sliderKey, { id, props, store })
     expose({
       next: (count?: number) => slider.value?.next(count),
       prev: (count?: number) => slider.value?.prev(count),
+      goTo: (page: number) => slider.value?.goTo(page),
       stopAutoplay: () => slider.value?.stopAutoplay(),
       slider,
     })
 
     onMounted(() => {
-      const current = new Slider(element.value!, props.config)
+      const current = new Slider(element.value!, props.config, store)
       slider.value = current
       current.onSlide((...args) => emit('slide', ...args))
       // Slides can come and go without this component rendering.
@@ -71,12 +80,7 @@ export const BlazeSlider = defineComponent({
     // Configs are often written inline, so a new object isn't always a change.
     // Vue can replace all classes and styles, also the ones from the slider.
     watch(
-      () =>
-        JSON.stringify([
-          props.config,
-          normalizeClass(attrs.class),
-          attrs.style,
-        ]),
+      () => configKey([props.config, normalizeClass(attrs.class), attrs.style]),
       () => slider.value?.update(props.config),
       { flush: 'post' }
     )

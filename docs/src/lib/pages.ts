@@ -20,6 +20,19 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         contents: true,
       },
       {
+        slug: 'plugins',
+        title: 'Plugins',
+        description: 'Combine slide effects and write your own plugins',
+        contents: true,
+      },
+      {
+        slug: 'presets',
+        title: 'Presets',
+        description:
+          'Try interactive slide effects and copy their plugin configurations',
+        contents: true,
+      },
+      {
         slug: 'methods',
         title: 'Methods',
         description: 'Control the slider programmatically, in every framework',

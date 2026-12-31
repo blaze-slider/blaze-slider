@@ -16,6 +16,10 @@
       },
       "default": "./dist/index.js"
     },
+    "./plugins": {
+      "types": "./dist/plugins.d.ts",
+      "default": "./dist/plugins.js"
+    },
     "./react": {
       "types": "./dist/react/index.d.ts",
       "default": "./dist/react/index.js"
@@ -35,16 +39,11 @@
     },
     "./dist/*": "./dist/*"
   },
-  "imports": {
-    "#count-slides": {
-      "types": "./dist/svelte/count-slides.d.ts",
-      "worker": "./dist/svelte/count-slides.js",
-      "browser": "./dist/svelte/count-slides.browser.js",
-      "default": "./dist/svelte/count-slides.js"
-    }
-  },
   "typesVersions": {
     "*": {
+      "plugins": [
+        "./dist/plugins.d.ts"
+      ],
       "react": [
         "./dist/react/index.d.ts"
       ],

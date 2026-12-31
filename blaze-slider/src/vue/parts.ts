@@ -1,25 +1,22 @@
 import {
-  type ButtonHTMLAttributes,
   type DefineComponent,
   defineComponent,
   h,
   type HTMLAttributes,
   mergeProps,
 } from 'vue'
-import { layoutCss, paginationHtml } from '../utils/firstRender.ts'
-import { useAddedLater, useSliderContext } from './context.ts'
-import { countSlides } from './count-slides.ts'
+import { layoutCss } from '../utils/firstRender.ts'
+import { useSliderContext } from './context.ts'
 
 /** Holds the slides. Every child is one. Goes inside `BlazeSlider`. */
 export const BlazeTrack: DefineComponent<HTMLAttributes> = defineComponent({
   name: 'BlazeTrack',
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    const { id, props, slides } = useSliderContext('BlazeTrack')
+    const { id, props } = useSliderContext('BlazeTrack')
     return () => {
       const children = slots.default?.()
-      slides.count = countSlides(children)
-      const css = layoutCss(id, slides.count, props.config)
+      const css = layoutCss(id, props.slides, props.config)
       return h('div', { class: 'blaze-track-container' }, [
         h('style', { innerHTML: css }),
         h('div', mergeProps({ class: 'blaze-track' }, attrs), children),
@@ -27,55 +24,3 @@ export const BlazeTrack: DefineComponent<HTMLAttributes> = defineComponent({
     }
   },
 })
-
-const button = (
-  name: string,
-  className: string,
-  label: string
-): DefineComponent<ButtonHTMLAttributes> =>
-  defineComponent({
-    name,
-    setup(_, { slots }) {
-      useAddedLater(name)
-      return () =>
-        h(
-          'button',
-          { type: 'button', 'aria-label': label, class: className },
-          slots.default?.()
-        )
-    },
-  })
-
-/** A button to the previous page. Goes anywhere inside `BlazeSlider`. */
-export const BlazePrev = button('BlazePrev', 'blaze-prev', 'Previous slide')
-
-/** A button to the next page. Goes anywhere inside `BlazeSlider`. */
-export const BlazeNext = button('BlazeNext', 'blaze-next', 'Next slide')
-
-export interface BlazePaginationProps extends HTMLAttributes {
-  /** How many slides there are. The server makes the buttons from it. */
-  slides: number
-}
-
-/**
- * Gets a button for every page. The current one has the class `active`. Goes
- * anywhere inside `BlazeSlider`.
- */
-export const BlazePagination: DefineComponent<BlazePaginationProps> =
-  defineComponent({
-    name: 'BlazePagination',
-    props: { slides: { type: Number, required: true } },
-    setup(props) {
-      const context = useSliderContext('BlazePagination')
-      useAddedLater('BlazePagination')
-      // Only for the first render. After that the slider makes the buttons, and
-      // because they came in as HTML, Vue doesn't mind.
-      // Without types it can be missing, and then the count of the track is used.
-      const innerHTML = paginationHtml(
-        context.id,
-        props.slides ?? context.slides.count,
-        context.props.config
-      )
-      return () => h('div', { class: 'blaze-pagination', innerHTML })
-    },
-  })

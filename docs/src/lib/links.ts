@@ -3,8 +3,6 @@ export const siteUrl = 'https://blaze-slider.dev';
 export const description =
   'An unstyled, lightweight carousel library built for high performance interfaces. It supports looping, momentum scrolling and dragging, full server rendering with zero layout shifts.';
 export const repo = 'https://github.com/blaze-slider/blaze-slider';
-export const playground =
-  'https://codesandbox.io/s/blaze-slider-playground-ps0b9u';
 
 /** The look of a link in the lists beside the column. */
 export const navLinkStyle =

@@ -22,7 +22,7 @@ beforeEach(() => {
     <div class="blaze-slider">
       <div class="blaze-track">${'<a></a>'.repeat(5)}</div>
       <button class="blaze-next"></button>
-      <div class="blaze-pagination"></div>
+      <div class="blaze-pagination"><button>Go to 3</button></div>
     </div>`
   const el = document.querySelector<HTMLElement>('.blaze-slider')!
   slider = new BlazeSlider(el, { all: config })
@@ -44,7 +44,13 @@ test.each([
   ['a button is touched', () => touch(slider.el.querySelector('button')!)],
   // the keyboard only causes a click
   ['a button is pressed', () => slider.el.querySelector('button')!.click()],
-  ['a dot is pressed', () => slider.paginationButtons![2].click()],
+  [
+    'a dot is pressed',
+    () =>
+      slider.el
+        .querySelector<HTMLButtonElement>('.blaze-pagination button')!
+        .click(),
+  ],
   ['stopAutoplay is called', () => slider.stopAutoplay()],
 ])('stops for good when %s', (_, interact) => {
   interact()

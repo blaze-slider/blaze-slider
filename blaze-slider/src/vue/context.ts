@@ -1,14 +1,18 @@
-import { inject, type InjectionKey, onMounted, type ShallowRef } from 'vue'
-import type Slider from '../index.ts'
+import {
+  inject,
+  type InjectionKey,
+  onScopeDispose,
+  shallowRef,
+  shallowReadonly,
+} from 'vue'
+import type { SliderStore } from '../store.ts'
 import type { BlazeConfig } from '../types.ts'
 
 /** What the parts of a slider need from it, and from each other. */
 export interface SliderContext {
   id: string
-  props: { readonly config?: BlazeConfig }
-  slider: ShallowRef<Slider | undefined>
-  /** Set by the track when it renders. Parts after it can use it. */
-  slides: { count?: number }
+  props: { readonly slides: number; readonly config?: BlazeConfig }
+  store: SliderStore
 }
 
 export const sliderKey: InjectionKey<SliderContext> = Symbol('BlazeSlider')
@@ -19,8 +23,14 @@ export function useSliderContext(name: string) {
   return context
 }
 
-/** Lets a slider that already runs know about a button that was added later. */
-export function useAddedLater(name: string) {
-  const { slider } = useSliderContext(name)
-  onMounted(() => slider.value?.refresh())
+/** A read-only ref, automatically unwrapped in templates. */
+export function useBlazeSlider() {
+  const { store } = useSliderContext('useBlazeSlider')
+  const state = shallowRef(store.getSnapshot())
+  onScopeDispose(
+    store.listen((value) => {
+      state.value = value
+    })
+  )
+  return shallowReadonly(state)
 }

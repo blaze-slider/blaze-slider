@@ -32,7 +32,6 @@ export const served = async () => ({
     count,
     html: render(Case, { props: { name } }).body,
   })),
-  waiting: (await render(Waiting)).body,
   waitingWithCount: (await render(Waiting, { props: { slides: 2 } })).body,
 })
 

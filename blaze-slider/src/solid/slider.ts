@@ -8,7 +8,9 @@ import {
   untrack,
 } from 'solid-js'
 import { isServer, type JSX } from '@solidjs/web'
+import { configKey } from '../utils/config-key.ts'
 import Slider from '../index.ts'
+import { createSliderStore } from '../store.ts'
 import type { BlazeConfig, SlideChangeCallback } from '../types.ts'
 import { SliderContext } from './context.ts'
 import { element } from './element.ts'
@@ -17,6 +19,8 @@ export interface BlazeSliderProps extends Omit<
   JSX.HTMLAttributes<HTMLDivElement>,
   'ref'
 > {
+  /** Total number of slides for the initial layout and controls. */
+  slides: number
   /** Options by media query. `all` is for every screen. */
   config?: BlazeConfig
   /** Called after every slide change. */
@@ -26,8 +30,7 @@ export interface BlazeSliderProps extends Omit<
 }
 
 /**
- * A slider. Put a `BlazeTrack` with your slides in it, and `BlazePrev`,
- * `BlazeNext` and `BlazePagination` wherever you want them.
+ * Put slides in `BlazeTrack` and build controls with `useBlazeSlider`.
  *
  * The ref is the slider itself, for methods like `next()`. The config and the
  * slides can change at any time, and it keeps showing the same slide.
@@ -37,8 +40,13 @@ export function BlazeSlider(props: BlazeSliderProps): JSX.Element {
   // The slider sets this again when it starts, for the screen it's on.
   const start = untrack(() => props.config?.all?.loop === false) && 'start'
   let root!: HTMLElement
+  const store = untrack(() => createSliderStore(props.slides, props.config))
   const context: NonNullable<typeof SliderContext.defaultValue> = {
     id,
+    store,
+    get slides() {
+      return props.slides
+    },
     get config() {
       return props.config
     },
@@ -50,18 +58,17 @@ export function BlazeSlider(props: BlazeSliderProps): JSX.Element {
     () => {
       const { config, style } = props
       const text = typeof style === 'string' && style
-      return { config, key: JSON.stringify([config, text]) }
+      return { config, key: configKey([config, text]) }
     },
     { equals: (a, b) => a.key === b.key }
   )
-  createEffect(latest, ({ config }) => context.slider?.update(config), {
+  createEffect(latest, ({ config }) => store.getSlider()?.update(config), {
     defer: true,
   })
 
   const begin = () => {
     if (isServer) return
-    const slider = new Slider(root, untrack(latest).config)
-    context.slider = slider
+    const slider = new Slider(root, untrack(latest).config, store)
     slider.onSlide((...args) => props.onSlide?.(...args))
     // It can be several, in an array.
     const refs: unknown[] = [props.ref]
@@ -75,7 +82,6 @@ export function BlazeSlider(props: BlazeSliderProps): JSX.Element {
       observer.disconnect()
       // It can still be in view, in a transition, so it has to keep its looks.
       slider.stop()
-      context.slider = undefined
     }
   }
 
@@ -84,7 +90,7 @@ export function BlazeSlider(props: BlazeSliderProps): JSX.Element {
     get children() {
       const rendered = element(
         'div',
-        omit(props, 'config', 'onSlide', 'ref', 'class'),
+        omit(props, 'slides', 'config', 'onSlide', 'ref', 'class'),
         {
           ref: (element: HTMLElement) => (root = element),
           'data-blaze': id,

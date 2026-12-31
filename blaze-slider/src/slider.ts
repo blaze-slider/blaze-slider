@@ -15,8 +15,11 @@ import {
   updateTransform,
   wrapNext,
 } from './utils/methods.ts'
-import { handleNavigation } from './utils/navigation.ts'
-import { handlePagination, setActiveButton } from './utils/pagination.ts'
+import {
+  createSliderStore,
+  type SliderState,
+  type SliderStore,
+} from './store.ts'
 import { scrollNext, scrollPrev } from './utils/scroll.ts'
 
 function isTransitioning(
@@ -45,21 +48,28 @@ export class BlazeSlider extends Automata {
   dragged: number
   config: MediaConfig
   isDragging: boolean
-  paginationButtons: HTMLButtonElement[] | undefined
-  activeButton?: HTMLButtonElement
   passedConfig?: BlazeConfig
   autoplayTimer?: any
   /** it doesn't start again on refresh */
   autoplayStopped?: boolean
   /** undefined until it's dragged or scrolled for the first time */
   drag?: Drag
+  /** Only present while slide effects are installed. */
+  renderEffects?: (offset: number, animate: boolean) => void
   onSlideCbs?: Set<SlideChangeCallback>
   /** stops everything that has to start over on refresh */
   listeners: AbortController
   /** stops what lasts until the slider is destroyed */
   lifetime: AbortController
 
-  constructor(blazeSliderEl: HTMLElement, blazeConfig?: BlazeConfig) {
+  /** @internal Shared with the framework that rendered the initial state. */
+  readonly store: SliderStore
+
+  constructor(
+    blazeSliderEl: HTMLElement,
+    blazeConfig?: BlazeConfig,
+    store = createSliderStore()
+  ) {
     const track = blazeSliderEl.querySelector('.blaze-track') as Track
     const slides = track.children
 
@@ -67,6 +77,7 @@ export class BlazeSlider extends Automata {
 
     super(slides.length, config)
 
+    this.store = store
     this.config = config
     this.el = blazeSliderEl
     this.track = track
@@ -88,6 +99,8 @@ export class BlazeSlider extends Automata {
     track.slider = slider
 
     construct(config, slider)
+    slider.store.update(slider, slider.stateIndex)
+    startPlugins(slider)
 
     // throttled to refresh every 200ms when resizing
     let ignoreResize = false
@@ -129,6 +142,7 @@ export class BlazeSlider extends Automata {
     // changes where it stops, if it's still moving after a drag
     if (this.drag?.glide(slideCount)) return
     isTransitioning(this)
+    this.store.update(this, this.stateIndex)
     scrollNext(this, slideCount)
   }
 
@@ -143,7 +157,23 @@ export class BlazeSlider extends Automata {
     handleStateChange(this)
     if (this.drag?.glide(-slideCount)) return
     isTransitioning(this)
+    this.store.update(this, this.stateIndex)
     scrollPrev(this, slideCount)
+  }
+
+  /** Go to a zero-based page, taking the shorter path when looping. */
+  goTo(page: number) {
+    this.getSnapshot().goTo(page)
+  }
+
+  /** Read the current page, resolved options and bound actions. */
+  getSnapshot(): SliderState {
+    return this.store.getSnapshot()
+  }
+
+  /** Receive the current state immediately, then each change until unsubscribed. */
+  subscribe(listener: (state: SliderState) => void) {
+    return this.store.subscribe(listener)
   }
 
   stopAutoplay() {
@@ -165,6 +195,7 @@ export class BlazeSlider extends Automata {
     this.listeners.abort()
     this.stopAutoplay()
     this.onSlideCbs?.clear()
+    this.store.disconnect()
   }
 
   /** Stops the slider and removes everything it added to the page */
@@ -172,6 +203,7 @@ export class BlazeSlider extends Automata {
     this.stop()
     teardown(this)
     resetOrder(this)
+    this.track.removeAttribute('data-blaze-ready')
     this.track.style.transform = ''
     this.track.style.transition = ''
     // @ts-ignore - for debugging
@@ -187,6 +219,8 @@ export class BlazeSlider extends Automata {
     resetOrder(this)
     construct(readConfig(this.passedConfig), this)
     showSlide(this, current, stateIndex)
+    this.store.update(this, this.stateIndex)
+    startPlugins(this)
   }
 
   /**
@@ -200,6 +234,35 @@ export class BlazeSlider extends Automata {
   }
 }
 
+function startPlugins(slider: BlazeSlider) {
+  const { plugins } = slider.config
+  if (!plugins?.length) return
+  const { signal } = slider.listeners
+  const cleanups: (() => void)[] = []
+  signal.addEventListener(
+    'abort',
+    () => {
+      for (const cleanup of cleanups.reverse()) cleanup()
+    },
+    { once: true }
+  )
+  try {
+    for (const plugin of plugins) {
+      const cleanup = plugin(slider, signal)
+      if (signal.aborted) {
+        cleanup?.()
+        break
+      }
+      if (cleanup) cleanups.push(cleanup)
+    }
+    // Retire the DOM-order selectors after the first live styles are in place.
+    if (slider.renderEffects) slider.track.setAttribute('data-blaze-ready', '')
+  } catch (error) {
+    slider.stop()
+    throw error
+  }
+}
+
 function readConfig(config?: BlazeConfig) {
   return config ? createConfig(config) : { ...defaultConfig }
 }
@@ -207,8 +270,6 @@ function readConfig(config?: BlazeConfig) {
 function teardown(slider: BlazeSlider) {
   slider.listeners.abort()
   clearInterval(slider.autoplayTimer)
-  slider.paginationButtons?.forEach((button) => button.remove())
-  slider.paginationButtons = undefined
   slider.el.classList.remove('static', START, END)
 }
 
@@ -273,8 +334,6 @@ function handleStateChange(slider: BlazeSlider) {
       classList.remove(END)
     }
   }
-
-  setActiveButton(slider, stateIndex)
 }
 
 function construct(config: MediaConfig, slider: BlazeSlider) {
@@ -319,9 +378,16 @@ function construct(config: MediaConfig, slider: BlazeSlider) {
     slider.el.classList.add('static')
   }
 
-  handlePagination(slider)
+  // Media queries can change without a resize, e.g. reduced motion.
+  for (const query of Object.keys(slider.passedConfig ?? {})) {
+    if (query === 'all') continue
+    window
+      .matchMedia(query)
+      .addEventListener?.('change', () => slider.refresh(), {
+        signal: slider.listeners.signal,
+      })
+  }
   handleAutoplay(slider)
-  handleNavigation(slider)
 
   // a new slider is already there. setting it again would make the browser
   // calculate styles during the page load

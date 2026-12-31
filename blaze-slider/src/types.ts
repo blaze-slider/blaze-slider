@@ -1,9 +1,17 @@
+import type { SlideEffect } from './utils/effect-style.ts'
 import type { BlazeSlider } from './slider.ts'
 
 export type AutomataConfig = {
   loop: boolean
   slidesToShow: number
   slidesToScroll: number
+}
+
+/** Runs once per slider setup. Return a function to undo any changes. */
+export interface BlazePlugin {
+  (slider: BlazeSlider, signal: AbortSignal): void | (() => void)
+  /** @internal Shared by slide effects and the initial stylesheet. */
+  draw?: SlideEffect
 }
 
 /** media specific configuration for blaze-slider */
@@ -53,6 +61,9 @@ export interface MediaConfig extends AutomataConfig {
    * default: `true`
    */
   draggable: boolean
+
+  /** Plugins run in order after the slides are in place. */
+  plugins?: readonly BlazePlugin[]
 }
 
 /** blaze slider configuration */

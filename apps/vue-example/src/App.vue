@@ -1,12 +1,7 @@
 <script setup lang="ts">
+import Controls from './Controls.vue'
 import { ref, useTemplateRef } from 'vue'
-import {
-  BlazeNext,
-  BlazePagination,
-  BlazePrev,
-  BlazeSlider,
-  BlazeTrack,
-} from 'blaze-slider/vue'
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/vue'
 
 const slider = useTemplateRef('slider')
 const slides = ref(6)
@@ -19,6 +14,7 @@ const page = ref(0)
   <main>
     <h1>Vue</h1>
     <BlazeSlider
+      :slides="slides"
       ref="slider"
       :config="{
         all: { slidesToShow: columns, loop },
@@ -29,11 +25,7 @@ const page = ref(0)
       <BlazeTrack>
         <div v-for="slide in slides" :key="slide">{{ slide }}</div>
       </BlazeTrack>
-      <div class="controls">
-        <BlazePrev>Previous</BlazePrev>
-        <BlazePagination :slides="slides" />
-        <BlazeNext>Next</BlazeNext>
-      </div>
+      <Controls />
     </BlazeSlider>
 
     <p>Last change: page {{ page + 1 }}</p>

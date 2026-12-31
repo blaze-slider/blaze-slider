@@ -1,4 +1,5 @@
 import BlazeSlider from '../src/index'
+import { stack } from '../src/plugins'
 import type { MediaConfig } from '../src/types'
 
 // @ts-expect-error - jsdom has no matchMedia
@@ -20,7 +21,6 @@ function start(config: Partial<MediaConfig> = {}) {
   document.body.innerHTML = `
     <div class="blaze-slider">
       <div class="blaze-track">${'<a></a>'.repeat(8)}</div>
-      <div class="blaze-pagination"></div>
     </div>`
   slider = new BlazeSlider(document.querySelector('.blaze-slider')!, {
     all: { slidesToShow: 3, ...config },
@@ -94,16 +94,10 @@ function inertia(speed: number) {
   }
 }
 
-function activeDots() {
-  return slider.paginationButtons!.flatMap((button, index) =>
-    button.className === 'active' ? [index] : []
-  )
-}
-
 function expectRest(page: number) {
   expect(slider.stateIndex).toBe(page)
   expect(slider.dragged).toBeCloseTo(0)
-  expect(activeDots()).toEqual([page])
+  expect(slider.getSnapshot().activePage).toBe(page)
   expect(slider.isTransitioning).toBe(false)
   // it has no transition until it moves for the first time
   const { transform, transitionDuration } = slider.track.style
@@ -119,6 +113,96 @@ beforeEach(() => {
 afterEach(() => {
   slider.destroy()
   vi.useRealTimers()
+})
+
+function startStack() {
+  start({ plugins: [stack({ overlap: 68, offset: 32 })] })
+  Object.defineProperty(slider.shown[1], 'offsetLeft', { value: 100 })
+}
+
+test.each([-1, 1])(
+  'a fast swipe in direction %i clears the stack through the glide',
+  (direction) => {
+    startStack()
+    drag(direction * 150, 100)
+    for (let i = 0; i < 10; i++) {
+      for (const slide of slider.shown) {
+        expect(slide.style.transform).toBe('translate(0%)')
+      }
+      vi.advanceTimersByTime(16)
+    }
+    vi.advanceTimersByTime(5000)
+    expectRest(direction < 0 ? 6 : 2)
+    expect(slider.shown[0].style.transform).toBe('translate(68%, 32px)')
+    expect(slider.shown[1].style.transform).toBe('translate(0%)')
+  }
+)
+
+test.each([-150, -40, -15, 15, 40, 150])(
+  'the incoming slide keeps moving through the last crossover after a %ipx flick',
+  (distance) => {
+    startStack()
+    drag(distance, 100)
+    const index = (slider.stateIndex + 1) % slider.slides.length
+    const incoming = slider.slides[index] as HTMLElement
+    let frames = 0
+    let previousX = 0
+    let previousTrack = 0
+    for (let i = 0; i < 80; i++) {
+      vi.advanceTimersByTime(16)
+      const track = Math.abs(slider.dragged)
+      if (track >= 100 || track <= 10) continue
+      // In this 100px layout, each percent of translation is one pixel.
+      const shift = parseFloat(
+        incoming.style.transform.slice('translate('.length)
+      )
+      const x = Math.abs(slider.dragged + shift)
+      if (frames) {
+        // The effect must not cancel or reverse the track's movement.
+        expect(previousX - x).toBeGreaterThan((previousTrack - track) * 0.1)
+      }
+      frames++
+      previousX = x
+      previousTrack = track
+    }
+    expect(frames).toBeGreaterThan(10)
+  }
+)
+
+test('a slow drag across a loop boundary keeps the normal crossover', () => {
+  startStack()
+  point('pointerdown', 0)
+  for (let i = 1; i <= 150; i++) {
+    vi.advanceTimersByTime(10)
+    point('pointermove', -i)
+  }
+  expect(slider.shown[1].style.transform).toBe(
+    'translate(27.5%, 16px) scale(0.45)'
+  )
+})
+
+test('holding a fast drag still lets the stack settle without releasing', () => {
+  startStack()
+  point('pointerdown', 0)
+  for (let i = 1; i <= 10; i++) {
+    vi.advanceTimersByTime(10)
+    point('pointermove', -15 * i)
+  }
+  expect(slider.shown[1].style.transform).toBe('translate(0%)')
+  vi.advanceTimersByTime(500)
+  expect(slider.shown[1].style.transform).toBe(
+    'translate(27.5%, 16px) scale(0.45)'
+  )
+})
+
+test('a trackpad swipe opens the stack and destroy cancels the pending frame', () => {
+  startStack()
+  swipe(1.5, 100)
+  const slide = slider.shown[1]
+  expect(slide.style.transform).toBe('translate(0%)')
+  slider.destroy()
+  vi.advanceTimersByTime(500)
+  expect(slide.style.transform).toBe('')
 })
 
 describe.each([true, false])('loop: %s', (loop) => {
@@ -415,18 +499,17 @@ test('does nothing when it is not draggable', () => {
   expectRest(0)
 })
 
-test('the active dot follows the track', () => {
+test('the active page follows the track', () => {
   start()
   drag(-100, 100)
   expect(slider.stateIndex).toBe(4)
 
   const seen: number[] = []
-  for (let frame = 0; frame < 200; frame++) {
-    const [dot, ...others] = activeDots()
-    expect(others).toEqual([])
-    if (dot !== seen[seen.length - 1]) seen.push(dot)
-    vi.advanceTimersByTime(16)
-  }
+  const unsubscribe = slider.subscribe(({ activePage }) =>
+    seen.push(activePage)
+  )
+  vi.advanceTimersByTime(3200)
+  unsubscribe()
   expect(seen).toEqual([1, 2, 3, 4])
 })
 

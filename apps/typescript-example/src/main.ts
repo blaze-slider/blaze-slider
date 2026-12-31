@@ -44,6 +44,32 @@ slider.onSlide((page) => {
   find('#page').textContent = `${page + 1}`
 })
 
+const prev = document.querySelector<HTMLButtonElement>('.blaze-prev')!
+const next = document.querySelector<HTMLButtonElement>('.blaze-next')!
+const dots = find('.blaze-pagination')
+prev.onclick = () => slider.prev()
+next.onclick = () => slider.next()
+
+slider.subscribe(({ activePage, pageCount, canPrev, canNext, goTo }) => {
+  prev.disabled = !canPrev
+  next.disabled = !canNext
+  if (dots.childElementCount !== pageCount) {
+    dots.replaceChildren(
+      ...Array.from({ length: pageCount }, (_, i) => {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.ariaLabel = `${i + 1} of ${pageCount}`
+        button.onclick = () => goTo(i)
+        return button
+      })
+    )
+  }
+  Array.from(dots.children).forEach((dot, i) => {
+    dot.classList.toggle('active', i === activePage)
+    dot.ariaCurrent = i === activePage ? 'page' : null
+  })
+})
+
 const track = find('.blaze-track')
 onClick('#add', () => {
   const slide = document.createElement('div')
