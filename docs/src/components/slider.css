@@ -1,12 +1,15 @@
-/* Wider than the text. On a phone, that's up to the edges of the screen. */
+/* Centered on the narrower text, or up to the edges of the screen. */
 .demo {
-  margin-inline: -24px;
+  /* Above 54rem, it covers the links on the right in a wide window. */
+  --demo-width: 45rem;
+  --demo-room: 100vw;
+  margin-inline: calc(50% - min(var(--demo-width), var(--demo-room)) / 2);
 }
 
-/* From here there's room for more, also with links on both sides. */
-@media (min-width: 1200px) {
+/* From here there are links beside the text, so it stays clear of them. */
+@media (min-width: 1120px) {
   .demo {
-    margin-inline: -48px;
+    --demo-room: max(40rem, 100vw - 36rem);
   }
 }
 
@@ -26,7 +29,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Slides fade into the page at both sides. */
+/* Hide the rounded corners before fading in the slides on both sides. */
 .demo .blaze-track-container {
   position: relative;
 }
@@ -38,7 +41,11 @@
   inset: 0 auto 0 0;
   z-index: 1;
   width: 12%;
-  background: linear-gradient(to right, var(--color-background), transparent);
+  background: linear-gradient(
+    to right,
+    var(--color-background) 12px,
+    transparent
+  );
   pointer-events: none;
 }
 
@@ -63,7 +70,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
+  width: 12px;
   height: 32px;
   border-radius: 6px;
   font-size: 0;

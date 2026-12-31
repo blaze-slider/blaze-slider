@@ -1,81 +1,70 @@
 import { Benchmark } from '@/components/benchmark';
+import { Features } from '@/components/features';
 import { Hero } from '@/components/hero';
 import { Link } from '@/components/link';
 import { Prose } from '@/components/prose';
 import { description } from '@/lib/links';
 import benchmark from '../../../../benchmark/results.json';
 
+const features = [
+  {
+    title: 'High performance',
+    description:
+      'Optimized for minimal main thread blocking during page load. It initializes 12x faster than Slick and 4.5x faster than Swiper.',
+  },
+  {
+    title: 'Zero layout shifts',
+    description:
+      'Slides and pagination are correctly placed even before any JavaScript runs, using CSS variables generated from the configuration.',
+  },
+  {
+    title: 'Full SSR support',
+    description:
+      'Slides and pagination buttons are rendered directly in the HTML with final styles even before client side JavaScript is executed.',
+  },
+  {
+    title: 'Works with or without a framework',
+    description:
+      'First class support for React, Vue, Svelte, Solid and APIs to use directly in JavaScript with no build setup.',
+  },
+  {
+    title: 'Looping without cloning',
+    description:
+      'The loop works without creating copies, which rules out a whole class of bugs a lot of carousel libraries add.',
+  },
+  {
+    title: 'Everything needed for great UX',
+    description:
+      'Momentum scrolling/dragging, pagination, autoplay - all with media query based configuration.',
+  },
+  {
+    title: 'Light Weight',
+    description: 'About 4 KB gzipped all-in, zero dependencies.',
+  },
+];
+
 export default function HomePage() {
   return (
     <>
       <div className="pt-28">
-        <div className="text-foreground relative mb-[1.25rem] -ml-[0.07em] flex text-5xl font-medium tracking-[-0.04em]">
-          <span
-            aria-hidden
-            className="absolute right-full mr-1 hidden font-mono opacity-20 sm:block"
-          >
-            {`<`}
-          </span>
-          <h1>BlazeSlider</h1>
-          <span
-            aria-hidden
-            className="ml-1 hidden font-mono opacity-20 [font-feature-settings:'calt'_0] sm:block"
-          >
-            {`/>`}
-          </span>
+        <div className="text-muted-foreground/50 relative mb-6 -ml-[0.07em] flex text-9xl leading-[0.9] font-light tracking-[-0.03em]">
+          <h1>
+            <span className="block"> Blaze </span>
+            <span className="block"> Slider </span>
+          </h1>
         </div>
 
         <p className="text-pretty">{description}</p>
       </div>
 
-      {/*<div className="h-8" />*/}
-
-      <div className="mt-[2rem] mb-[4rem]">
+      <div className="mt-12 mb-24">
         <Hero />
       </div>
 
-      {/*<div className="h-6" />*/}
-
       <Prose>
-        <h2 id="features">Features</h2>
+        <Features features={features} />
 
-        <ul>
-          <li>
-            <strong>High performance:</strong> Optimized for minimal main thread
-            blocking during page load. It initializes 12x faster than Slick and
-            4.5x faster than Swiper.
-          </li>
-          <li>
-            <strong>Zero layout shifts:</strong> slides and pagination are
-            correctly placed even before any javascript runs using CSS variables
-            generated from configuration
-          </li>
-          <li>
-            <strong>Looping without cloning:</strong> the loop works without
-            creating copies, which rules out a whole class of bugs a lot of
-            carouse library adds
-          </li>
-          <li>
-            <strong>Works in any framework or without it:</strong> First class
-            support for React, Vue, Svelte, Solid and APIs to use directly in
-            JavaScript with no build setup
-          </li>
-          <li>
-            <strong>Full SSR support</strong> slides and pagination buttons are
-            rendered directly in the HTML with final styles even before client
-            side javascript is executed
-          </li>
-          <li>
-            <strong>Everything needed for great UX:</strong> momentum
-            scrolling/dragging, pagination, autoplay - all with media query
-            based configuration
-          </li>
-          <li>
-            <strong>Tiny:</strong> about 4 KB gzipped all-in, zero dependencies
-          </li>
-        </ul>
-
-        <div className="h-2" />
+        <hr className="my-16" />
 
         <h2 id="benchmark">Benchmark</h2>
 
@@ -87,11 +76,9 @@ export default function HomePage() {
           </Link>
         </p>
 
-        <div className="h-2" />
-
         <Benchmark results={benchmark.results[10]} />
 
-        <div className="h-6" />
+        <hr className="my-16" />
 
         <h2 id="you-might-not-need-a-carousel-library">
           You might not need a carousel library

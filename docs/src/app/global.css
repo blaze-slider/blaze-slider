@@ -3,6 +3,8 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
+  /* No tail on a, serifs on I, another G, round dots, and another 0 and 1. */
+  --font-sans--font-feature-settings: 'ss01', 'ss05', 'ss06', 'ss08', 'ss09';
   --font-mono: var(--font-open-mono);
   /* Ligatures, a zero with a slash and an f with a tail. */
   --font-mono--font-feature-settings: 'calt', 'cv01', 'cv03';
