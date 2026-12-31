@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#c8b5ff"/>
+  <g transform="translate(100 100) rotate(-45)" fill="#3e1a70">
+    <path id="loop" fill-rule="evenodd" d="M0 0Q-100 100 -100 0T0 0M-22 0Q-73 -41 -73 0T-22 0"/>
+    <use href="#loop" transform="rotate(90)"/><use href="#loop" transform="rotate(180)"/>
+    <use href="#loop" transform="rotate(270)"/>
+  </g>
+</svg>

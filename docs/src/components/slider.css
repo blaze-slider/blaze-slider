@@ -18,7 +18,7 @@
 }
 
 .demo .blaze-track > * {
-  height: 160px;
+  height: var(--demo-height, 160px);
   display: grid;
   place-items: center;
   border-radius: 12px;
@@ -29,30 +29,34 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Hide the rounded corners before fading in the slides on both sides. */
+/* Keep the moving track's clip inside the opaque part of the fades.
+   Clipping the overlays with the track can leave a hairline at fractional zoom. */
 .demo .blaze-track-container {
-  position: relative;
   padding-block: var(--demo-padding, 0px);
+  clip-path: inset(0 2px);
 }
 
-.demo .blaze-track-container::before,
-.demo .blaze-track-container::after {
+.demo .blaze-slider::before {
+  /* Sample a smoothstep curve from the opaque edge to the slide. */
+  --fade-stops:
+    var(--color-background) 12px,
+    color-mix(in srgb, var(--color-background) 96%, transparent),
+    color-mix(in srgb, var(--color-background) 84%, transparent),
+    color-mix(in srgb, var(--color-background) 68%, transparent),
+    color-mix(in srgb, var(--color-background) 50%, transparent),
+    color-mix(in srgb, var(--color-background) 32%, transparent),
+    color-mix(in srgb, var(--color-background) 16%, transparent),
+    color-mix(in srgb, var(--color-background) 4%, transparent), transparent;
   content: '';
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0;
   z-index: 1;
-  width: 12%;
-  background: linear-gradient(
-    to right,
-    var(--color-background) 12px,
-    transparent
-  );
   pointer-events: none;
-}
-
-.demo .blaze-track-container::after {
-  inset: 0 0 0 auto;
-  scale: -1 1;
+  background:
+    linear-gradient(to right, var(--fade-stops)) left,
+    linear-gradient(to left, var(--fade-stops)) right;
+  background-size: 20% 100%;
+  background-repeat: no-repeat;
 }
 
 .demo-controls {
@@ -97,6 +101,19 @@
   opacity: 1;
 }
 
+/* Keep long demos within the viewport, with three dots on either side. */
+.demo .blaze-pagination:has(> button:nth-of-type(21)) {
+  button:not(
+    .active,
+    .active + button,
+    .active + button + button,
+    .active + button + button + button,
+    :has(+ .active, + button + .active, + button + button + .active)
+  ) {
+    display: none;
+  }
+}
+
 /* On the first and last slide in view, above the fades. */
 .demo .blaze-slider {
   position: relative;
@@ -105,7 +122,7 @@
 .demo :is(.blaze-prev, .blaze-next) {
   position: absolute;
   /* In the middle of the slides, not of the pagination below them too. */
-  top: calc(var(--demo-padding, 0px) + (160px - 28px) / 2);
+  top: calc(var(--demo-padding, 0px) + (var(--demo-height, 160px) - 28px) / 2);
   z-index: 1;
   display: grid;
   place-items: center;

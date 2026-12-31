@@ -1,5 +1,6 @@
 import { CodeBlock } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
+import { Link } from '@/components/link';
 import { PluginDemo } from '@/components/plugin-demo';
 
 export const generateMetadata = docsMetadata('plugins');
@@ -10,7 +11,8 @@ export default function PluginsPage() {
       <p>
         Drag the slides to preview the effects. Use the arrows to try the
         transition duration. Adjusting an effect turns it on. Switch it off and
-        back on to compare without losing your settings.
+        back on to compare without losing your settings. Try the{' '}
+        <Link href="/presets">presets</Link> for more examples.
       </p>
       <PluginDemo />
 
@@ -114,11 +116,42 @@ const config = {
 };
 `}</CodeBlock>
       <p>
-        Return any combination of <code>transform</code>, <code>filter</code>{' '}
+        Return any combination of <code>transform</code>, <code>filter</code>,{' '}
         <code>opacity</code> and <code>zIndex</code>. Transforms and filters are
-        joined in list order. Opacities multiply. The last effect to set a
-        stacking order wins. The slider restores the original inline styles when
-        it removes the effects.
+        joined in list order. Opacities multiply. The slider restores the
+        original inline styles when it removes the effects.
+      </p>
+
+      <h2 id="z-index">Control the z-index</h2>
+      <p>
+        When slides overlap, the slide with the higher CSS <code>z-index</code>{' '}
+        appears in front. <code>stack()</code> updates it as you drag. Use the{' '}
+        <strong>On top</strong> control above to see how setting{' '}
+        <code>front</code> to <code>'left'</code>, <code>'center'</code> or{' '}
+        <code>'right'</code> changes the stacking order.
+      </p>
+      <p>
+        For custom layering, return an integer <code>zIndex</code> from your
+        effect. This example enlarges the slides so their edges overlap and puts
+        the slide closest to the center on top. Multiplying by 100 before
+        rounding preserves small differences in distance as you drag.
+      </p>
+      <CodeBlock lang="js">{`
+import { effect } from 'blaze-slider/plugins';
+
+const layers = effect((position) => ({
+  transform: 'scale(1.1)',
+  zIndex: -Math.round(Math.abs(position) * 100),
+}));
+
+const config = {
+  all: { slidesToShow: 3, slideGap: '0px', plugins: [layers] },
+};
+`}</CodeBlock>
+      <p>
+        If several effects return <code>zIndex</code>, the last one wins. See
+        the <Link href="/presets#shuffle">Shuffle preset</Link> for an example
+        that moves the cards apart before they switch layers.
       </p>
 
       <h2 id="custom-plugins">Write a plugin</h2>

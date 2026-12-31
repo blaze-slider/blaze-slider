@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#ffb7a2"/>
+  <circle cx="100" cy="85" r="62" fill="#ff4513"/>
+  <path fill="#681523" d="M0 108Q50 76 100 108T200 108V200H0Z"/>
+  <path id="wave" fill="none" stroke="#ffb7a2" stroke-width="5" d="M-5 120Q50 86 100 120T205 120"/>
+  <use href="#wave" y="13"/><use href="#wave" y="26"/><use href="#wave" y="39"/>
+  <use href="#wave" y="52"/><use href="#wave" y="65"/><use href="#wave" y="78"/><use href="#wave" y="91"/>
+</svg>

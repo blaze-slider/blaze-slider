@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { cloneElement, useMemo, useState } from 'react';
 import { blur, effect, fade, scale, stack, tilt } from 'blaze-slider/plugins';
 import { Code } from './code';
 import { patterns } from './slide-patterns';
 import { ExampleSlider } from './slider';
 
 const defaults = {
+  slideCount: patterns.length,
   slidesToShow: 3,
   transitionDuration: 300,
   overlap: 50,
@@ -30,11 +31,19 @@ const initial = {
 
 const controls = [
   {
+    key: 'slideCount',
+    label: 'Total slides',
+    parameter: 'Total slides',
+    min: 1,
+    max: 100,
+    unit: '',
+  },
+  {
     key: 'slidesToShow',
     label: 'Slides to show',
     parameter: 'Slides to show',
     min: 1,
-    max: patterns.length - 1,
+    max: 5,
     unit: '',
   },
   {
@@ -174,7 +183,8 @@ const plugins = [
   ${calls.join(',\n  ')},
 ];`
     : 'const plugins = [];';
-  const { slidesToShow, transitionDuration } = values;
+  const { slideCount, transitionDuration } = values;
+  const slidesToShow = Math.min(slideCount, values.slidesToShow);
   const slideGap = '12px';
   const config = {
     all: { slidesToShow, slideGap, transitionDuration, plugins },
@@ -196,22 +206,42 @@ export function PluginDemo() {
   const [values, setValues] = useState(defaults);
   const [enabled, setEnabled] = useState(initial);
   const { config, code } = configure(values, enabled);
+  const { slideCount } = values;
+  const slides = useMemo(
+    () =>
+      Array.from({ length: slideCount }, (_, i) =>
+        cloneElement(patterns[i % patterns.length], {
+          key: i,
+          'aria-label': `Pattern ${i + 1} of ${slideCount}`,
+        })
+      ),
+    [slideCount]
+  );
 
   return (
     <div className="my-8 [--demo-padding:40px]">
-      <ExampleSlider withNavigation config={config}>
-        {patterns}
+      <ExampleSlider
+        withNavigation={slideCount > config.all.slidesToShow}
+        config={config}
+      >
+        {slides}
       </ExampleSlider>
       <fieldset className="mt-3 min-w-0 text-sm">
         <legend className="sr-only">Slider settings and effects</legend>
         {controls.map((control) => {
-          const { key, label, parameter, min, max, unit } = control;
+          const { key, label, parameter, min, unit } = control;
+          const max =
+            key === 'slidesToShow'
+              ? Math.min(control.max, slideCount)
+              : control.max;
           const name =
             key === 'fanFade' ? 'fan' : key === 'offset' ? 'overlap' : key;
           const setting =
-            name === 'slidesToShow' || name === 'transitionDuration';
+            name === 'slideCount' ||
+            name === 'slidesToShow' ||
+            name === 'transitionDuration';
           const active = setting || enabled[name];
-          const value = values[key];
+          const value = Math.min(values[key], max);
           const text = value + unit;
           return (
             <div
@@ -239,6 +269,7 @@ export function PluginDemo() {
                   type="range"
                   min={min}
                   max={max}
+                  disabled={min === max}
                   step={'step' in control ? control.step : 1}
                   value={value}
                   title={parameter}

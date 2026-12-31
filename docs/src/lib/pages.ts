@@ -26,6 +26,13 @@ export const groups: { label: string; pages: DocsPage[] }[] = [
         contents: true,
       },
       {
+        slug: 'presets',
+        title: 'Presets',
+        description:
+          'Try interactive slide effects and copy their plugin configurations',
+        contents: true,
+      },
+      {
         slug: 'methods',
         title: 'Methods',
         description: 'Control the slider programmatically, in every framework',
