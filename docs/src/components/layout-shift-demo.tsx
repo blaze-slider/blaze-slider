@@ -46,21 +46,7 @@ export function LayoutShiftDemo({
   const started = state === 'After';
 
   return (
-    <div>
-      <div className="mb-3 flex items-center justify-between gap-4">
-        <div className="bg-muted rounded-lg p-1">
-          <Tabs
-            legend="JavaScript"
-            names={states}
-            value={state}
-            onChange={setState}
-          />
-        </div>
-        <p role="status" className="text-subtle-foreground text-[13px]">
-          {started ? 'JavaScript has run' : 'JavaScript hasn’t run yet'}
-          {started && (fixCLS ? ', nothing moved' : ', the slides jumped')}
-        </p>
-      </div>
+    <div className="mt-6 mb-8">
       {fixCLS && (
         <style
           dangerouslySetInnerHTML={{
@@ -72,6 +58,32 @@ export function LayoutShiftDemo({
       <LayoutShiftSlider key={state} id={id} config={config} started={started}>
         {children}
       </LayoutShiftSlider>
+      <div className="mt-4 flex flex-col items-center gap-2 text-center">
+        <div className="bg-muted rounded-lg p-1">
+          <Tabs
+            legend={
+              fixCLS
+                ? 'With initial layout styles'
+                : 'Without initial layout styles'
+            }
+            names={states}
+            value={state}
+            onChange={setState}
+          />
+        </div>
+        <p
+          role="status"
+          className="text-subtle-foreground text-[13px] leading-5"
+        >
+          {started ? 'JavaScript has run.' : 'JavaScript hasn’t run yet.'}
+          {started &&
+            (fixCLS ? (
+              ' Nothing moved.'
+            ) : (
+              <span className="max-[501px]:hidden"> The slides shifted.</span>
+            ))}
+        </p>
+      </div>
     </div>
   );
 }

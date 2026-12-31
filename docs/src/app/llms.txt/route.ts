@@ -1,4 +1,4 @@
-import { playground, repo, siteUrl } from '@/lib/links';
+import { repo, siteUrl } from '@/lib/links';
 import { groups, pageUrl } from '@/lib/pages';
 
 export const dynamic = 'force-static';
@@ -22,7 +22,6 @@ ${sections.join('\n\n')}
 ## Optional
 
 - [All of the docs in one file](${siteUrl}/llms-full.txt)
-- [Playground](${playground})
 - [Source code](${repo})
 `);
 }

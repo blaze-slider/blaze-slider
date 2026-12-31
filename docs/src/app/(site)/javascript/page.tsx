@@ -1,4 +1,3 @@
-import { Callout } from '@/components/callout';
 import { SliderControls, SliderStateTable } from '@/components/slider-state';
 import { CodeBlock, Version, Versions } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
@@ -78,7 +77,6 @@ const slider = new BlazeSlider(el, {
         <thead>
           <tr>
             <th>Parameter</th>
-            <th>Type</th>
             <th>Description</th>
           </tr>
         </thead>
@@ -88,9 +86,6 @@ const slider = new BlazeSlider(el, {
               <code>el</code>
             </td>
             <td>
-              <code>HTMLElement</code>
-            </td>
-            <td>
               The <code>.blaze-slider</code> element. Don't start more than one
               slider on it.
             </td>
@@ -98,9 +93,6 @@ const slider = new BlazeSlider(el, {
           <tr>
             <td>
               <code>config</code>
-            </td>
-            <td>
-              <code>BlazeConfig</code>
             </td>
             <td>
               Optional. The same object as the <code>config</code> prop in the
@@ -131,8 +123,8 @@ const slider = new BlazeSlider(el, {
       <h2 id="layout-shifts">Layout shifts</h2>
 
       <p>
-        Until the script runs, the browser doesn't know your configuration. It
-        shows one slide at a time, and the slides jump when the slider starts:
+        By default, the browser shows one slide. If the slider is set to show
+        three, the slides jump when JavaScript runs.
       </p>
 
       <LayoutShiftDemo
@@ -148,9 +140,9 @@ const slider = new BlazeSlider(el, {
       </LayoutShiftDemo>
 
       <p>
-        Match the initial layout to the slider configuration. This example sets{' '}
-        <code>--slides-to-show</code> to 3 by default and 1 at widths up to
-        500px, so the slides stay in place when the script starts.
+        To prevent the jump, set{' '}
+        <code className="whitespace-nowrap">--slides-to-show</code> to match the
+        slider. Here it’s 3 by default and 1 on screens up to 500px wide.
       </p>
 
       <LayoutShiftDemo
@@ -166,10 +158,10 @@ const slider = new BlazeSlider(el, {
         <div>4</div>
       </LayoutShiftDemo>
 
-      <table>
+      <table className="max-[360px]:[&_code]:text-xs max-[360px]:[&_td]:pr-2">
         <thead>
           <tr>
-            <th>Variable</th>
+            <th className="w-1/2">Variable</th>
             <th>Option</th>
           </tr>
         </thead>
@@ -198,8 +190,8 @@ const slider = new BlazeSlider(el, {
       </table>
 
       <p>
-        They have to be on the <code>.blaze-slider</code> element. With several
-        sliders, give each one a class of its own.
+        Set these variables on <code>.blaze-slider</code>. Give each slider its
+        own class if their layouts differ.
       </p>
 
       <h2 id="onslide">onSlide</h2>
@@ -251,84 +243,43 @@ unsubscribe();
         </tbody>
       </table>
 
-      <h2 id="several-sliders">Several sliders</h2>
+      <h2 id="script">Using a CDN</h2>
 
-      <CodeBlock lang="js">{`
-document.querySelectorAll('.blaze-slider').forEach((el) => {
-  new BlazeSlider(el, config);
-});
+      <p>
+        You can load Blaze Slider directly from UNPKG without installing a
+        package. Add the stylesheet to the <code>&lt;head&gt;</code> of your
+        page.
+      </p>
+
+      <CodeBlock lang="html">{`
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/blaze-slider@2.2.0/dist/blaze.css"
+/>
+`}</CodeBlock>
+
+      <p id="builds">
+        Place these scripts after the <Link href="#markup">slider markup</Link>,
+        just before <code>&lt;/body&gt;</code>. The first script makes{' '}
+        <code>BlazeSlider</code> available globally. The second starts the
+        slider.
+      </p>
+
+      <CodeBlock lang="html">{`
+<script src="https://unpkg.com/blaze-slider@2.2.0/dist/blaze-slider.min.js"></script>
+<script>
+  const el = document.querySelector('.blaze-slider');
+  const slider = new BlazeSlider(el, {
+    all: { slidesToShow: 3 },
+  });
+</script>
 `}</CodeBlock>
 
       <p>
-        Starting one is so fast that you rarely need to wait until it's in view.
+        Keep the CSS and JavaScript URLs pinned to the same version. To see
+        configuration warnings during development, replace{' '}
+        <code>blaze-slider.min.js</code> with <code>blaze-slider.dev.js</code>.
       </p>
-
-      <h2 id="script">Script</h2>
-
-      <p>
-        There are working examples on CodeSandbox,{' '}
-        <Link href="https://codesandbox.io/s/blaze-slider-playground-ps0b9u">
-          with a script tag
-        </Link>{' '}
-        and{' '}
-        <Link href="https://codesandbox.io/s/blaze-slider-npm-playground-hm60ip?file=/src/index.js">
-          with npm
-        </Link>
-        .
-      </p>
-
-      <h3 id="builds">Builds</h3>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Build</th>
-            <th>URL</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Production</td>
-            <td>
-              <code>
-                https://unpkg.com/blaze-slider@latest/dist/blaze-slider.min.js
-              </code>
-            </td>
-          </tr>
-          <tr>
-            <td>Development</td>
-            <td>
-              <code>
-                https://unpkg.com/blaze-slider@latest/dist/blaze-slider.dev.js
-              </code>
-            </td>
-          </tr>
-          <tr>
-            <td>CSS</td>
-            <td>
-              <code>https://unpkg.com/blaze-slider@latest/dist/blaze.css</code>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-      <Callout>
-        The development build logs warnings for invalid configurations. Use it
-        while building, then switch to the minified version for production.
-      </Callout>
-
-      <p>
-        To pin a version, replace <code>latest</code> with it:
-      </p>
-
-      <CodeBlock>{`
-https://unpkg.com/blaze-slider@1.0.0/dist/blaze-slider.min.js
-`}</CodeBlock>
-
-      <Callout type="warn">
-        For production, consider self-hosting these files instead of loading
-        them from unpkg.
-      </Callout>
     </DocsArticle>
   );
 }
