@@ -1,12 +1,15 @@
-/* Wider than the text. On a phone, that's up to the edges of the screen. */
+/* Centered on the narrower text, or up to the edges of the screen. */
 .demo {
-  margin-inline: -24px;
+  /* Above 54rem, it covers the links on the right in a wide window. */
+  --demo-width: 45rem;
+  --demo-room: 100vw;
+  margin-inline: calc(50% - min(var(--demo-width), var(--demo-room)) / 2);
 }
 
-/* From here there's room for more, also with links on both sides. */
-@media (min-width: 1200px) {
+/* From here there are links beside the text, so it stays clear of them. */
+@media (min-width: 1120px) {
   .demo {
-    margin-inline: -48px;
+    --demo-room: max(40rem, 100vw - 36rem);
   }
 }
 

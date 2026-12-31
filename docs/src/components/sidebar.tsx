@@ -83,7 +83,7 @@ export function Sidebar() {
       <nav
         ref={folded}
         aria-label="Pages"
-        className="relative z-10 mx-auto w-full max-w-[623px] px-6 pt-3 min-[1120px]:hidden"
+        className="relative z-10 mx-auto w-full max-w-[36rem] px-6 pt-3 min-[1120px]:hidden"
       >
         <button
           type="button"
@@ -118,7 +118,7 @@ export function Sidebar() {
         >
           {/* Below the button, also when it scrolls. */}
           <div className="h-full overflow-y-auto overscroll-contain">
-            <div className="mx-auto max-w-[623px] px-6 pt-28 pb-6">
+            <div className="mx-auto max-w-[36rem] px-6 pt-28 pb-6">
               <Links onNavigate={() => setOpen(false)} />
             </div>
           </div>
