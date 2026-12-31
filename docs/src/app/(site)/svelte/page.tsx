@@ -1,9 +1,13 @@
-import { SliderStateTable, SliderHydration } from '@/components/slider-state';
+import {
+  SliderControls,
+  SliderStateTable,
+  SliderHydration,
+} from '@/components/slider-state';
 import { CodeBlock } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Install } from '@/components/install';
 import { Link } from '@/components/link';
-import { ExampleSlider } from '@/components/slider';
+import { UsagePreview } from '@/components/slider';
 
 export const generateMetadata = docsMetadata('svelte');
 
@@ -11,8 +15,8 @@ export default function SveltePage() {
   return (
     <DocsArticle slug="svelte">
       <p>
-        Build carousels in Svelte with a server-rendered track and custom
-        controls.
+        Blaze Slider lays out the slides on the server and handles dragging and
+        transitions in the browser.
       </p>
 
       <h2 id="install">Install</h2>
@@ -20,58 +24,33 @@ export default function SveltePage() {
       <Install />
 
       <h2 id="usage">Usage</h2>
-
       <p>
-        Import the components from <code>blaze-slider/svelte</code> and put your
-        slides inside <code>BlazeTrack</code>.
+        Pass the total slide count to <code>BlazeSlider</code> and put the
+        slides inside <code>BlazeTrack</code>. Drag the slides below to try it.
       </p>
 
       <CodeBlock lang="svelte">{`
 <script>
-  import Controls from './Controls.svelte';
-  import {
-    BlazeSlider,
-    BlazeTrack,
-  } from 'blaze-slider/svelte';
+  import { BlazeSlider, BlazeTrack } from 'blaze-slider/svelte';
+
+  const slides = [1, 2, 3, 4, 5, 6];
 </script>
 
 <BlazeSlider
-  slides={4}
-  config={{
-    all: { slidesToShow: 3 },
-    '(max-width: 500px)': { slidesToShow: 1 },
-  }}
+  slides={slides.length}
+  config={{ all: { slidesToShow: 3 } }}
 >
   <BlazeTrack>
-    <div>1</div>
-    <div>2</div>
-    <div>3</div>
-    <div>4</div>
+    {#each slides as n (n)}
+      <div>{n}</div>
+    {/each}
   </BlazeTrack>
-  <Controls />
 </BlazeSlider>
 `}</CodeBlock>
 
-      <ExampleSlider
-        config={{
-          all: { slidesToShow: 3 },
-          '(max-width: 500px)': { slidesToShow: 1 },
-        }}
-        withNavigation
-      >
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-      </ExampleSlider>
+      <UsagePreview />
 
       <h2 id="blazeslider">BlazeSlider</h2>
-
-      <p>
-        The root component. It takes the slider's <code>config</code>, and all
-        the other components go inside it.
-      </p>
-
       <table>
         <thead>
           <tr>
@@ -123,51 +102,22 @@ export default function SveltePage() {
       </table>
 
       <h2 id="blazetrack">BlazeTrack</h2>
-
       <p>
-        Holds the slides. All of your slides should be children of this
-        component, and each child becomes one slide. Anything that isn't a
-        slide, like the pagination and navigation buttons, goes outside it,
-        anywhere in <code>BlazeSlider</code>.
+        Each direct child of <code>BlazeTrack</code> is one slide.
       </p>
 
       <h2 id="useblazeslider">useBlazeSlider</h2>
       <p>
-        In <code>Controls.svelte</code>, call <code>useBlazeSlider()</code> to
-        get a readable store. Use <code>$slider</code> to follow its current
-        value.
+        To build pagination dots or navigation buttons, call{' '}
+        <code>useBlazeSlider()</code> in a child of <code>BlazeSlider</code>.
+        Place it before or after <code>BlazeTrack</code>.
       </p>
-      <CodeBlock lang="svelte">{`
-<script>
-  import { useBlazeSlider } from 'blaze-slider/svelte';
-
-  const slider = useBlazeSlider();
-</script>
-
-<div class="controls">
-  <button type="button" disabled={!$slider.canPrev} onclick={() => $slider.prev()}>
-    Previous
-  </button>
-  <div class="dots">
-    {#each { length: $slider.pageCount }, i (i)}
-      <button
-        type="button"
-        aria-label="{i + 1} of {$slider.pageCount}"
-        aria-current={$slider.activePage === i ? 'page' : undefined}
-        onclick={() => $slider.goTo(i)}
-      ></button>
-    {/each}
-  </div>
-  <button type="button" disabled={!$slider.canNext} onclick={() => $slider.next()}>
-    Next
-  </button>
-</div>
-`}</CodeBlock>
       <p>
-        You control the markup and styling. Use the{' '}
-        <Link href="/react#pagination">dot styles</Link> from the React example
-        with these buttons, or replace them with your own UI.
+        The hook returns a readable store. If you assign it to{' '}
+        <code>slider</code>, use <code>$slider.activePage</code> to follow the
+        current page.
       </p>
+      <SliderControls />
       <SliderStateTable />
       <SliderHydration />
     </DocsArticle>

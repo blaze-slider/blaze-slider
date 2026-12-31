@@ -91,3 +91,14 @@ export function ExampleSlider({
     </div>
   );
 }
+
+/** Matches the six-slide usage examples across the framework guides. */
+export function UsagePreview() {
+  return (
+    <ExampleSlider config={{ all: { slidesToShow: 3 } }} withPagination={false}>
+      {[1, 2, 3, 4, 5, 6].map((n) => (
+        <div key={n}>{n}</div>
+      ))}
+    </ExampleSlider>
+  );
+}

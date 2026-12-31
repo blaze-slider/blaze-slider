@@ -1,9 +1,13 @@
-import { SliderStateTable, SliderHydration } from '@/components/slider-state';
+import {
+  SliderControls,
+  SliderStateTable,
+  SliderHydration,
+} from '@/components/slider-state';
 import { CodeBlock } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Install } from '@/components/install';
 import { Link } from '@/components/link';
-import { ExampleSlider } from '@/components/slider';
+import { UsagePreview } from '@/components/slider';
 
 export const generateMetadata = docsMetadata('solid');
 
@@ -11,8 +15,8 @@ export default function SolidPage() {
   return (
     <DocsArticle slug="solid">
       <p>
-        Build carousels in Solid with a server-rendered track and custom
-        controls.
+        Blaze Slider lays out the slides on the server and handles dragging and
+        transitions in the browser.
       </p>
 
       <h2 id="install">Install</h2>
@@ -20,61 +24,34 @@ export default function SolidPage() {
       <Install />
 
       <h2 id="usage">Usage</h2>
-
       <p>
-        Import the components from <code>blaze-slider/solid</code> and put your
-        slides inside <code>BlazeTrack</code>.
+        Pass the total slide count to <code>BlazeSlider</code> and put the
+        slides inside <code>BlazeTrack</code>. Drag the slides below to try it.
       </p>
 
       <CodeBlock lang="jsx">{`
 import { For } from 'solid-js';
-import {
-  useBlazeSlider,
-  BlazeSlider,
-  BlazeTrack,
-} from 'blaze-slider/solid';
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/solid';
 
-export function Slider() {
+export function Example() {
+  const slides = [1, 2, 3, 4, 5, 6];
+
   return (
     <BlazeSlider
-      slides={4}
-      config={{
-        all: { slidesToShow: 3 },
-        '(max-width: 500px)': { slidesToShow: 1 },
-      }}
+      slides={slides.length}
+      config={{ all: { slidesToShow: 3 } }}
     >
       <BlazeTrack>
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
+        <For each={slides}>{n => <div>{n}</div>}</For>
       </BlazeTrack>
-      <Controls />
     </BlazeSlider>
   );
 }
 `}</CodeBlock>
 
-      <ExampleSlider
-        config={{
-          all: { slidesToShow: 3 },
-          '(max-width: 500px)': { slidesToShow: 1 },
-        }}
-        withNavigation
-      >
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-      </ExampleSlider>
+      <UsagePreview />
 
       <h2 id="blazeslider">BlazeSlider</h2>
-
-      <p>
-        The root component. It takes the slider's <code>config</code>, and all
-        the other components go inside it.
-      </p>
-
       <table>
         <thead>
           <tr>
@@ -126,53 +103,21 @@ export function Slider() {
       </table>
 
       <h2 id="blazetrack">BlazeTrack</h2>
-
       <p>
-        Holds the slides. All of your slides should be children of this
-        component, and each child becomes one slide. Anything that isn't a
-        slide, like the pagination and navigation buttons, goes outside it,
-        anywhere in <code>BlazeSlider</code>.
+        Each direct child of <code>BlazeTrack</code> is one slide.
       </p>
 
       <h2 id="useblazeslider">useBlazeSlider</h2>
       <p>
-        Define <code>Controls</code> in the same file. The hook returns an
-        accessor. Read <code>slider()</code> inside JSX to track changes.
+        To build pagination dots or navigation buttons, call{' '}
+        <code>useBlazeSlider()</code> in a child of <code>BlazeSlider</code>.
+        Place it before or after <code>BlazeTrack</code>.
       </p>
-      <CodeBlock lang="jsx">{`
-function Controls() {
-  const slider = useBlazeSlider();
-  const pages = () => Array.from({ length: slider().pageCount }, (_, i) => i);
-
-  return (
-    <div class="controls">
-      <button type="button" disabled={!slider().canPrev} onClick={() => slider().prev()}>
-        Previous
-      </button>
-      <div class="dots">
-        <For each={pages()}>
-          {i => (
-            <button
-              type="button"
-              aria-label={(i + 1) + ' of ' + slider().pageCount}
-              aria-current={slider().activePage === i ? 'page' : undefined}
-              onClick={() => slider().goTo(i)}
-            />
-          )}
-        </For>
-      </div>
-      <button type="button" disabled={!slider().canNext} onClick={() => slider().next()}>
-        Next
-      </button>
-    </div>
-  );
-}
-`}</CodeBlock>
       <p>
-        You control the markup and styling. Use the{' '}
-        <Link href="/react#pagination">dot styles</Link> from the React example
-        with these buttons, or replace them with your own UI.
+        The hook returns an accessor. If you assign it to <code>slider</code>,
+        read <code>slider().activePage</code> in JSX to follow the current page.
       </p>
+      <SliderControls />
       <SliderStateTable />
       <SliderHydration />
     </DocsArticle>

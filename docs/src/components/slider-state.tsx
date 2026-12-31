@@ -1,3 +1,14 @@
+export function SliderControls() {
+  return (
+    <p>
+      Use <code>pageCount</code> to render one dot per page,{' '}
+      <code>activePage</code> to highlight the current dot, and{' '}
+      <code>goTo(page)</code> to handle clicks. For previous and next buttons,
+      call <code>prev()</code> and <code>next()</code>.
+    </p>
+  );
+}
+
 export function SliderStateTable() {
   return (
     <table>

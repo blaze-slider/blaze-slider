@@ -1,9 +1,13 @@
-import { SliderStateTable, SliderHydration } from '@/components/slider-state';
+import {
+  SliderControls,
+  SliderStateTable,
+  SliderHydration,
+} from '@/components/slider-state';
 import { CodeBlock } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Install } from '@/components/install';
 import { Link } from '@/components/link';
-import { ExampleSlider } from '@/components/slider';
+import { UsagePreview } from '@/components/slider';
 
 export const generateMetadata = docsMetadata('react');
 
@@ -12,8 +16,7 @@ export default function ReactPage() {
     <DocsArticle slug="react">
       <p>
         Blaze Slider lays out the slides on the server and handles dragging and
-        transitions in the browser. Build your own controls with{' '}
-        <code>useBlazeSlider</code>.
+        transitions in the browser.
       </p>
 
       <h2 id="install">Install</h2>
@@ -22,27 +25,11 @@ export default function ReactPage() {
       <h2 id="usage">Usage</h2>
       <p>
         Pass the total slide count to <code>BlazeSlider</code> and put the
-        slides inside <code>BlazeTrack</code>. The arrows and dots below are
-        ordinary React buttons.
+        slides inside <code>BlazeTrack</code>. Drag the slides below to try it.
       </p>
 
-      <ExampleSlider config={{ all: { slidesToShow: 3 } }} withNavigation>
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-        <div>5</div>
-        <div>6</div>
-      </ExampleSlider>
-
       <CodeBlock lang="jsx">{`
-'use client';
-
-import {
-  BlazeSlider,
-  BlazeTrack,
-  useBlazeSlider,
-} from 'blaze-slider/react';
+import { BlazeSlider, BlazeTrack } from 'blaze-slider/react';
 
 export function Example() {
   const slides = [1, 2, 3, 4, 5, 6];
@@ -55,81 +42,12 @@ export function Example() {
       <BlazeTrack>
         {slides.map(n => <div key={n}>{n}</div>)}
       </BlazeTrack>
-      <Controls />
     </BlazeSlider>
   );
 }
-
-function Controls() {
-  const {
-    activePage, pageCount, goTo,
-    canPrev, canNext, prev, next,
-  } = useBlazeSlider();
-
-  return (
-    <div className="controls">
-      <button type="button" disabled={!canPrev} onClick={() => prev()}>
-        Previous
-      </button>
-      <div className="dots">
-        {Array.from({ length: pageCount }, (_, page) => (
-          <button
-            key={page}
-            type="button"
-            aria-label={\`\${page + 1} of \${pageCount}\`}
-            aria-current={activePage === page ? 'page' : undefined}
-            onClick={() => goTo(page)}
-          />
-        ))}
-      </div>
-      <button type="button" disabled={!canNext} onClick={() => next()}>
-        Next
-      </button>
-    </div>
-  );
-}
 `}</CodeBlock>
 
-      <h2 id="pagination">Pagination dots</h2>
-      <p>
-        Render one dot per page. For example, six slides with{' '}
-        <code>slidesToScroll: 3</code> and <code>slidesToShow: 3</code>
-        give you two dots. Use <code>aria-current</code> to style the active dot
-        and keep the button large enough to click.
-      </p>
-      <CodeBlock lang="css">{`
-.controls, .dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.controls { gap: 12px; }
-
-.dots button {
-  display: grid;
-  place-items: center;
-  width: 12px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.dots button::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.2;
-  transition: opacity 150ms;
-}
-
-.dots button:hover::before { opacity: 0.5; }
-.dots button[aria-current]::before { opacity: 1; }
-`}</CodeBlock>
+      <UsagePreview />
 
       <h2 id="blazeslider">BlazeSlider</h2>
       <table>
@@ -146,8 +64,8 @@ function Controls() {
             </td>
             <td>
               Required. The total number of slides, like{' '}
-              <code>photos.length</code>. Blaze uses it to render the layout and
-              controls on the server.
+              <code>photos.length</code>. Blaze uses it to calculate the initial
+              layout and page count on the server.
             </td>
           </tr>
           <tr>
@@ -182,15 +100,16 @@ function Controls() {
 
       <h2 id="blazetrack">BlazeTrack</h2>
       <p>
-        Each direct child is a slide. Place controls outside the track, anywhere
-        inside <code>BlazeSlider</code>.
+        Each direct child of <code>BlazeTrack</code> is one slide.
       </p>
 
       <h2 id="useblazeslider">useBlazeSlider</h2>
       <p>
-        Call the hook in a child of <code>BlazeSlider</code>. The controls can
-        appear before or after the track.
+        To build pagination dots or navigation buttons, call{' '}
+        <code>useBlazeSlider()</code> in a child of <code>BlazeSlider</code>.
+        Place it before or after <code>BlazeTrack</code>.
       </p>
+      <SliderControls />
       <SliderStateTable />
       <SliderHydration />
     </DocsArticle>

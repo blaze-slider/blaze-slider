@@ -1,11 +1,11 @@
-import { SliderStateTable } from '@/components/slider-state';
 import { Callout } from '@/components/callout';
+import { SliderControls, SliderStateTable } from '@/components/slider-state';
 import { CodeBlock, Version, Versions } from '@/components/code-block';
 import { DocsArticle, docsMetadata } from '@/components/docs-article';
 import { Install } from '@/components/install';
 import { LayoutShiftDemo } from '@/components/layout-shift-demo';
 import { Link } from '@/components/link';
-import { ExampleSlider } from '@/components/slider';
+import { UsagePreview } from '@/components/slider';
 
 export const generateMetadata = docsMetadata('javascript');
 
@@ -21,39 +21,31 @@ export default function JavaScriptPage() {
 
       <Install withScript />
 
-      <h2 id="markup">Markup</h2>
+      <h2 id="usage">Usage</h2>
+      <p id="markup">
+        Put each slide directly inside <code>.blaze-track</code>. Blaze counts
+        the slides when you start the slider.
+      </p>
 
       <CodeBlock lang="html">{`
 <div class="blaze-slider">
-  <div class="blaze-container">
-    <div class="blaze-track-container">
-      <div class="blaze-track">
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-      </div>
-    </div>
-    <div class="controls">
-      <button type="button" class="previous">Previous</button>
-      <div class="dots"></div>
-      <button type="button" class="next">Next</button>
+  <div class="blaze-track-container">
+    <div class="blaze-track">
+      <div>1</div>
+      <div>2</div>
+      <div>3</div>
+      <div>4</div>
+      <div>5</div>
+      <div>6</div>
     </div>
   </div>
 </div>
 `}</CodeBlock>
 
-      <p>
-        Write your own controls and attach their click handlers after starting
-        the slider. The control classes here are yours to choose.
+      <p id="start-it">
+        Start the slider after the markup is on the page. Drag the slides below
+        to try it.
       </p>
-
-      <Callout type="warn">
-        The <code>.blaze-track</code> element must only contain slides. Nothing
-        else can go inside it.
-      </Callout>
-
-      <h2 id="start-it">Start it</h2>
 
       <Versions legend="Start from">
         <Version name="npm">
@@ -64,7 +56,6 @@ import 'blaze-slider/dist/blaze.css';
 const el = document.querySelector('.blaze-slider');
 const slider = new BlazeSlider(el, {
   all: { slidesToShow: 3 },
-  '(max-width: 500px)': { slidesToShow: 1 },
 });
 `}</CodeBlock>
         </Version>
@@ -74,37 +65,15 @@ const slider = new BlazeSlider(el, {
   const el = document.querySelector('.blaze-slider');
   const slider = new BlazeSlider(el, {
     all: { slidesToShow: 3 },
-    '(max-width: 500px)': { slidesToShow: 1 },
   });
 </script>
 `}</CodeBlock>
         </Version>
       </Versions>
 
-      <ExampleSlider
-        withNavigation
-        config={{
-          all: { slidesToShow: 3 },
-          '(max-width: 500px)': { slidesToShow: 1 },
-        }}
-      >
-        <div>1</div>
-        <div>2</div>
-        <div>3</div>
-        <div>4</div>
-      </ExampleSlider>
+      <UsagePreview />
 
-      <p>
-        There's no visual style to begin with, so the slides, pagination and
-        navigation buttons look the way you make them.
-      </p>
-
-      <Callout>
-        The CSS file is required here. The framework components have that CSS in
-        their HTML, so they only need the file when your Content Security Policy
-        doesn't allow inline styles.
-      </Callout>
-
+      <h2 id="blazeslider">BlazeSlider</h2>
       <table>
         <thead>
           <tr>
@@ -148,44 +117,14 @@ const slider = new BlazeSlider(el, {
 
       <h2 id="controls">Custom controls</h2>
       <p>
-        Call <code>slider.subscribe()</code> to render controls immediately and
-        update them when the state changes. The example keeps the buttons in
-        place while you navigate so keyboard focus stays on the same element.
+        To build pagination dots or navigation buttons, call{' '}
+        <code>slider.subscribe(listener)</code>. The listener receives the
+        current state immediately and again whenever it changes. Call the
+        returned function to unsubscribe.
       </p>
-      <CodeBlock lang="js">{`
-const previous = el.querySelector('.previous');
-const next = el.querySelector('.next');
-const dots = el.querySelector('.dots');
-
-previous.onclick = () => slider.prev();
-next.onclick = () => slider.next();
-
-const unsubscribe = slider.subscribe(state => {
-  const { activePage, pageCount, canPrev, canNext, goTo } = state;
-  previous.disabled = !canPrev;
-  next.disabled = !canNext;
-
-  if (dots.childElementCount !== pageCount) {
-    dots.replaceChildren();
-    for (let i = 0; i < pageCount; i++) {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.ariaLabel = (i + 1) + ' of ' + pageCount;
-      dot.onclick = () => goTo(i);
-      dots.append(dot);
-    }
-  }
-
-  Array.from(dots.children).forEach((dot, i) => {
-    dot.ariaCurrent = i === activePage ? 'page' : null;
-  });
-});
-`}</CodeBlock>
+      <SliderControls />
       <p>
-        Use the <Link href="/react#pagination">dot styles</Link> to match this
-        demo. Call <code>unsubscribe()</code> to stop listening. For a single
-        read, use <code>slider.getSnapshot()</code>. Both give you the same
-        state and actions.
+        For a single read, use <code>slider.getSnapshot()</code>.
       </p>
       <SliderStateTable />
 
@@ -209,22 +148,10 @@ const unsubscribe = slider.subscribe(state => {
       </LayoutShiftDemo>
 
       <p>
-        To prevent that, set the same values in your CSS, for every media query:
+        Match the initial layout to the slider configuration. This example sets{' '}
+        <code>--slides-to-show</code> to 3 by default and 1 at widths up to
+        500px, so the slides stay in place when the script starts.
       </p>
-
-      <CodeBlock lang="css">{`
-.blaze-slider {
-  --slides-to-show: 3;
-}
-
-@media (max-width: 500px) {
-  .blaze-slider {
-    --slides-to-show: 1;
-  }
-}
-`}</CodeBlock>
-
-      <p>Now nothing moves:</p>
 
       <LayoutShiftDemo
         fixCLS
