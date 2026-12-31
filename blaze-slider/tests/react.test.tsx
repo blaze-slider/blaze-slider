@@ -9,6 +9,8 @@ import {
 import { createRoot, hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import type Slider from '../src/index'
+import { blur, effect, fade, scale, stack, tilt } from '../src/plugins'
+import { layoutCss } from '../src/utils/firstRender'
 import { baseCss } from '../src/css'
 import {
   BlazeNext,
@@ -460,4 +462,106 @@ test('a config can not close the style element', () => {
     <Example config={{ all: { slideGap: '</style><script>' } }} />
   )
   expect(html).not.toContain('</style><script>')
+})
+
+test('changing a plugin updates the slider without changing server markup', async () => {
+  const cleanup = vi.fn()
+  const first = vi.fn(() => cleanup)
+  const second = vi.fn()
+  const config = { all: { plugins: [first] } }
+  const html = renderToString(<Example config={config} />)
+  expect(html).toBe(renderToString(<Example />))
+  expect(first).not.toHaveBeenCalled()
+  await render(<Example config={config} />)
+  await render(<Example config={{ all: { plugins: [first] } }} />)
+  expect(first).toHaveBeenCalledTimes(1)
+  await render(<Example config={{ all: { plugins: [second] } }} />)
+  expect(cleanup).toHaveBeenCalledTimes(1)
+  expect(second).toHaveBeenCalledTimes(1)
+})
+
+test('slide effects match before and after hydration and release control to JS', async () => {
+  const node = (
+    <Example
+      config={{
+        all: {
+          slidesToShow: 3,
+          plugins: [stack(), scale(), tilt(), blur(), fade()],
+        },
+      }}
+    />
+  )
+  const main = serve(node)
+  page.replaceChildren(main)
+  const styles = () =>
+    Array.from(track().children, (slide) => {
+      const { transform, filter, opacity, zIndex } = getComputedStyle(slide)
+      return { transform, filter, opacity, zIndex }
+    })
+  const before = styles()
+  expect(before[0].transform).toContain('translate(50%')
+  expect(before[0].transform).toContain('scale(0.82)')
+  expect(before[0].transform).toContain('rotateY(36deg)')
+  expect(before[0].opacity).toBe('0.35')
+  expect(before[1].zIndex).toBe('0')
+  expect(before[2].filter).toBe('blur(4px)')
+  const hydrated = await act(async () => hydrateRoot(main, node))
+  try {
+    expect(styles()).toEqual(before)
+    slider.current!.update(three)
+    expect(styles()[0].transform).toBe('none')
+  } finally {
+    await act(async () => hydrated.unmount())
+  }
+})
+
+test('all five visible slides stack evenly before and after hydration', async () => {
+  const node = (
+    <Example config={{ all: { slidesToShow: 5, plugins: [stack()] } }} />
+  )
+  const main = serve(node)
+  page.replaceChildren(main)
+  const transforms = () =>
+    Array.from(track().children, (slide) => getComputedStyle(slide).transform)
+  const before = transforms()
+  expect(before).toEqual(
+    [100, 50, 0, -50, -100, 0].map((x) => `translate(${x}%)`)
+  )
+  const hydrated = await act(async () => hydrateRoot(main, node))
+  try {
+    expect(transforms()).toEqual(before)
+  } finally {
+    await act(async () => hydrated.unmount())
+  }
+})
+
+test('initial effects follow media queries, including a plugin-only override', () => {
+  const css = layoutCss('demo', 4, {
+    all: { slidesToShow: 3, plugins: [scale()] },
+    '(width < 480px)': { slidesToShow: 1 },
+    '(prefers-reduced-motion: reduce)': { plugins: [] },
+  })
+  expect(css).toContain(
+    '@media not all and (width < 480px){@media not all and (prefers-reduced-motion: reduce)'
+  )
+  expect(css).toContain(
+    '@media (width < 480px){@media not all and (prefers-reduced-motion: reduce)'
+  )
+  expect(css).toContain(':nth-child(1){transform:scale(0.82);}')
+  expect(css).toContain(':nth-child(1){transform:scale(1);}')
+  expect(css).not.toContain('@media (prefers-reduced-motion: reduce)')
+})
+
+test('the initial effect uses the actual slide count and never runs setup', () => {
+  const setup = vi.fn()
+  const draw = vi.fn((position: number) => ({
+    transform: `rotate(${position}deg)`,
+  }))
+  const css = layoutCss('demo', 2, {
+    all: { slidesToShow: 3, plugins: [setup, effect(draw)] },
+  })
+  expect(css).toContain(':nth-child(1){transform:rotate(-0.5deg);}')
+  expect(css).toContain(':nth-child(2){transform:rotate(0.5deg);}')
+  expect(draw).toHaveBeenCalledTimes(2)
+  expect(setup).not.toHaveBeenCalled()
 })

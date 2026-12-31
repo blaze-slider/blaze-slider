@@ -8,6 +8,7 @@ import {
   untrack,
 } from 'solid-js'
 import { isServer, type JSX } from '@solidjs/web'
+import { configKey } from '../utils/config-key.ts'
 import Slider from '../index.ts'
 import type { BlazeConfig, SlideChangeCallback } from '../types.ts'
 import { SliderContext } from './context.ts'
@@ -50,7 +51,7 @@ export function BlazeSlider(props: BlazeSliderProps): JSX.Element {
     () => {
       const { config, style } = props
       const text = typeof style === 'string' && style
-      return { config, key: JSON.stringify([config, text]) }
+      return { config, key: configKey([config, text]) }
     },
     { equals: (a, b) => a.key === b.key }
   )

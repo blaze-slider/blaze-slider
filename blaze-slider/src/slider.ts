@@ -53,6 +53,8 @@ export class BlazeSlider extends Automata {
   autoplayStopped?: boolean
   /** undefined until it's dragged or scrolled for the first time */
   drag?: Drag
+  /** Only present while slide effects are installed. */
+  renderEffects?: (offset: number, animate: boolean) => void
   onSlideCbs?: Set<SlideChangeCallback>
   /** stops everything that has to start over on refresh */
   listeners: AbortController
@@ -88,6 +90,7 @@ export class BlazeSlider extends Automata {
     track.slider = slider
 
     construct(config, slider)
+    startPlugins(slider)
 
     // throttled to refresh every 200ms when resizing
     let ignoreResize = false
@@ -172,6 +175,7 @@ export class BlazeSlider extends Automata {
     this.stop()
     teardown(this)
     resetOrder(this)
+    this.track.removeAttribute('data-blaze-ready')
     this.track.style.transform = ''
     this.track.style.transition = ''
     // @ts-ignore - for debugging
@@ -187,6 +191,7 @@ export class BlazeSlider extends Automata {
     resetOrder(this)
     construct(readConfig(this.passedConfig), this)
     showSlide(this, current, stateIndex)
+    startPlugins(this)
   }
 
   /**
@@ -197,6 +202,35 @@ export class BlazeSlider extends Automata {
     if (!this.onSlideCbs) this.onSlideCbs = new Set()
     this.onSlideCbs.add(cb)
     return () => this.onSlideCbs!.delete(cb)
+  }
+}
+
+function startPlugins(slider: BlazeSlider) {
+  const { plugins } = slider.config
+  if (!plugins?.length) return
+  const { signal } = slider.listeners
+  const cleanups: (() => void)[] = []
+  signal.addEventListener(
+    'abort',
+    () => {
+      for (const cleanup of cleanups.reverse()) cleanup()
+    },
+    { once: true }
+  )
+  try {
+    for (const plugin of plugins) {
+      const cleanup = plugin(slider, signal)
+      if (signal.aborted) {
+        cleanup?.()
+        break
+      }
+      if (cleanup) cleanups.push(cleanup)
+    }
+    // Retire the DOM-order selectors after the first live styles are in place.
+    if (slider.renderEffects) slider.track.setAttribute('data-blaze-ready', '')
+  } catch (error) {
+    slider.stop()
+    throw error
   }
 }
 

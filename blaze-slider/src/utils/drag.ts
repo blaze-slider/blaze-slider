@@ -122,7 +122,7 @@ function createDrag(slider: BlazeSlider) {
     }
     slider.dragged = distance - (past * 2) / 3
     disableTransition(slider)
-    updateTransform(slider)
+    updateTransform(slider, false, slideSize)
     // the dots follow the track, and not where it will stop
     setActiveButton(slider, findPage(distance).index)
   }
@@ -170,9 +170,11 @@ function createDrag(slider: BlazeSlider) {
 
   /** Stops the track where it is, to move it by hand */
   function grab() {
-    slideSize =
-      slider.shown[1].getBoundingClientRect().left -
-      slider.shown[0].getBoundingClientRect().left
+    const [first, second] = slider.shown
+    // Transforms applied by effects change bounding boxes, but not layout.
+    slideSize = slider.renderEffects
+      ? second.offsetLeft - first.offsetLeft
+      : second.getBoundingClientRect().left - first.getBoundingClientRect().left
     if (!slideSize) return false
     if (!frame) oldStateIndex = slider.stateIndex
     cancelAnimationFrame(frame)

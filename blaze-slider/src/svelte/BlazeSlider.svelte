@@ -9,6 +9,7 @@ any time, and it keeps showing the same slide.
 <script lang="ts">
   import { countSlides } from '#count-slides'
   import { getAllContexts, onMount, untrack } from 'svelte'
+  import { configKey } from '../utils/config-key.ts'
   import Slider from '../index.ts'
   import { setSliderContext } from './context.ts'
   import type { BlazeSliderProps } from './types.ts'
@@ -37,7 +38,7 @@ any time, and it keeps showing the same slide.
   let element: HTMLElement
   // Configs are often written inline, so a new object isn't always a change.
   // Svelte replaces all classes and styles, also the ones from the slider.
-  const key = $derived(JSON.stringify([config, className, props.style]))
+  const key = $derived(configKey([config, className, props.style]))
   let applied: string | undefined
 
   onMount(() => {

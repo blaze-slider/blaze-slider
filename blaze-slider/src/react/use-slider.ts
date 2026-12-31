@@ -1,4 +1,5 @@
 import { type RefObject, useImperativeHandle, useRef, type Ref } from 'react'
+import { configKey } from '../utils/config-key.ts'
 import Slider from '../index.ts'
 import type { BlazeConfig, SlideChangeCallback } from '../types.ts'
 import { useStartEffect } from './use-start-effect.ts'
@@ -22,7 +23,7 @@ export function useSlider(
   const latestOnSlide = useRef(onSlide)
   // Configs are often written inline, so a new object isn't always a change.
   // React replaces all classes when `className` changes, also the slider's own.
-  const key = JSON.stringify([config, className])
+  const key = configKey([config, className])
   const applied = useRef(key)
 
   useStartEffect(() => {

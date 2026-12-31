@@ -20,7 +20,11 @@ export function wrapNext(slider: BlazeSlider, count: number) {
   }
 }
 
-export function updateTransform(slider: BlazeSlider) {
+export function updateTransform(
+  slider: BlazeSlider,
+  animate = false,
+  stride = 1
+) {
   const { track, offset, dragged } = slider
 
   if (offset === 0) {
@@ -28,6 +32,7 @@ export function updateTransform(slider: BlazeSlider) {
   } else {
     track.style.transform = `translate3d(  calc( ${dragged}px + ${offset} * (var(--slide-width) + ${slider.config.slideGap})),0px,0px)`
   }
+  slider.renderEffects?.(offset + dragged / stride, animate)
 }
 
 export function enableTransition(slider: BlazeSlider) {

@@ -32,6 +32,7 @@
 /* Hide the rounded corners before fading in the slides on both sides. */
 .demo .blaze-track-container {
   position: relative;
+  padding-block: var(--demo-padding, 0px);
 }
 
 .demo .blaze-track-container::before,
@@ -104,7 +105,7 @@
 .demo :is(.blaze-prev, .blaze-next) {
   position: absolute;
   /* In the middle of the slides, not of the pagination below them too. */
-  top: calc((160px - 28px) / 2);
+  top: calc(var(--demo-padding, 0px) + (160px - 28px) / 2);
   z-index: 1;
   display: grid;
   place-items: center;

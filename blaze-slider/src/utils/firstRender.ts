@@ -4,13 +4,14 @@ import { countPages } from '../automata/calculatePages.ts'
 import { PLACEHOLDER } from '../constants.ts'
 import { baseCss } from '../css.ts'
 import type { AutomataConfig, BlazeConfig, MediaConfig } from '../types.ts'
+import { effectStyle, properties, slideEffects } from './effect-style.ts'
 import { defaultConfig } from './config.ts'
 import { type Condition, inMedia } from './media.ts'
 
 interface Case {
   conditions: Condition[]
-  slidesToShow: number
-  pages: number
+  options: AutomataConfig
+  plugins?: MediaConfig['plugins']
 }
 
 const merge = (
@@ -22,10 +23,11 @@ const merge = (
   loop: options.loop ?? base.loop,
 })
 
-const isSame = (
-  a: { options: AutomataConfig },
-  b: { options: AutomataConfig }
-) => JSON.stringify(a.options) === JSON.stringify(b.options)
+const isSame = (a: Case, b: Case) =>
+  a.options.loop === b.options.loop &&
+  a.options.slidesToShow === b.options.slidesToShow &&
+  a.options.slidesToScroll === b.options.slidesToScroll &&
+  a.plugins === b.plugins
 
 const maxCases = 64
 
@@ -33,14 +35,20 @@ const maxCases = 64
  * The number of slides and pages for every combination of media queries that
  * makes a difference. There's always exactly one that has its conditions met.
  */
-function getCases(slides: number, config: BlazeConfig = {}): Case[] {
-  let cases = [
-    { conditions: [] as Condition[], options: merge(defaultConfig, {}) },
-  ]
+function getCases(
+  config: BlazeConfig = {},
+  mode: 'layout' | 'pagination'
+): Case[] {
+  const includeEffects = mode === 'layout'
+  let cases: Case[] = [{ conditions: [], options: merge(defaultConfig, {}) }]
   for (const [query, changes] of Object.entries(config)) {
-    const changed = cases.map(({ conditions, options }) => ({
+    const changed = cases.map(({ conditions, options, plugins }) => ({
       conditions,
-      options: merge(options, changes),
+      plugins: includeEffects ? (changes.plugins ?? plugins) : undefined,
+      options: merge(
+        options,
+        includeEffects ? { slidesToShow: changes.slidesToShow } : changes
+      ),
     }))
     if (query === 'all') {
       cases = changed
@@ -55,18 +63,14 @@ function getCases(slides: number, config: BlazeConfig = {}): Case[] {
       : changed
     if (cases.length + matching.length > maxCases) continue
 
-    const when = (matches: boolean) => (current: typeof first) => ({
+    const when = (matches: boolean) => (current: Case) => ({
       ...current,
       conditions: [...current.conditions, [query, matches] as Condition],
     })
     cases = [...cases.map(when(false)), ...matching.map(when(true))]
   }
 
-  return cases.map(({ conditions, options }) => ({
-    conditions,
-    slidesToShow: options.slidesToShow,
-    pages: countPages(slides, options),
-  }))
+  return cases
 }
 
 const select = (id: string) => `.blaze-slider[data-blaze="${id}"]`
@@ -86,11 +90,27 @@ export function layoutCss(id: string, slides?: number, config?: BlazeConfig) {
     if (rules) css += `@media ${media}{${select(id)}{${rules}}}`
   }
 
-  // The slider never makes room for more slides than there are.
-  const cases = slides ? getCases(slides, config) : []
-  for (const { conditions, slidesToShow } of cases) {
-    if (slidesToShow <= slides!) continue
-    css += inMedia(conditions, `${select(id)}{--slides-to-show:${slides};}`)
+  for (const { conditions, options, plugins } of getCases(config, 'layout')) {
+    const { slidesToShow } = options
+    let rules = ''
+    const visible = Math.min(slides ?? slidesToShow, slidesToShow)
+    if (visible < slidesToShow && visible > 0) {
+      rules += `${select(id)}{--slides-to-show:${visible};}`
+    }
+    const list = plugins && slideEffects(plugins)
+    if (list?.length) {
+      const center = (visible - 1) / 2
+      const track = `${select(id)} .blaze-track:not([data-blaze-ready])`
+      for (let i = 0; i < (slides ?? visible); i++) {
+        const values = effectStyle(list, i - center, visible)
+        let style = ''
+        values.forEach((value, index) => {
+          if (value) style += `${properties[index]}:${value};`
+        })
+        if (style) rules += `${track}>:nth-child(${i + 1}){${style}}`
+      }
+    }
+    if (rules) css += inMedia(conditions, rules)
   }
   return escape(css)
 }
@@ -104,7 +124,12 @@ export function paginationHtml(
   slides?: number,
   config?: BlazeConfig
 ) {
-  const cases = slides ? getCases(slides, config) : []
+  const cases = slides
+    ? getCases(config, 'pagination').map(({ conditions, options }) => ({
+        conditions,
+        pages: countPages(slides, options),
+      }))
+    : []
   const most = Math.max(0, ...cases.map(({ pages }) => pages))
 
   let html = ''

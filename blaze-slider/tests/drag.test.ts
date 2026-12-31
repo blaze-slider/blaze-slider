@@ -1,4 +1,5 @@
 import BlazeSlider from '../src/index'
+import { stack } from '../src/plugins'
 import type { MediaConfig } from '../src/types'
 
 // @ts-expect-error - jsdom has no matchMedia
@@ -119,6 +120,96 @@ beforeEach(() => {
 afterEach(() => {
   slider.destroy()
   vi.useRealTimers()
+})
+
+function startStack() {
+  start({ plugins: [stack({ overlap: 68, offset: 32 })] })
+  Object.defineProperty(slider.shown[1], 'offsetLeft', { value: 100 })
+}
+
+test.each([-1, 1])(
+  'a fast swipe in direction %i clears the stack through the glide',
+  (direction) => {
+    startStack()
+    drag(direction * 150, 100)
+    for (let i = 0; i < 10; i++) {
+      for (const slide of slider.shown) {
+        expect(slide.style.transform).toBe('translate(0%)')
+      }
+      vi.advanceTimersByTime(16)
+    }
+    vi.advanceTimersByTime(5000)
+    expectRest(direction < 0 ? 6 : 2)
+    expect(slider.shown[0].style.transform).toBe('translate(68%, 32px)')
+    expect(slider.shown[1].style.transform).toBe('translate(0%)')
+  }
+)
+
+test.each([-150, -40, -15, 15, 40, 150])(
+  'the incoming slide keeps moving through the last crossover after a %ipx flick',
+  (distance) => {
+    startStack()
+    drag(distance, 100)
+    const index = (slider.stateIndex + 1) % slider.slides.length
+    const incoming = slider.slides[index] as HTMLElement
+    let frames = 0
+    let previousX = 0
+    let previousTrack = 0
+    for (let i = 0; i < 80; i++) {
+      vi.advanceTimersByTime(16)
+      const track = Math.abs(slider.dragged)
+      if (track >= 100 || track <= 10) continue
+      // In this 100px layout, each percent of translation is one pixel.
+      const shift = parseFloat(
+        incoming.style.transform.slice('translate('.length)
+      )
+      const x = Math.abs(slider.dragged + shift)
+      if (frames) {
+        // The effect must not cancel or reverse the track's movement.
+        expect(previousX - x).toBeGreaterThan((previousTrack - track) * 0.1)
+      }
+      frames++
+      previousX = x
+      previousTrack = track
+    }
+    expect(frames).toBeGreaterThan(10)
+  }
+)
+
+test('a slow drag across a loop boundary keeps the normal crossover', () => {
+  startStack()
+  point('pointerdown', 0)
+  for (let i = 1; i <= 150; i++) {
+    vi.advanceTimersByTime(10)
+    point('pointermove', -i)
+  }
+  expect(slider.shown[1].style.transform).toBe(
+    'translate(27.5%, 16px) scale(0.45)'
+  )
+})
+
+test('holding a fast drag still lets the stack settle without releasing', () => {
+  startStack()
+  point('pointerdown', 0)
+  for (let i = 1; i <= 10; i++) {
+    vi.advanceTimersByTime(10)
+    point('pointermove', -15 * i)
+  }
+  expect(slider.shown[1].style.transform).toBe('translate(0%)')
+  vi.advanceTimersByTime(500)
+  expect(slider.shown[1].style.transform).toBe(
+    'translate(27.5%, 16px) scale(0.45)'
+  )
+})
+
+test('a trackpad swipe opens the stack and destroy cancels the pending frame', () => {
+  startStack()
+  swipe(1.5, 100)
+  const slide = slider.shown[1]
+  expect(slide.style.transform).toBe('translate(0%)')
+  slider.destroy()
+  vi.advanceTimersByTime(500)
+  expect(slide.style.transform).toBe('')
 })
 
 describe.each([true, false])('loop: %s', (loop) => {

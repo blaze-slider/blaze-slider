@@ -16,7 +16,7 @@ function prepareTransition(slider: BlazeSlider) {
 function noLoopScroll(slider: BlazeSlider) {
   prepareTransition(slider)
   slider.offset = -1 * slider.states[slider.stateIndex].page[0]
-  updateTransform(slider)
+  updateTransform(slider, true)
   onSlideEnd(slider)
 }
 
@@ -36,16 +36,15 @@ export function scrollPrev(slider: BlazeSlider, slideCount: number) {
     disableTransition(slider)
     // apply negative transform
     slider.offset = -1 * slideCount
-    updateTransform(slider)
-    // and move the elements
     wrapPrev(slider, slideCount)
+    updateTransform(slider)
 
     const reset = () => {
       rAf(() => {
         enableTransition(slider)
         rAf(() => {
           slider.offset = 0
-          updateTransform(slider)
+          updateTransform(slider, true)
           onSlideEnd(slider)
         })
       })
@@ -69,7 +68,7 @@ export function scrollNext(slider: BlazeSlider, slideCount: number) {
     // apply offset and let the slider scroll from  <- (right to left)
     prepareTransition(slider)
     slider.offset = -1 * slideCount
-    updateTransform(slider)
+    updateTransform(slider, true)
 
     // once the transition is done
     setTimeout(() => {

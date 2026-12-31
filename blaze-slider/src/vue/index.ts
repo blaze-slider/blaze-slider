@@ -10,4 +10,9 @@ export {
   type BlazeSliderExposed,
   type BlazeSliderProps,
 } from './slider.ts'
-export type { BlazeConfig, MediaConfig, SlideChangeCallback } from '../types.ts'
+export type {
+  BlazeConfig,
+  BlazePlugin,
+  MediaConfig,
+  SlideChangeCallback,
+} from '../types.ts'

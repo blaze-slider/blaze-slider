@@ -6,4 +6,9 @@ export {
   BlazeTrack,
 } from './parts.tsx'
 export { BlazeSlider, type BlazeSliderProps } from './slider.tsx'
-export type { BlazeConfig, MediaConfig, SlideChangeCallback } from '../types.ts'
+export type {
+  BlazeConfig,
+  BlazePlugin,
+  MediaConfig,
+  SlideChangeCallback,
+} from '../types.ts'

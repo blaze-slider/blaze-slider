@@ -11,6 +11,7 @@ import {
   useId,
   watch,
 } from 'vue'
+import { configKey } from '../utils/config-key.ts'
 import Slider from '../index.ts'
 import type { BlazeConfig, SlideChangeCallback } from '../types.ts'
 import { sliderKey } from './context.ts'
@@ -71,12 +72,7 @@ export const BlazeSlider = defineComponent({
     // Configs are often written inline, so a new object isn't always a change.
     // Vue can replace all classes and styles, also the ones from the slider.
     watch(
-      () =>
-        JSON.stringify([
-          props.config,
-          normalizeClass(attrs.class),
-          attrs.style,
-        ]),
+      () => configKey([props.config, normalizeClass(attrs.class), attrs.style]),
       () => slider.value?.update(props.config),
       { flush: 'post' }
     )
