@@ -68,6 +68,10 @@ function createDrag(slider: BlazeSlider) {
   let frame = 0
   let lastTime = 0
   let pointer: number | undefined
+  let mouse = false
+  let watchFlick = false
+  let checkFrame = 0
+  let gliding = false
   /** where the pointer was in the last 100ms */
   let trail: [time: number, x: number][] = []
   let startX = 0
@@ -205,17 +209,50 @@ function createDrag(slider: BlazeSlider) {
     }
   }
 
-  function drop({ type, timeStamp }: Event) {
+  function drop(event: MouseEvent) {
     if (pointer === undefined) return
+    const { type } = event
+    if (type === 'mouseup' && (!mouse || event.button)) return
+    if (
+      type !== 'contextmenu' &&
+      'pointerId' in event &&
+      event.pointerId !== pointer
+    )
+      return
     pointer = undefined
+    cancelAnimationFrame(checkFrame)
+    checkFrame = 0
+    if (!gliding)
+      finishDrag(event.timeStamp, type === 'pointerup' || type === 'mouseup')
+  }
+
+  function finishDrag(end: number, flick: boolean) {
     slider.isDragging = false
-    trail = trail.filter(([time]) => timeStamp - time < 100)
+    const lastX = trail[trail.length - 1][1]
+    const first = trail.find(([time]) => end - time < 100)
     release(
-      type === 'pointerup' && trail.length > 1
-        ? (trail[trail.length - 1][1] - trail[0][1]) /
-            (timeStamp - trail[0][0] || 1)
+      flick && first && end > first[0]
+        ? (lastX - first[1]) / (end - first[0])
         : 0
     )
+  }
+
+  // Three-finger drags start moving immediately, but macOS can hold pointerup
+  // for another 700ms. Look for two missing movement samples during a flick.
+  function checkFlick(now: number) {
+    if (signal.aborted) return
+    const last = trail.length - 1
+    const [time, x] = trail[last]
+    const [from, start] = trail[Math.max(0, last - 4)]
+    const interval = (time - from) / Math.min(last, 4)
+    if (now - time < Math.max(24, interval * 2)) {
+      checkFrame = requestAnimationFrame(checkFlick)
+      return
+    }
+    checkFrame = 0
+    gliding = true
+    // A normal mouse release followed the last sample by about 11ms.
+    finishDrag(time + 11, Math.abs(x - start) > (time - from) * 0.2)
   }
 
   function onWheel(event: any) {
@@ -304,6 +341,9 @@ function createDrag(slider: BlazeSlider) {
     ignoreClick = Math.abs(velocity) > 0.1
     if (!grab()) return
     pointer = event.pointerId
+    mouse = event.pointerType === 'mouse'
+    watchFlick = mouse && navigator.platform.startsWith('Mac')
+    gliding = false
     startX = event.clientX
     trail = [[event.timeStamp, startX]]
   }
@@ -319,15 +359,35 @@ function createDrag(slider: BlazeSlider) {
   const on = (type: string, listener: (event: any) => void) =>
     track.addEventListener(type, listener, { signal })
 
-  on('pointermove', ({ pointerId, clientX, timeStamp }: PointerEvent) => {
+  on('pointermove', (event: PointerEvent) => {
+    const { pointerId, clientX, timeStamp } = event
     if (pointerId !== pointer) return
-    distance += clientX - trail[trail.length - 1][1]
+    // A trackpad drag can end without a pointerup reaching the track.
+    if (mouse && !(event.buttons & 1)) return drop(event)
+    const dx = clientX - trail[trail.length - 1][1]
+    if (gliding) {
+      // A paused drag can continue before the delayed pointerup.
+      if (!dx || slider.isTransitioning || !grab()) return
+      trail = []
+      gliding = false
+      slider.isDragging = true
+    }
+    distance += dx
     trail.push([timeStamp, clientX])
     if (Math.abs(clientX - startX) > 5) ignoreClick = slider.isDragging = true
+    // A physical click usually precedes movement by several frames.
+    if (watchFlick && trail.length === 3) {
+      watchFlick = timeStamp - trail[0][0] <= 48
+    }
+    if (watchFlick && slider.isDragging && trail.length >= 4 && !checkFrame) {
+      checkFrame = requestAnimationFrame(checkFlick)
+    }
     render()
   })
 
-  on('pointerup', drop)
+  window.addEventListener('pointerup', drop, { capture: true, signal })
+  window.addEventListener('mouseup', drop, { capture: true, signal })
+  on('lostpointercapture', drop)
   // the browser scrolls the page instead
   on('pointercancel', drop)
   on('contextmenu', drop)

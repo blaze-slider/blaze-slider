@@ -29,9 +29,16 @@ function start(config: Partial<MediaConfig> = {}) {
   slider.onSlide(onSlide as any)
 }
 
-function point(type: string, clientX: number) {
-  const init = { clientX, pointerId: 1, isPrimary: true, bubbles: true }
-  const event = new PointerEvent(type, init)
+function point(type: string, clientX: number, init?: PointerEventInit) {
+  const event = new PointerEvent(type, {
+    clientX,
+    pointerId: 1,
+    pointerType: 'mouse',
+    buttons: type === 'pointerdown' || type === 'pointermove' ? 1 : 0,
+    isPrimary: true,
+    bubbles: true,
+    ...init,
+  })
   Object.defineProperty(event, 'timeStamp', { value: performance.now() })
   slider.slides[0].dispatchEvent(event)
 }
@@ -148,6 +155,210 @@ describe.each([true, false])('loop: %s', (loop) => {
     expect(onSlide).toHaveBeenCalledTimes(1)
   })
 })
+
+describe.each(['MacIntel', 'Win32'])('drag release on %s', (platform) => {
+  beforeEach(() => {
+    vi.spyOn(navigator, 'platform', 'get').mockReturnValue(platform)
+  })
+
+  afterEach(() => vi.restoreAllMocks())
+
+  test('an immediate mouse release starts the glide only once', () => {
+    start()
+    drag(-100, 100)
+    expect(slider.stateIndex).toBe(4)
+    vi.advanceTimersByTime(5000)
+    expectRest(4)
+    expect(onSlide).toHaveBeenCalledTimes(1)
+  })
+
+  test('a stationary touch stays on the slide', () => {
+    start()
+    point('pointerdown', 0, { pointerType: 'touch' })
+    vi.advanceTimersByTime(50)
+    point('pointermove', -50, { pointerType: 'touch' })
+    vi.advanceTimersByTime(500)
+    expect(slider.isDragging).toBe(true)
+    point('pointerup', -50, { pointerType: 'touch' })
+    vi.advanceTimersByTime(5000)
+    expectRest(0)
+  })
+
+  test('releasing after a pause settles without a stale flick', () => {
+    start()
+    point('pointerdown', 0)
+    vi.advanceTimersByTime(80)
+    point('pointermove', -50)
+    vi.advanceTimersByTime(30)
+    point('pointermove', -100)
+    vi.advanceTimersByTime(500)
+    point('pointerup', -100)
+    expect(slider.isDragging).toBe(false)
+    vi.advanceTimersByTime(5000)
+    expectRest(1)
+    expect(onSlide).toHaveBeenCalledTimes(1)
+  })
+
+  test('a held drag can resume from the current position after a pause', () => {
+    start()
+    point('pointerdown', 0)
+    vi.advanceTimersByTime(200)
+    point('pointermove', -70)
+    vi.advanceTimersByTime(300)
+    expect(slider.isDragging).toBe(true)
+    const before = slider.offset * 100 + slider.dragged
+    point('pointermove', -80)
+    expect(slider.isDragging).toBe(true)
+    expect(slider.offset * 100 + slider.dragged).toBeCloseTo(before - 10)
+    point('pointerup', -80)
+    vi.advanceTimersByTime(5000)
+    expectRest(1)
+  })
+
+  test('refresh ends a held drag', () => {
+    start()
+    point('pointerdown', 0)
+    vi.advanceTimersByTime(50)
+    point('pointermove', -50)
+    slider.refresh()
+    vi.advanceTimersByTime(5000)
+    expectRest(0)
+  })
+})
+
+describe('three-finger drag on macOS', () => {
+  beforeEach(() => {
+    vi.spyOn(navigator, 'platform', 'get').mockReturnValue('MacIntel')
+    start()
+  })
+
+  afterEach(() => vi.restoreAllMocks())
+
+  function flick() {
+    point('pointerdown', 0)
+    let x = 0
+    let last = 0
+    for (const [time, dx] of [
+      [0, -1],
+      [7, -3],
+      [15, -8],
+      [23, -12],
+      [33, -37],
+      [42, -21],
+      [50, -27],
+      [58, -29],
+      [67, -27],
+      [75, -31],
+      [83, -33],
+      [92, -36],
+    ]) {
+      vi.advanceTimersByTime(time - last)
+      point('pointermove', (x += dx))
+      last = time
+    }
+    return x
+  }
+
+  test('glides like a prompt release even when pointerup is 697ms late', () => {
+    const x = flick()
+    vi.advanceTimersByTime(11)
+    point('pointerup', x)
+    const expected = slider.stateIndex
+    slider.destroy()
+    start()
+    flick()
+    vi.advanceTimersByTime(48)
+    expect(slider.isDragging).toBe(false)
+    expect(slider.stateIndex).toBe(expected)
+    vi.advanceTimersByTime(649)
+    point('pointerup', x)
+    vi.advanceTimersByTime(5000)
+    expectRest(expected)
+    expect(onSlide).toHaveBeenCalledTimes(1)
+  })
+
+  test('a 19ms gap before the last sample is part of the same flick', () => {
+    vi.advanceTimersByTime(9)
+    point('pointerdown', 0)
+    for (const [elapsed, x] of [
+      [0, 1],
+      [5, 13],
+      [8, 53],
+      [8, 97],
+      [9, 150],
+      [8, 231],
+      [19, 332],
+    ]) {
+      vi.advanceTimersByTime(elapsed)
+      expect(slider.stateIndex).toBe(0)
+      point('pointermove', x)
+    }
+    vi.advanceTimersByTime(48)
+    expect(slider.isDragging).toBe(false)
+  })
+
+  test('moving again picks up the glide without jumping', () => {
+    const x = flick()
+    vi.advanceTimersByTime(80)
+    expect(slider.isDragging).toBe(false)
+    const before = slider.offset * 100 + slider.dragged
+    point('pointermove', x - 8)
+    expect(slider.isDragging).toBe(true)
+    expect(slider.offset * 100 + slider.dragged).toBeCloseTo(before - 8)
+    point('pointerup', x - 8)
+  })
+
+  test('refresh cancels the pending glide', () => {
+    flick()
+    slider.refresh()
+    vi.advanceTimersByTime(5000)
+    expectRest(0)
+  })
+})
+
+test('a mouse release outside the track keeps the flick speed without pointerup', () => {
+  start()
+  point('pointerdown', 0)
+  vi.advanceTimersByTime(50)
+  point('pointermove', -50)
+  const up = new MouseEvent('mouseup')
+  Object.defineProperty(up, 'timeStamp', { value: performance.now() })
+  window.dispatchEvent(up)
+  expect(slider.isDragging).toBe(false)
+  vi.advanceTimersByTime(5000)
+  expectRest(4)
+})
+
+test('pausing with the mouse button held keeps the drag active', () => {
+  start()
+  point('pointerdown', 0)
+  point('pointermove', -60)
+  vi.advanceTimersByTime(1500)
+  expect(slider.isDragging).toBe(true)
+  point('pointermove', -160)
+  vi.advanceTimersByTime(200)
+  point('pointerup', -160)
+  vi.advanceTimersByTime(5000)
+  expectRest(2)
+})
+
+test.each(['lostpointercapture', 'pointermove'])(
+  'releases on %s without a pressed button if pointerup is missing',
+  (type) => {
+    start()
+    point('pointerdown', 0)
+    vi.advanceTimersByTime(20)
+    point('pointermove', -80)
+    point('lostpointercapture', 0, { pointerId: 2 })
+    expect(slider.isDragging).toBe(true)
+    point(type, -200, { buttons: 0 })
+    expect(slider.isDragging).toBe(false)
+    point('pointerup', -200)
+    vi.advanceTimersByTime(5000)
+    expectRest(1)
+    expect(onSlide).toHaveBeenCalledTimes(1)
+  }
+)
 
 test('goes all the way around when it loops', () => {
   start()
